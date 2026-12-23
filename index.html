@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10251f">
-<title>重賞競馬予想シミュレーター Ver.2.0</title>
+<title>重賞競馬予想シミュレーター Ver.2.5</title>
 <style>
 :root{--bg:#f3f6f4;--panel:#fff;--ink:#17231e;--muted:#68766f;--line:#dce5df;--green:#176b4a;--green2:#e8f4ed;--gold:#a77920;--red:#b43b3b;--blue:#2863a5;--shadow:0 8px 26px rgba(23,55,38,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Meiryo,sans-serif;line-height:1.5}
@@ -17,10 +17,62 @@ button,.filelabel{border:0;border-radius:9px;padding:10px 14px;background:var(--
 .table-wrap{overflow:auto;max-height:620px;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:separate;border-spacing:0;min-width:850px;font-size:12px}th{position:sticky;top:0;background:#edf4ef;z-index:2;color:#415348;text-align:left;font-weight:700;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:7px 8px;border-bottom:1px solid #edf1ee;white-space:nowrap;vertical-align:middle}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8fbf9}.num{text-align:right;font-variant-numeric:tabular-nums}.horse{font-weight:700}.prob{font-weight:750;font-variant-numeric:tabular-nums}.bar{height:6px;width:76px;background:#e8eeea;border-radius:8px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:#2e9465;border-radius:8px}.bar.place i{background:#4c83c2}.bar.ev i{background:#c08a2d}.mark{font-weight:800;border:0;border-radius:6px;padding:5px 7px;min-width:36px;background:#f0f3f1;color:#44534a}.mark[data-mark="◎"]{background:#fff0c8;color:#8b5b00}.mark[data-mark="○"]{background:#e5efff;color:#255b9b}.mark[data-mark="▲"]{background:#ffe9df;color:#a54b24}.mark[data-mark="△"]{background:#eee9ff;color:#6949a5}.mark[data-mark="消"]{background:#eee;color:#777}.badge{display:inline-block;border-radius:5px;padding:2px 6px;font-size:10px;font-weight:700;background:#eef2ef;color:#516057}.note{border-left:3px solid #d1a64c;background:#fffaf0;padding:9px 11px;border-radius:0 8px 8px 0;font-size:11px;color:#68552c;margin-top:10px}.status{font-size:12px;color:var(--muted);min-height:18px;margin-top:8px}.status.ok{color:#176b4a}.status.err{color:#b43b3b}.footer{font-size:11px;color:var(--muted);text-align:center;padding:20px 0}.empty{padding:25px;text-align:center;color:var(--muted)}details summary{cursor:pointer;font-weight:700;font-size:13px;list-style:none}details summary::-webkit-details-marker{display:none}details summary:after{content:'＋';float:right;color:var(--muted)}details[open]>summary:after{content:'－'}.import-hub{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;box-shadow:var(--shadow)}.import-hub>summary{padding:12px 15px;color:#3e5147}.import-inner{padding:0 14px 14px}.import-card{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;background:#fcfdfc}.import-card summary{padding:2px 0}.import-card .inside{padding-top:10px}.import-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}.topcard{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfdfb;min-width:0}.topcard .rank{font-size:10px;color:var(--muted)}.topcard .name{font-size:14px;font-weight:750;overflow-wrap:anywhere}.topcard .pct{font-size:20px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.small-table table{min-width:620px}.pill{display:inline-block;padding:3px 7px;border-radius:99px;background:#eef4ef;font-size:10px;color:#456052}.muted{color:var(--muted)}.result-preview{margin-top:12px}.preview-row input{width:100%;min-width:48px;border:1px solid #d5dfd8;border-radius:6px;padding:5px;font-size:12px}.warning{background:#fff5e7;border:1px solid #f0d9b3;color:#795b27;padding:9px;border-radius:8px;font-size:11px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.model-copy p{margin:7px 0;font-size:12px;color:#526158}.model-copy b{color:#26392f}
 @media(max-width:760px){main{padding:0 10px 34px;margin-top:10px}.grid,.import-grid,.subgrid,.two-col{grid-template-columns:1fr}.full{grid-column:auto}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.switches{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:13px}.toolbar button,.toolbar .filelabel{flex:1}.table-wrap{max-height:65vh}header{padding:18px 14px}.stat .v{font-size:18px}.top3{grid-template-columns:1fr}.topcard{display:grid;grid-template-columns:45px 1fr auto;align-items:center;gap:8px}.topcard .pct{font-size:18px}}
 @media(max-width:390px){.fields{grid-template-columns:1fr 1fr}.switches{grid-template-columns:1fr 1fr}}
+
+.field label{max-width:100%;overflow-wrap:anywhere;word-break:break-all;line-height:1.35}
+/* Final grid sizing: prevent intrinsic table widths from expanding parent cards */
+.grid,.subgrid,.two-col,.import-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid>*,.subgrid>*,.two-col>*,.import-grid>*{min-width:0;width:100%;max-width:100%}
+.subgrid>div,.two-col>div{overflow-wrap:anywhere}
+.small-table,.table-wrap{min-width:0;max-width:100%}
+@media(max-width:900px){.subgrid,.two-col{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.grid,.import-grid,.subgrid,.two-col{grid-template-columns:minmax(0,1fr)}}
+/* Responsive overflow safeguards (desktop / mobile) */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+main,.grid,.panel,.import-hub,.import-inner,.import-card,.inside,.fields,.field,.stats,.stat,.top3,.topcard,.two-col,.subgrid,.actions,.toolbar{min-width:0;max-width:100%}
+img,canvas,svg,video,iframe{max-width:100%}
+input,select,textarea,button,.filelabel{max-width:100%;min-width:0}
+button,.filelabel{white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.35}
+.toolbar>*{flex:0 1 auto}
+.actions>*{min-width:0;max-width:100%}
+.panel h2,.panel h3,.hint,.note,.status,.stat .k,.stat .v,.stat .s,.topcard .name,summary{overflow-wrap:anywhere;word-break:normal}
+.table-wrap{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.table-wrap table{width:max-content;max-width:none}
+.result-preview,.result-preview>.panel{min-width:0;max-width:100%;overflow:hidden}
+details>summary{position:relative;padding-right:26px;white-space:normal}
+details>summary:after{position:absolute;right:0;top:0;float:none}
+.fields>.field{min-width:0}
+.field input,.field select,.field textarea{width:100%;max-width:100%}
+@media(max-width:760px){
+ main{width:100%;max-width:100%;padding-left:10px;padding-right:10px}
+ header{width:100%;max-width:100%;padding-left:14px;padding-right:14px}
+ .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .toolbar>*{width:100%;min-width:0;justify-content:center;padding:9px 8px;font-size:12px}
+ .panel{padding:12px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .top3{grid-template-columns:minmax(0,1fr)}
+ .topcard{grid-template-columns:48px minmax(0,1fr) auto;gap:7px}
+ .actions{align-items:stretch}
+ .actions>button,.actions>.filelabel{flex:1 1 100%;width:100%}
+ .import-inner{padding-left:10px;padding-right:10px}
+ .import-card{padding:10px}
+ .tabs{max-width:100%;overscroll-behavior-x:contain}
+ .table-wrap{max-width:100%}
+}
+@media(max-width:420px){
+ .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .field input,.field select{padding:8px 7px;font-size:12px}
+ .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat{padding:8px}
+ .stat .v{font-size:17px}
+ .panel h2{font-size:15px}
+}
+
+
+#horseHeader th{white-space:nowrap}#horseRows td{vertical-align:middle}#horseRows .metric-primary{min-width:112px;background:#fbfdfb}#horseRows .metric-primary .prob{display:inline-block;min-width:64px;text-align:right}#top3Title{color:var(--ink)}.topcard .pct{overflow-wrap:anywhere;line-height:1.25}
 </style>
 </head>
 <body>
-<header><div class="eyebrow">JRA GRADED RACE ANALYSIS</div><h1>重賞競馬予想シミュレーター</h1><p>確率で予測し、結果で検証する。 Ver.2.0 / Rule-based + Evaluation-ready</p></header>
+<header><div class="eyebrow">JRA GRADED RACE ANALYSIS</div><h1>重賞競馬予想シミュレーター</h1><p>確率で予測し、結果で検証する。 Ver.2.5 / Prediction table alignment</p></header>
 <main>
  <div class="toolbar">
   <button id="sampleBtn">↻ サンプルデータに戻す</button><button class="secondary" id="saveBtn">保存</button><button class="secondary" id="exportBtn">JSONバックアップ</button><label class="filelabel secondary">JSON復元<input id="restoreFile" type="file" accept=".json,application/json"></label><button class="secondary" id="learningExportBtn">検証データCSV</button><button class="ghost" id="clearBtn">保存データ削除</button>
@@ -30,16 +82,16 @@ button,.filelabel{border:0;border-radius:9px;padding:10px 14px;background:var(--
   <summary>データ取り込み（出馬表・レース結果） <span class="muted" style="font-weight:400">必要なときだけ展開</span></summary>
   <div class="import-inner">
    <details class="import-card" id="entryImportDetails">
-    <summary>出馬表取り込み <span class="pill">PDF・CSV・テキスト</span></summary>
+    <summary>出馬表取り込み <span class="pill">PDF優先・全文テキスト補助</span></summary>
     <div class="inside">
-     <textarea id="entryText" placeholder="JRA出馬表のテキスト、CSV/TSVを貼り付けてください。\n推奨CSV列：枠,馬番,馬名,性齢,騎手,斤量,人気,単勝オッズ,前走着順,2走前着順,3走前着順,4走前着順"></textarea>
-     <div class="actions"><button id="entryParseBtn">貼り付けデータを解析</button><label class="filelabel secondary">PDF読み込み<input id="entryPdf" type="file" accept="application/pdf"></label><label class="filelabel secondary">CSV・テキスト<input id="entryCsv" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain"></label><button class="ghost" id="clearEntryTextBtn">入力欄をクリア</button></div>
-     <div id="entryStatus" class="status" aria-live="polite"></div>
-     <p class="hint">PDFは文字情報を優先抽出します。画像だけのPDFは現時点で自動OCRせず、スクリーンショット画像OCRまたはテキスト/CSVでの取り込みをご利用ください。読み取りできない属性は空欄のままにし、推測しません。</p>
+     <div class="actions"><label class="filelabel">JRA公式出馬表PDFをアップロード<input id="entryPdf" type="file" accept="application/pdf"></label></div>
+     <details class="import-card" style="margin-top:10px"><summary>PDFを利用できない場合：ページ全文テキストを貼り付け</summary><div class="inside"><p class="hint">JRA公式出馬表ページを全選択してコピーし、そのまま貼り付けてください。必要な範囲だけを選んだり、手作業で整形したりする必要はありません。</p><textarea id="entryText" placeholder="ページ全体をそのまま貼り付け"></textarea><div class="actions"><button id="entryParseBtn" class="secondary">全文テキストを解析</button><button class="ghost" id="clearEntryTextBtn">入力欄をクリア</button></div></div></details>
+     <div id="entryStatus" class="status" aria-live="polite"></div><div id="entryPreview" class="result-preview"></div>
+     <p class="hint">PDFは文字情報と配置座標を優先して解析し、文字情報がほぼない画像PDFではブラウザ内OCRを補助的に試します。未対応のレイアウトや読み取り不整合があれば登録せず、理由を表示します。解析結果は必ず確認・修正してから登録されます。</p>
     </div>
    </details>
    <details class="import-card" id="resultImportDetails">
-    <summary>レース結果取り込み <span class="pill">PDF・CSV・テキスト・画像OCR</span></summary>
+    <summary>レース結果取り込み <span class="pill">PDF・テキスト・画像OCR</span></summary>
     <div class="inside">
      <textarea id="resultText" placeholder="レース結果のテキストまたはCSV/TSVを貼り付けてください。\n推奨CSV列：着順,馬番,馬名,性齢,斤量,騎手,タイム,着差,上がり3F,通過順位,馬体重,人気,単勝オッズ,単勝払戻"></textarea>
      <div class="actions"><button id="resultParseBtn">結果データを解析</button><label class="filelabel secondary">PDF読み込み<input id="resultPdf" type="file" accept="application/pdf"></label><label class="filelabel secondary">CSV・テキスト<input id="resultCsv" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain"></label><label class="filelabel secondary">画像を選択<input id="resultImage" type="file" accept="image/*"></label><button class="secondary" id="ocrBtn">画像をOCR解析</button><button class="ghost" id="clearResultTextBtn">入力欄をクリア</button></div>
@@ -54,10 +106,10 @@ button,.filelabel{border:0;border-radius:9px;padding:10px 14px;background:var(--
   <div class="panel full">
    <h2>レース設定 <small>JRA重賞専用</small></h2>
    <div class="fields">
-    <div class="field"><label>レース名</label><input id="raceName" value="サンプル重賞"></div><div class="field"><label>開催日</label><input id="raceDate" type="date"></div>
-    <div class="field"><label>グレード</label><select id="grade"><option>GⅠ</option><option selected>GⅡ</option><option>GⅢ</option></select></div><div class="field"><label>芝・ダート</label><select id="surface"><option>芝</option><option>ダート</option></select></div>
+    <div class="field"><label>レース名</label><input id="raceName" value="サンプル重賞"></div><div class="field"><label>開催日</label><input id="raceDate" type="date"></div><div class="field"><label>レース番号</label><input id="raceNumber" type="number" min="1" max="12" placeholder="例：11"></div>
+    <div class="field"><label>グレード</label><select id="grade"><option value="">未設定・要確認</option><option>GⅠ</option><option selected>GⅡ</option><option>GⅢ</option></select></div><div class="field"><label>芝・ダート</label><select id="surface"><option>芝</option><option>ダート</option></select></div>
     <div class="field"><label>競馬場</label><select id="course"><option>東京</option><option>中山</option><option>京都</option><option>阪神</option><option>中京</option><option>新潟</option><option>福島</option><option>札幌</option><option>函館</option><option>小倉</option></select></div><div class="field"><label>距離（m）</label><input id="distance" type="number" min="800" max="4000" step="100" value="2000"></div>
-    <div class="field"><label>馬場状態</label><select id="going"><option>良</option><option>稍重</option><option>重</option><option>不良</option></select></div><div class="field"><label>出走頭数</label><input id="runnerCount" value="0頭" disabled></div>
+    <div class="field"><label>馬場状態</label><select id="going"><option value="">未設定・要確認</option><option>良</option><option>稍重</option><option>重</option><option>不良</option></select></div><div class="field"><label>出走頭数</label><input id="runnerCount" value="0頭" disabled></div>
    </div>
   </div>
   <div class="panel">
@@ -73,17 +125,17 @@ button,.filelabel{border:0;border-radius:9px;padding:10px 14px;background:var(--
   <div class="panel full">
    <h2>予測結果 <small>競走能力と市場評価を分離した暫定モデル</small></h2>
    <div class="stats"><div class="stat"><div class="k">出走頭数</div><div class="v" id="statRunners">0</div><div class="s">登録データ</div></div><div class="stat"><div class="k">勝率トップ</div><div class="v" id="statWin">—</div><div class="s" id="statWinPct">—</div></div><div class="stat"><div class="k">複勝率トップ</div><div class="v" id="statPlace">—</div><div class="s" id="statPlacePct">—</div></div><div class="stat"><div class="k">期待値トップ</div><div class="v" id="statEV">—</div><div class="s" id="statEVName">—</div></div></div>
-   <div id="winTop3" class="top3"></div>
+   <h3 id="top3Title" style="font-size:13px;margin:8px 0 4px">勝ち切り TOP3</h3><div id="winTop3" class="top3"></div>
    <div class="tabs"><button class="tab active" data-tab="win">勝ち切り</button><button class="tab" data-tab="place">複勝圏内</button><button class="tab" data-tab="ev">期待値</button><button class="tab" data-tab="ability">競走能力</button><button class="tab" data-tab="market">市場評価</button></div>
    <div id="resultCaption" class="mini">1着になる確率の推定値。全頭合計は100%です。</div>
-   <div class="table-wrap"><table><thead><tr><th>順位</th><th>枠</th><th>馬番</th><th>馬名</th><th>性齢</th><th>騎手</th><th>斤量</th><th>人気</th><th>単勝オッズ</th><th id="scoreHead">1着確率</th><th>複勝圏内</th><th>能力</th><th>市場</th><th>乖離</th><th>印</th></tr></thead><tbody id="horseRows"></tbody></table></div>
+   <div class="table-wrap"><table><thead><tr id="horseHeader"></tr></thead><tbody id="horseRows"></tbody></table></div>
    <p class="hint">勝率は全頭合計100%に正規化したモデル内の相対値です。複勝率は各馬の個別推定値で合計100%にはなりません。実績で校正された予測確率ではありません。</p>
    <div class="actions"><button id="savePredictionBtn">この予測を固定保存</button><span id="predictionStatus" class="status" aria-live="polite"></span></div>
   </div>
 
   <div class="panel full">
    <h2>詳細評価・出走馬データ編集</h2><p class="hint">取り込みで取得できない項目は手入力できます。属性データが不明な場合は空欄のままにしてください。</p>
-   <div class="table-wrap"><table style="min-width:1200px"><thead><tr><th>枠</th><th>馬番</th><th>馬名</th><th>性別</th><th>年齢</th><th>騎手</th><th>斤量</th><th>脚質</th><th>人気</th><th>単勝オッズ</th><th>前走</th><th>2走前</th><th>3走前</th><th>4走前</th><th>過去走数</th></tr></thead><tbody id="horseEditRows"></tbody></table></div>
+   <div class="table-wrap"><table style="min-width:1200px"><thead><tr><th>枠</th><th>馬番</th><th>馬名</th><th>性別</th><th>年齢</th><th>騎手</th><th>斤量</th><th>馬体重</th><th>脚質</th><th>人気</th><th>単勝オッズ</th><th>前走</th><th>2走前</th><th>3走前</th><th>4走前</th><th>過去走数</th></tr></thead><tbody id="horseEditRows"></tbody></table></div>
    <div class="subgrid" style="margin-top:12px"><div><h3 style="font-size:13px;margin:0 0 7px">競走能力・適性内訳</h3><div class="table-wrap small-table"><table><thead><tr><th>馬名</th><th>能力</th><th>距離</th><th>競馬場</th><th>馬場</th><th>騎手評価</th><th>性齢区分</th><th>斤量変化</th><th>展開</th></tr></thead><tbody id="factorRows"></tbody></table></div></div><div><h3 style="font-size:13px;margin:0 0 7px">能力・市場の乖離ランキング</h3><div class="table-wrap small-table"><table><thead><tr><th>順位</th><th>馬名</th><th>能力順位</th><th>市場順位</th><th>乖離</th></tr></thead><tbody id="gapRows"></tbody></table></div></div></div>
   </div>
 
@@ -96,21 +148,21 @@ button,.filelabel{border:0;border-radius:9px;padding:10px 14px;background:var(--
    <p class="hint">Brier Scoreは馬ごとの確率と実績（勝利/3着以内）の平均二乗誤差です。値が小さいほど良好です。単勝ROIは期待値1位の馬に毎レース100円を投じる仮定で、単勝払戻が取り込まれたレースのみ集計します。学習済みモデルの成績を意味するものではなく、検証対象レースが増えるまで参考値です。</p>
   </div>
  </section>
- <div class="footer">重賞競馬予想シミュレーター Ver.2.0 · 予測確率は未校正の参考値です。馬券購入はご自身の判断で行ってください。</div>
+ <div class="footer">重賞競馬予想シミュレーター Ver.2.5 · 予測確率は未校正の参考値です。馬券購入はご自身の判断で行ってください。</div>
 </main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);const marks=["","◎","○","▲","△","消"];const MODEL_VERSION="2.0-rule-separated";
 const sampleNames=["グランアステル","ミッドナイトベル","オーシャンリーフ","サクラヴァンガード","ノーブルクレスト","フェアリーステップ","キングスパーク","ルミナスゲート","アーバンレジェンド","ブルーロータス","カームブレイカー","ヴィクトワール"];
-let horses=[],activeTab="win",history=[],raceResults=[],horseRecords=[],resultDraft=[],selectedImageUrl=null;
+let horses=[],activeTab="win",history=[],raceResults=[],horseRecords=[],resultDraft=[],entryDraft=[],entryDraftMeta=null,entryDraftDiagnostics={},selectedImageUrl=null;
 const today=new Date();$("raceDate").value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 function uid(){return Date.now()+Math.floor(Math.random()*100000)}function num(v,def=0){if(v===null||v===undefined||String(v).trim()==="")return def;const x=Number(String(v).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/,/g,"").replace(/[^\d.+-]/g,""));return Number.isFinite(x)?x:def}function clamp(x,a,b){return Math.max(a,Math.min(b,x))}function sigmoid(x){return 1/(1+Math.exp(-x))}function pct(v){return `${Number(v||0).toFixed(1)}%`}function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function norm(s){return String(s??"").normalize("NFKC").replace(/[\s　\uFEFF]/g,"").toLowerCase()}function fmt(v,d=1){return Number.isFinite(Number(v))?Number(v).toFixed(d):"—"}
-function raceInfo(){return {name:$('raceName').value.trim(),date:$('raceDate').value,grade:$('grade').value,surface:$('surface').value,course:$('course').value,distance:num($('distance').value),going:$('going').value}}
-function raceKey(r){return [r.date||"",norm(r.name),r.course||"",r.distance||"",r.grade||""].join("|")}
+function raceInfo(){return {name:$('raceName').value.trim(),date:$('raceDate').value,raceNumber:num($('raceNumber').value,null),grade:$('grade').value,surface:$('surface').value,course:$('course').value,distance:num($('distance').value),going:$('going').value}}
+function raceKey(r){const base=[r.date||"",norm(r.name),r.course||"",r.distance||"",r.grade||""].join("|");return r.raceNumber?base+'|'+r.raceNumber:base}
 function setStatus(id,msg,kind=""){const el=$(id);el.className="status"+(kind?" "+kind:"");el.textContent=msg}
 function seed(){const pops=[2,1,4,3,6,5,8,7,10,9,12,11],last=[1,3,2,5,1,4,7,2,6,3,8,5],second=[3,2,5,1,4,6,3,8,2,7,5,4],third=[2,5,4,3,7,2,6,4,9,1,3,8];
- horses=sampleNames.map((name,i)=>({id:i+1,gate:Math.floor(i/2)+1,number:i+1,name,sex:i%3===0?"牡":i%3===1?"牝":"",age:i%3===2?"":"3",jockey:"",weight:56,style:"",pop:pops[i],last:last[i],second:second[i],third:third[i],fourth:8,margin:[.2,.1,.4,.6,.3,.5,1.1,.2,.8,.4,1.5,.7][i],agari:[34.1,33.8,34.5,35.0,34.2,34.8,35.6,34.0,35.2,34.6,36.1,35.1][i],odds:[4.8,3.2,8.5,6.4,12,10,22,15,35,28,65,48][i],mark:"",pastRuns:[last[i],second[i],third[i]].map((rank,j)=>({rank,margin:[.2,.4,.6][j],agari:34.2+j*.3,distance:2000,surface:"芝",course:"東京",going:"良",weight:56, jockey:""}))}));
- $('raceName').value="サンプル重賞";$('grade').value="GⅡ";$('surface').value="芝";$('course').value="東京";$('distance').value=2000;$('going').value="良";render();renderEditors();}
+ horses=sampleNames.map((name,i)=>({id:i+1,gate:Math.floor(i/2)+1,number:i+1,name,sex:i%3===0?"牡":i%3===1?"牝":"",age:i%3===2?"":"3",jockey:"",weight:56,bodyWeight:null,bodyWeightChange:'',style:"",pop:pops[i],last:last[i],second:second[i],third:third[i],fourth:8,margin:[.2,.1,.4,.6,.3,.5,1.1,.2,.8,.4,1.5,.7][i],agari:[34.1,33.8,34.5,35.0,34.2,34.8,35.6,34.0,35.2,34.6,36.1,35.1][i],odds:[4.8,3.2,8.5,6.4,12,10,22,15,35,28,65,48][i],mark:"",pastRuns:[last[i],second[i],third[i]].map((rank,j)=>({rank,margin:[.2,.4,.6][j],agari:34.2+j*.3,distance:2000,surface:"芝",course:"東京",going:"良",weight:56, jockey:""}))}));
+ $('raceName').value="サンプル重賞";$('raceNumber').value='';$('grade').value="GⅡ";$('surface').value="芝";$('course').value="東京";$('distance').value=2000;$('going').value="良";render();renderEditors();}
 function raceHistoryForJockey(){const m={};for(const rr of raceResults){for(const x of rr.results||[]){if(!x.jockey)continue;const k=norm(x.jockey);m[k]??={name:x.jockey,n:0,top3:0,wins:0};m[k].n++;if(x.rank<=3)m[k].top3++;if(x.rank===1)m[k].wins++;}}return m}
 function sexAgeScore(h){if(!h.sex||!h.age)return {value:null,label:"未入力",n:0};const band=Number(h.age)>=5?'5歳以上':`${h.age}歳`;const rows=raceResults.flatMap(rr=>(rr.results||[]).map(x=>({...x,race:rr.race}))).filter(x=>x.sex===h.sex&&((Number(x.age)>=5?'5歳以上':`${x.age}歳`)===band));if(rows.length<20)return {value:null,label:rows.length?`母数不足 ${rows.length}頭分`:'蓄積不足',n:rows.length};const v=rows.filter(x=>Number(x.rank)<=3).length/rows.length*100;return {value:v,label:`${pct(v)} (${rows.length}頭分)`,n:rows.length}}
 function styleAdjustment(h){const styles=horses.map(x=>x.style).filter(Boolean);if(!h.style||!styles.length)return {value:0,label:'未評価'};const leaders=styles.filter(x=>x==='逃げ').length;let v=0;if(leaders>=3){if(h.style==='差し')v=1.5;else if(h.style==='追込')v=1;else if(h.style==='逃げ')v=-1.5;}else if(leaders<=1){if(h.style==='逃げ')v=1.5;else if(h.style==='先行')v=.5;else if(h.style==='追込')v=-.5;}return {value:v,label:`${v>0?'+':''}${v.toFixed(1)}（逃げ${leaders}頭）`}}
@@ -125,31 +177,292 @@ function abilityFor(h,jstats){let runs=(h.pastRuns||[]).filter(r=>Number(r.rank)
 function marketFor(h){const implied= num(h.odds)>0?1/num(h.odds):0;const popularity=1/Math.sqrt(Math.max(1,num(h.pop,99)));const raw=implied*.75+popularity*.25;let adjusted=raw;if($('biasPopular').checked&&num(h.pop,99)<=3)adjusted*=1.12;if($('biasChaos').checked&&num(h.pop,99)>=7)adjusted*=1.12;return adjusted;}
 function scores(){if(!horses.length)return [];const jstats=raceHistoryForJockey();const ability=horses.map(h=>abilityFor(h,jstats));const market=horses.map(marketFor);const maxM=Math.max(0,...market),minM=Math.min(...market);const m100=market.map(x=>maxM===minM?50:(x-minM)/(maxM-minM)*100);const combined=ability.map((a,i)=>a.score*.75+m100[i]*.25);const max=Math.max(...combined);const exp=combined.map(x=>Math.exp((x-max)/12));const total=exp.reduce((a,b)=>a+b,0);
  return horses.map((h,i)=>{const win=total?exp[i]/total*100:0;const place=clamp(sigmoid((combined[i]-45)/13)*100,1,90);return {...h,ability:ability[i],abilityScore:ability[i].score,marketScore:m100[i],finalScore:combined[i],win,place,ev:win/100*Math.max(0,num(h.odds))};});}
-function render(){const data=scores();$('runnerCount').value=horses.length+'頭';$('statRunners').textContent=horses.length;const topW=[...data].sort((a,b)=>b.win-a.win)[0],topP=[...data].sort((a,b)=>b.place-a.place)[0],topE=[...data].sort((a,b)=>b.ev-a.ev)[0];$('statWin').textContent=topW?.name||'—';$('statWinPct').textContent=topW?pct(topW.win):'—';$('statPlace').textContent=topP?.name||'—';$('statPlacePct').textContent=topP?pct(topP.place):'—';$('statEV').textContent=topE?topE.ev.toFixed(2)+'倍':'—';$('statEVName').textContent=topE?.name||'—';
- const wins=[...data].sort((a,b)=>b.win-a.win).slice(0,3);$('winTop3').innerHTML=wins.map((h,i)=>`<div class="topcard"><div class="rank">勝率 ${i+1}位</div><div class="name">${esc(h.name)}</div><div class="pct">${pct(h.win)}</div></div>`).join('')||'<div class="empty">出走馬データがありません</div>';
- const captions={win:'競走能力75%＋市場評価25%を暫定統合した1着確率。',place:'各馬の能力・適性を基にした3着以内確率の暫定値。',ev:'勝率×単勝オッズによる単勝の単純期待倍率。',ability:'人気・オッズを使わない競走能力スコア。',market:'人気・単勝オッズから算出した市場評価スコア。'};const heads={win:'1着確率',place:'3着以内',ev:'期待倍率',ability:'能力スコア',market:'市場スコア'};$('resultCaption').textContent=captions[activeTab];$('scoreHead').textContent=heads[activeTab];
- const sorted=[...data].sort((a,b)=>activeTab==='win'?b.win-a.win:activeTab==='place'?b.place-a.place:activeTab==='ev'?b.ev-a.ev:activeTab==='ability'?b.abilityScore-a.abilityScore:b.marketScore-a.marketScore);
- $('horseRows').innerHTML=sorted.map((h,i)=>{const v=activeTab==='win'?h.win:activeTab==='place'?h.place:activeTab==='ev'?h.ev:activeTab==='ability'?h.abilityScore:h.marketScore;const display=activeTab==='ev'?v.toFixed(2)+'倍':activeTab==='win'||activeTab==='place'?pct(v):v.toFixed(1);const width=activeTab==='ev'?clamp(v/3*100,0,100):clamp(v,0,100);return `<tr><td class="num">${i+1}</td><td>${h.gate||'—'}</td><td class="num">${h.number}</td><td class="horse">${esc(h.name)}</td><td>${esc((h.sex||'')+(h.age||''))}</td><td>${esc(h.jockey||'未入力')}</td><td class="num">${h.weight?fmt(h.weight,1):'—'}</td><td class="num">${h.pop||'—'}</td><td class="num">${h.odds?fmt(h.odds,1):'—'}</td><td><span class="prob">${display}</span><div class="bar ${activeTab==='place'?'place':activeTab==='ev'?'ev':''}"><i style="width:${width}%"></i></div></td><td class="num">${pct(h.place)}</td><td class="num">${h.abilityScore.toFixed(1)}</td><td class="num">${h.marketScore.toFixed(1)}</td><td class="num">${(h.abilityScore-h.marketScore)>0?'+':''}${(h.abilityScore-h.marketScore).toFixed(1)}</td><td><select class="mark" data-id="${h.id}" aria-label="${esc(h.name)}の印">${marks.map(m=>`<option ${h.mark===m?'selected':''} value="${m}">${m||'なし'}</option>`).join('')}</select></td></tr>`}).join('');
- $('horseRows').querySelectorAll('.mark').forEach(el=>el.addEventListener('change',e=>{const h=horses.find(x=>String(x.id)===e.target.dataset.id);if(h){h.mark=e.target.value;render();save();}}));renderEditors(data);renderVerification();}
-function renderEditors(data=scores()){const byId=new Map(data.map(x=>[String(x.id),x]));$('horseEditRows').innerHTML=horses.map(h=>`<tr><td>${h.gate}</td><td>${h.number}</td><td class="horse">${esc(h.name)}</td><td><input class="cell-input" data-field="sex" data-id="${h.id}" value="${esc(h.sex||'')}" placeholder="牡/牝"></td><td><input class="cell-input" type="number" data-field="age" data-id="${h.id}" value="${esc(h.age??'')}" style="width:48px"></td><td><input class="cell-input" data-field="jockey" data-id="${h.id}" value="${esc(h.jockey||'')}" placeholder="騎手"></td><td><input class="cell-input" type="number" step="0.5" data-field="weight" data-id="${h.id}" value="${h.weight??''}" style="width:58px"></td><td><select class="cell-input" data-field="style" data-id="${h.id}">${['','逃げ','先行','差し','追込'].map(x=>`<option ${h.style===x?'selected':''} value="${x}">${x||'未入力'}</option>`).join('')}</select></td><td><input class="cell-input" type="number" data-field="pop" data-id="${h.id}" value="${h.pop??''}" style="width:52px"></td><td><input class="cell-input" type="number" step="0.1" data-field="odds" data-id="${h.id}" value="${h.odds??''}" style="width:62px"></td><td>${h.last||'—'}</td><td>${h.second||'—'}</td><td>${h.third||'—'}</td><td>${h.fourth||'—'}</td><td>${(h.pastRuns||[]).length||[h.last,h.second,h.third,h.fourth].filter(Boolean).length}</td></tr>`).join('');
- $('horseEditRows').querySelectorAll('input,select').forEach(el=>el.addEventListener('change',e=>{const h=horses.find(x=>String(x.id)===e.target.dataset.id);if(!h)return;const f=e.target.dataset.field;h[f]=['age','weight','pop','odds'].includes(f)?(e.target.value===''?'':num(e.target.value)):e.target.value;render();save();}));
+function resultColumnSpec(tab){
+ const base=[
+  {key:'rank',label:'順位'},
+  {key:'gate',label:'枠番'},
+  {key:'number',label:'馬番'},
+  {key:'name',label:'馬名'},
+  {key:'sex',label:'性別'},
+  {key:'age',label:'年齢'},
+  {key:'jockey',label:'騎手'},
+  {key:'weight',label:'斤量'},
+  {key:'pop',label:'人気'},
+  {key:'odds',label:'単勝オッズ'}
+ ];
+ const metrics={
+  win:{key:'win',label:'勝率',unit:'percent',caption:'勝ち切りモデル：各馬の1着確率。出走馬全体の合計が100%になるよう正規化しています。'},
+  place:{key:'place',label:'複勝圏内率',unit:'percent',caption:'複勝圏内モデル：各馬が3着以内に入る確率の推定値。各馬を個別評価しているため、合計は100%になりません。'},
+  ev:{key:'ev',label:'単勝期待倍率',unit:'multiple',caption:'期待値モデル：勝率×単勝オッズで算出した単勝の理論倍率です。1.00倍超は控除等を考慮する前の単純計算上の目安です。'},
+  ability:{key:'abilityScore',label:'競走能力スコア',unit:'score',caption:'競走能力モデル：人気・オッズを使わずに算出した能力スコア（0～100点）。勝率そのものではありません。'},
+  market:{key:'marketScore',label:'市場評価スコア',unit:'score',caption:'市場評価モデル：単勝オッズ・人気から算出した市場評価スコア（0～100点）。競走能力スコアとは独立しています。'}
+ };
+ const selected=metrics[tab]||metrics.win;
+ const secondary=[
+  {key:'win',label:'勝率',unit:'percent'},
+  {key:'place',label:'複勝圏内率',unit:'percent'},
+  {key:'abilityScore',label:'競走能力',unit:'score'},
+  {key:'marketScore',label:'市場評価',unit:'score'},
+  {key:'gap',label:'能力−市場差',unit:'gap'}
+ ].filter(x=>x.key!==selected.key);
+ return {columns:[...base,selected,...secondary,{key:'mark',label:'印'}],selected,caption:selected.caption};
+}
+function resultMetricText(h,col){
+ const v=col.key==='gap'?(Number(h.abilityScore)||0)-(Number(h.marketScore)||0):Number(h[col.key]);
+ if(col.key==='rank')return String(h.__rank??'—');
+ if(col.key==='gate'||col.key==='number')return h[col.key]==null||h[col.key]===''?'—':String(h[col.key]);
+ if(col.key==='name')return esc(h.name||'馬名未取得');
+ if(col.key==='sex')return esc(h.sex||'—');
+ if(col.key==='age')return h.age==null||h.age===''?'—':esc(String(h.age));
+ if(col.key==='jockey')return esc(h.jockey&&String(h.jockey).trim()?String(h.jockey).trim():'未入力');
+ if(col.key==='weight')return h.weight==null||h.weight===''||!Number.isFinite(Number(h.weight))?'—':`${fmt(h.weight,1)}kg`;
+ if(col.key==='pop')return h.pop==null||h.pop===''||!Number.isFinite(Number(h.pop))?'—':`${Number(h.pop)}番人気`;
+ if(col.key==='odds')return h.odds==null||h.odds===''||!Number.isFinite(Number(h.odds))||Number(h.odds)<=0?'—':`${fmt(h.odds,1)}倍`;
+ if(col.unit==='percent')return Number.isFinite(v)?pct(v):'—';
+ if(col.unit==='multiple')return Number.isFinite(v)?`${fmt(v,2)}倍`:'—';
+ if(col.unit==='gap')return Number.isFinite(v)?`${v>0?'+':''}${fmt(v,1)}点`:'—';
+ if(col.unit==='score')return Number.isFinite(v)?`${fmt(v,1)}点`:'—';
+ if(col.key==='mark')return '';
+ return '—';
+}
+function resultMetricWidth(h,col){
+ const v=col.key==='gap'?(Number(h.abilityScore)||0)-(Number(h.marketScore)||0):Number(h[col.key]);
+ if(!Number.isFinite(v))return 0;
+ if(col.unit==='multiple')return clamp(v/3*100,0,100);
+ if(col.unit==='percent'||col.unit==='score')return clamp(v,0,100);
+ return 0;
+}
+function resultMetricCell(h,col){
+ if(col.key==='mark')return `<td><select class="mark" data-id="${esc(String(h.id))}" aria-label="${esc(h.name)}の印">${marks.map(m=>`<option ${h.mark===m?'selected':''} value="${m}">${m||'なし'}</option>`).join('')}</select></td>`;
+ const isPrimary=['win','place','ev','abilityScore','marketScore'].includes(col.key) && col._primary;
+ const text=resultMetricText(h,col);
+ if(isPrimary){const barClass=col.unit==='percent'?(col.key==='place'?'place':''):col.unit==='multiple'?'ev':'';return `<td class="metric-primary"><span class="prob">${text}</span><div class="bar ${barClass}"><i style="width:${resultMetricWidth(h,col)}%"></i></div></td>`;}
+ return `<td class="${['rank','gate','number','weight','pop','odds','win','place','abilityScore','marketScore','gap'].includes(col.key)?'num':''}">${text}</td>`;
+}
+function render(){
+ const data=scores();$('runnerCount').value=horses.length+'頭';$('statRunners').textContent=horses.length;
+ const topW=[...data].sort((a,b)=>b.win-a.win)[0],topP=[...data].sort((a,b)=>b.place-a.place)[0],topE=[...data].sort((a,b)=>b.ev-a.ev)[0];
+ $('statWin').textContent=topW?.name||'—';$('statWinPct').textContent=topW?pct(topW.win):'—';$('statPlace').textContent=topP?.name||'—';$('statPlacePct').textContent=topP?pct(topP.place):'—';$('statEV').textContent=topE?`${fmt(topE.ev,2)}倍`:'—';$('statEVName').textContent=topE?.name||'—';
+ const config=resultColumnSpec(activeTab);
+ const sorted=[...data].sort((a,b)=>{
+  const av=activeTab==='win'?a.win:activeTab==='place'?a.place:activeTab==='ev'?a.ev:activeTab==='ability'?a.abilityScore:a.marketScore;
+  const bv=activeTab==='win'?b.win:activeTab==='place'?b.place:activeTab==='ev'?b.ev:activeTab==='ability'?b.abilityScore:b.marketScore;
+  return bv-av || Number(a.number)-Number(b.number);
+ });
+ const topTitle={win:'勝ち切り TOP3',place:'複勝圏内 TOP3',ev:'期待値 TOP3',ability:'競走能力 TOP3',market:'市場評価 TOP3'};
+ const metricLabel={win:'勝率',place:'複勝圏内率',ev:'期待倍率',ability:'能力スコア',market:'市場評価スコア'};
+ const metricUnit={win:'percent',place:'percent',ev:'multiple',ability:'score',market:'score'};
+ const top3=sorted.slice(0,3);$('top3Title').textContent=topTitle[activeTab]||topTitle.win;
+ $('winTop3').innerHTML=top3.map((h,i)=>{const value=activeTab==='win'?h.win:activeTab==='place'?h.place:activeTab==='ev'?h.ev:activeTab==='ability'?h.abilityScore:h.marketScore;const unit=metricUnit[activeTab];const display=unit==='percent'?pct(value):unit==='multiple'?`${fmt(value,2)}倍`:`${fmt(value,1)}点`;return `<div class="topcard"><div class="rank">${metricLabel[activeTab]} ${i+1}位</div><div class="name">${esc(h.name)}</div><div class="pct">${display}</div></div>`;}).join('')||'<div class="empty">出走馬データがありません</div>';
+ $('resultCaption').textContent=config.caption;
+ $('horseHeader').innerHTML=config.columns.map(c=>`<th>${esc(c.label)}</th>`).join('');
+ const columns=config.columns.map((c,i)=>({...c,_primary:i===10}));
+ $('horseRows').innerHTML=sorted.map((h,i)=>{const row={...h,__rank:i+1};return `<tr>${columns.map(c=>resultMetricCell(row,c)).join('')}</tr>`;}).join('')||`<tr><td colspan="${config.columns.length}" class="empty">出走馬データがありません。先にJRA公式PDFを取り込んでください。</td></tr>`;
+ $('horseRows').querySelectorAll('.mark').forEach(el=>el.addEventListener('change',e=>{const h=horses.find(x=>String(x.id)===e.target.dataset.id);if(h){h.mark=e.target.value;render();save();}}));
+ renderEditors(data);renderVerification();
+}
+function renderEditors(data=scores()){const byId=new Map(data.map(x=>[String(x.id),x]));$('horseEditRows').innerHTML=horses.map(h=>`<tr><td>${h.gate}</td><td>${h.number}</td><td class="horse">${esc(h.name)}</td><td><input class="cell-input" data-field="sex" data-id="${h.id}" value="${esc(h.sex||'')}" placeholder="牡/牝"></td><td><input class="cell-input" type="number" data-field="age" data-id="${h.id}" value="${esc(h.age??'')}" style="width:48px"></td><td><input class="cell-input" data-field="jockey" data-id="${h.id}" value="${esc(h.jockey||'')}" placeholder="騎手"></td><td><input class="cell-input" type="number" step="0.5" data-field="weight" data-id="${h.id}" value="${h.weight??''}" style="width:58px"></td><td><input class="cell-input" type="number" data-field="bodyWeight" data-id="${h.id}" value="${h.bodyWeight??''}" style="width:64px"></td><td><select class="cell-input" data-field="style" data-id="${h.id}">${['','逃げ','先行','差し','追込'].map(x=>`<option ${h.style===x?'selected':''} value="${x}">${x||'未入力'}</option>`).join('')}</select></td><td><input class="cell-input" type="number" data-field="pop" data-id="${h.id}" value="${h.pop??''}" style="width:52px"></td><td><input class="cell-input" type="number" step="0.1" data-field="odds" data-id="${h.id}" value="${h.odds??''}" style="width:62px"></td><td>${h.last||'—'}</td><td>${h.second||'—'}</td><td>${h.third||'—'}</td><td>${h.fourth||'—'}</td><td>${(h.pastRuns||[]).length||[h.last,h.second,h.third,h.fourth].filter(Boolean).length}</td></tr>`).join('');
+ $('horseEditRows').querySelectorAll('input,select').forEach(el=>el.addEventListener('change',e=>{const h=horses.find(x=>String(x.id)===e.target.dataset.id);if(!h)return;const f=e.target.dataset.field;h[f]=['age','weight','bodyWeight','pop','odds'].includes(f)?(e.target.value===''?'':num(e.target.value)):e.target.value;render();save();}));
  const jstats=raceHistoryForJockey();$('factorRows').innerHTML=data.map(h=>{const a=h.ability;const f=a.fit;return `<tr><td>${esc(h.name)}</td><td>${a.score.toFixed(1)}</td><td>${f.distance.label}</td><td>${f.course.label}</td><td>${f.surface.label}/${f.going.label}</td><td>${a.jockey.label}</td><td>${a.sexAge.label}</td><td>${a.weightDelta===null?'未評価':a.weightAdj}</td><td>${a.pace.label}</td></tr>`}).join('');
  const ranks={ability:new Map([...data].sort((a,b)=>b.abilityScore-a.abilityScore).map((h,i)=>[h.id,i+1])),market:new Map([...data].sort((a,b)=>b.marketScore-a.marketScore).map((h,i)=>[h.id,i+1]))};$('gapRows').innerHTML=[...data].sort((a,b)=>((ranks.market.get(b.id)||0)-(ranks.ability.get(b.id)||0))-((ranks.market.get(a.id)||0)-(ranks.ability.get(a.id)||0))).map((h,i)=>`<tr><td>${i+1}</td><td>${esc(h.name)}</td><td>${ranks.ability.get(h.id)}</td><td>${ranks.market.get(h.id)}</td><td>${ranks.market.get(h.id)-ranks.ability.get(h.id)>0?'+':''}${ranks.market.get(h.id)-ranks.ability.get(h.id)}</td></tr>`).join('');}
 function parseDelimitedLine(line,delimiter){if(delimiter==='\t')return line.split('\t');if(delimiter===','){const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){cur+='"';i++;}else if(c==='"')q=!q;else if(c===','&&!q){out.push(cur);cur='';}else cur+=c;}out.push(cur);return out;}return line.trim().split(/\s+/)}
 function detectDelimiter(text){const lines=text.split(/\r?\n/).filter(x=>x.trim()).slice(0,20);let tabs=0,commas=0;for(const line of lines){tabs+=Math.max(0,(line.match(/\t/g)||[]).length);commas+=Math.max(0,(line.match(/,/g)||[]).length);}return tabs>commas?'\t':commas>0?',':'\t'}
 function findCol(head,patterns){return head.findIndex(h=>patterns.some(p=>p.test(norm(h))))}
-function parseEntryText(text){const raw=text.replace(/\r/g,'').trim();if(!raw)return [];const delimiter=detectDelimiter(raw);const lines=raw.split('\n').filter(x=>x.trim());const matrix=lines.map(x=>parseDelimitedLine(x,delimiter).map(y=>y.trim()));const headAt=matrix.findIndex(row=>{const hh=row.map(norm);return findCol(hh,[/馬番/])>=0&&findCol(hh,[/馬名/])>=0});const head=(matrix[headAt>=0?headAt:0]||[]).map(norm);const dataRows=matrix.slice(headAt>=0?headAt+1:1);const idx={gate:findCol(head,[/枠/]),number:findCol(head,[/馬番/]),name:findCol(head,[/馬名/]),sexage:findCol(head,[/性齢/,/性別/]),sex:findCol(head,[/^性別$/]),age:findCol(head,[/^年齢$/]),jockey:findCol(head,[/騎手/]),weight:findCol(head,[/斤量/]),pop:findCol(head,[/人気/]),odds:findCol(head,[/単勝オッズ/,/^オッズ$/]),last:findCol(head,[/前走着順/,/^前走$/]),second:findCol(head,[/2走前着順/,/２走前着順/]),third:findCol(head,[/3走前着順/,/３走前着順/]),fourth:findCol(head,[/4走前着順/,/４走前着順/])};
- if(headAt>=0&&idx.number>=0&&idx.name>=0&&dataRows.length){return dataRows.map((p,i)=>{const sa=idx.sexage>=0?(p[idx.sexage]||'').match(/(牡|牝|セ|騙)?\s*(\d{1,2})?/):null;return {id:uid()+i,gate:idx.gate>=0?num(p[idx.gate]):0,number:num(p[idx.number]),name:p[idx.name]||'',sex:idx.sex>=0?p[idx.sex]||sa?.[1]||'':sa?.[1]||'',age:idx.age>=0?p[idx.age]||sa?.[2]||'':sa?.[2]||'',jockey:idx.jockey>=0?p[idx.jockey]||'':'',weight:idx.weight>=0?num(p[idx.weight],null):null,pop:idx.pop>=0?num(p[idx.pop],0):0,odds:idx.odds>=0?num(p[idx.odds],0):0,last:idx.last>=0?num(p[idx.last],0):0,second:idx.second>=0?num(p[idx.second],0):0,third:idx.third>=0?num(p[idx.third],0):0,fourth:idx.fourth>=0?num(p[idx.fourth],0):0,margin:1,agari:35,style:'',mark:'',pastRuns:[]};}).filter(x=>x.number>0&&x.name);}
- return parseJRAEntry(raw)||parseSimpleEntry(raw);
+function parseEntryText(text){
+ const raw=String(text||'').replace(/\r/g,'').trim();if(!raw)return [];
+ const delimiter=detectDelimiter(raw),lines=raw.split('\n').filter(x=>x.trim()),matrix=lines.map(x=>parseDelimitedLine(x,delimiter).map(y=>y.trim()));
+ const headAt=matrix.findIndex(row=>{const hh=row.map(norm);return findCol(hh,[/馬番/])>=0&&findCol(hh,[/馬名/])>=0;});
+ if(headAt>=0){
+  const head=(matrix[headAt]||[]).map(norm),dataRows=matrix.slice(headAt+1);
+  const idx={gate:findCol(head,[/枠/]),number:findCol(head,[/馬番/]),name:findCol(head,[/馬名/]),sexage:findCol(head,[/性齢/,/性別/]),sex:findCol(head,[/^性別$/]),age:findCol(head,[/^年齢$/]),jockey:findCol(head,[/騎手/]),weight:findCol(head,[/斤量/]),bodyWeight:findCol(head,[/馬体重/]),pop:findCol(head,[/人気/]),odds:findCol(head,[/単勝オッズ/,/^オッズ$/]),last:findCol(head,[/前走着順/,/^前走$/]),second:findCol(head,[/2走前着順/,/２走前着順/]),third:findCol(head,[/3走前着順/,/３走前着順/]),fourth:findCol(head,[/4走前着順/,/４走前着順/])};
+  if(idx.number>=0&&idx.name>=0){return dataRows.map((row,i)=>{const sa=idx.sexage>=0?(row[idx.sexage]||'').match(/(牡|牝|セ|騙)?\s*(\d{1,2})?/):null;return {id:uid()+i,gate:idx.gate>=0?num(row[idx.gate],null):null,number:num(row[idx.number],null),name:row[idx.name]||'',sex:idx.sex>=0?row[idx.sex]||sa?.[1]||'':sa?.[1]||'',age:idx.age>=0?num(row[idx.age],null):sa?.[2]?Number(sa[2]):null,jockey:idx.jockey>=0?row[idx.jockey]||'':'',weight:idx.weight>=0?num(row[idx.weight],null):null,bodyWeight:idx.bodyWeight>=0?num((row[idx.bodyWeight]||'').match(/\d{3}/)?.[0],null):null,bodyWeightChange:'',pop:idx.pop>=0?num(row[idx.pop],null):null,odds:idx.odds>=0?num(row[idx.odds],null):null,last:idx.last>=0?num(row[idx.last],0):0,second:idx.second>=0?num(row[idx.second],0):0,third:idx.third>=0?num(row[idx.third],0):0,fourth:idx.fourth>=0?num(row[idx.fourth],0):0,margin:1,agari:35,style:'',mark:'',pastRuns:[]};}).filter(x=>x.number>0&&x.name);}
+ }
+ // Legacy JRA clipboard pattern is accepted only when its horse-row marker is explicit.
+ const legacy=parseJRAEntry(raw);if(Array.isArray(legacy)&&legacy.length>=3)return legacy;
+ // Never fall back to loose numeric-row guessing: whole-page text can contain many unrelated numbers.
+ return [];
 }
-function parseSimpleEntry(raw){const out=[];for(const line of raw.split(/\r?\n/)){const p=parseDelimitedLine(line,detectDelimiter(raw)).map(x=>x.trim()).filter(Boolean);if(p.length<5)continue;const gate=num(p[0]),number=num(p[1]);if(!gate||!number)continue;out.push({id:uid()+out.length,gate,number,name:p[2],pop:num(p[3],number),last:num(p[4],0),second:num(p[5],0),third:num(p[6],0),fourth:num(p[7],0),margin:num(p[8],1),agari:num(p[9],35),odds:num(p[10],0),sex:'',age:'',jockey:'',weight:null,style:'',mark:'',pastRuns:[]});}return out;}
-function parseJRAEntry(text){const lines=text.replace(/\r/g,'').split('\n');const starts=[];for(let i=0;i<lines.length;i++){const m=lines[i].trim().match(/^枠([1-8])[^\t]*\t(\d+)\s*$/);if(m)starts.push({index:i,gate:Number(m[1]),number:Number(m[2])});}if(!starts.length)return null;const out=[];for(let k=0;k<starts.length;k++){const st=starts[k],end=starts[k+1]?.index??lines.length;const block=lines.slice(st.index,end).map(x=>x.trim()).filter(Boolean);const name=block.slice(1).find(x=>x&&!/^ブリンカー/.test(x)&&!/^\d+(?:\.\d+)?$/.test(x))||'';if(!name)continue;const oddsIndex=block.findIndex((x,i)=>i>1&&/^\d+(?:\.\d+)?$/.test(x));const odds=oddsIndex>=0?Number(block[oddsIndex]):0;const popText=block.slice(Math.max(0,oddsIndex+1),oddsIndex+4).find(x=>/番人気/.test(x))||'';const pop=Number((popText.match(/(\d+)番人気/)||[])[1])||0;const sexageText=block.find(x=>/(牡|牝|セ|騙)\s*\d{1,2}/.test(x))||'';const sa=sexageText.match(/(牡|牝|セ|騙)\s*(\d{1,2})/);const jockeyLine=block.find(x=>/\d{2}(?:\.\d)?\s*kg/.test(x))||'';const jw=jockeyLine.match(/(.+?)\s+(\d{2}(?:\.\d)?)\s*kg/);const dateIdx=[];for(let i=0;i<block.length;i++)if(/^20\d{2}年\d{1,2}月\d{1,2}日/.test(block[i]))dateIdx.push(i);const runs=[];for(let j=0;j<dateIdx.length;j++){const a=dateIdx[j],b=dateIdx[j+1]??block.length,seg=block.slice(a,b).join(' ');const rank=Number((seg.match(/(\d+)着/)||[])[1]);const agari=Number((seg.match(/3F\s*([\d.]+)/)||[])[1]);const dm=seg.match(/([\d,]+)(芝|ダ)\s/);const date=block[a].match(/(20\d{2})年(\d{1,2})月(\d{1,2})日/);const mm=[...seg.matchAll(/\(([\d.]+)\)/g)];const venues=['東京','中山','京都','阪神','中京','新潟','福島','札幌','函館','小倉'];const venue=venues.find(v=>seg.includes(v))||'';const goings=['稍重','不良','重','良'];const going=goings.find(v=>seg.includes(v))||'';if(rank>0)runs.push({date:date?`${date[1]}-${String(date[2]).padStart(2,'0')}-${String(date[3]).padStart(2,'0')}`:'',rank,agari:Number.isFinite(agari)?agari:null,distance:dm?Number(dm[1].replace(/,/g,'')):0,surface:dm?(dm[2]==='芝'?'芝':'ダート'):'',course:venue,going,margin:mm.length?Number(mm[mm.length-1][1]):1});}out.push({id:uid()+out.length,gate:st.gate,number:st.number,name,pop,odds,sex:sa?.[1]||'',age:sa?.[2]||'',jockey:jw?jw[1].trim():'',weight:jw?Number(jw[2]):null,last:runs[0]?.rank||0,second:runs[1]?.rank||0,third:runs[2]?.rank||0,fourth:runs[3]?.rank||0,margin:runs[0]?.margin||1,agari:runs[0]?.agari||35,style:'',mark:'',pastRuns:runs.slice(0,4)});}return out;}
-function enrichFromHorseRecords(list){for(const h of list){const rec=horseRecords.find(x=>norm(x.name)===norm(h.name));if(rec?.runs?.length){const all=[...(h.pastRuns||[]),...rec.runs];const seen=new Set();h.pastRuns=all.filter(r=>{const k=[r.date||'',r.raceName||'',r.course||'',r.distance||'',r.rank||''].join('|');if(seen.has(k))return false;seen.add(k);return true;}).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,4);if(h.pastRuns.length){h.last=h.pastRuns[0].rank||h.last;h.second=h.pastRuns[1]?.rank||h.second;h.third=h.pastRuns[2]?.rank||h.third;h.fourth=h.pastRuns[3]?.rank||h.fourth;}}}return list}
-function applyRaceMetaFromText(text){const lines=text.replace(/\r/g,'').split('\n').map(x=>x.trim()).filter(Boolean);const dl=lines.find(x=>/^20\d{2}年\d{1,2}月\d{1,2}日/.test(x));if(dl){const d=dl.match(/(20\d{2})年(\d{1,2})月(\d{1,2})日/);if(d)$('raceDate').value=`${d[1]}-${String(d[2]).padStart(2,'0')}-${String(d[3]).padStart(2,'0')}`;const v=dl.match(/\d回(中山|阪神|中京|東京|京都|新潟|福島|札幌|函館|小倉)\d日/);if(v)$('course').value=v[1];}const title=lines.find(x=>/第\d+回/.test(x)&&/G[ⅠⅡⅢI]+/.test(x));if(title){const g=title.match(/G[ⅠⅡⅢI]+/);if(g){const grade=g[0].replace(/I/g,'Ⅰ');if(['GⅠ','GⅡ','GⅢ'].includes(grade))$('grade').value=grade;}$('raceName').value=title.replace(/第\d+回/,'').replace(/[（(]?G[ⅠⅡⅢI]+[）)]?/,'').trim();}const courseLine=lines.find(x=>/コース：\s*[\d,]+メートル/.test(x));if(courseLine){const m=courseLine.match(/コース：\s*([\d,]+)メートル（(芝|ダート)/);if(m){$('distance').value=Number(m[1].replace(/,/g,''));$('surface').value=m[2];}}} 
-function importEntries(){const raw=$('entryText').value;applyRaceMetaFromText(raw);const parsed=parseEntryText(raw);if(!parsed.length){setStatus('entryStatus','出馬表を認識できません。推奨CSV列または簡易形式を確認してください。','err');return;}horses=enrichFromHorseRecords(parsed).sort((a,b)=>a.number-b.number);render();renderEditors();save();setStatus('entryStatus',`${horses.length}頭を取り込みました。騎手・性齢・斤量・過去走などの未取得項目を確認してください。`,'ok');}
+function parseJRAEntry(text){const lines=String(text||'').replace(/\r/g,'').split('\n');const starts=[];for(let i=0;i<lines.length;i++){const m=lines[i].trim().match(/^枠\s*([1-8])[^\d]*\t?(\d{1,2})\s*$/);if(m)starts.push({index:i,gate:Number(m[1]),number:Number(m[2])});}if(!starts.length)return null;const out=[];for(let k=0;k<starts.length;k++){const st=starts[k],end=starts[k+1]?.index??lines.length,block=lines.slice(st.index,end).map(x=>x.trim()).filter(Boolean);const name=block.slice(1).find(x=>x&&!/^ブリンカー/.test(x)&&!/^[\d,.]+$/.test(x)&&!/番人気/.test(x))||'';if(!name)continue;const oddsLine=block.find(x=>/\d+(?:\.\d+)?\s*\(\s*\d+番人気/.test(x))||'';const odds=Number((oddsLine.match(/(\d+(?:\.\d+)?)/)||[])[1])||null;const pop=Number((oddsLine.match(/(\d+)番人気/)||[])[1])||null;const saText=block.find(x=>/(牡|牝|セ|騙)\s*\d{1,2}/.test(x))||'',sa=saText.match(/(牡|牝|セ|騙)\s*(\d{1,2})/);const jwLine=block.find(x=>/\d{2}(?:\.\d)?\s*kg/.test(x))||'',jw=jwLine.match(/(.+?)\s+(\d{2}(?:\.\d)?)\s*kg/);const runs=[];for(const line of block){const dm=line.match(/(20\d{2})[./年](\d{1,2})[./月](\d{1,2})/),rm=line.match(/(\d{1,2})着/);if(dm&&rm)runs.push({date:`${dm[1]}-${String(dm[2]).padStart(2,'0')}-${String(dm[3]).padStart(2,'0')}`,rank:Number(rm[1])});}out.push({id:uid()+out.length,gate:st.gate,number:st.number,name:name.replace(/\s+/g,''),pop,odds,sex:sa?.[1]||'',age:sa?Number(sa[2]):null,jockey:jw?jw[1].trim():'',weight:jw?Number(jw[2]):null,bodyWeight:null,bodyWeightChange:'',last:runs[0]?.rank||0,second:runs[1]?.rank||0,third:runs[2]?.rank||0,fourth:runs[3]?.rank||0,margin:1,agari:35,style:'',mark:'',pastRuns:runs.slice(0,4)});}return out;}
+const PDF_GLYPH_MAP={'戶':'戸','⼀':'一','⼆':'二','⼈':'人','⼝':'口','⼤':'大','⼥':'女','⼦':'子','⼩':'小','⼭':'山','⼼':'心','⼿':'手','⽂':'文','⽅':'方','⽇':'日','⽉':'月','⽊':'木','⽑':'毛','⽗':'父','⺟':'母','⽥':'田','⽰':'示','⽴':'立','⾊':'色','⾎':'血','⾏':'行','⾒':'見','⾕':'谷','⾚':'赤','⾛':'走','⾥':'里','⾦':'金','⾵':'風','⾺':'馬','⾼':'高','⿅':'鹿','⻄':'西','⻲':'亀','⻑':'長'};
+function normalizePdfText(value){return String(value??'').normalize('NFKC').replace(/[\u200b\uFEFF]/g,'').replace(/[戶⼀⼆⼈⼝⼤⼥⼦⼩⼭⼼⼿⽂⽅⽇⽉⽊⽑⽗⺟⽥⽰⽴⾊⾎⾏⾒⾕⾚⾛⾥⾦⾵⾺⾼⿅⻄⻲⻑]/g,c=>PDF_GLYPH_MAP[c]||c).replace(/[\t\r\n]+/g,' ').replace(/\s+/g,' ').trim();}
+function groupPdfLines(items){const sorted=items.filter(x=>x.t).slice().sort((a,b)=>a.y-b.y||a.x-b.x),groups=[];for(const item of sorted){const last=groups[groups.length-1];if(last&&Math.abs(last.y-item.y)<=2.0){last.items.push(item);last.y=(last.y*(last.items.length-1)+item.y)/last.items.length;}else groups.push({y:item.y,items:[item]});}return groups.map(g=>{g.items.sort((a,b)=>a.x-b.x);g.text=g.items.map(x=>x.t).join(' ').replace(/\s+/g,' ').trim();return g;});}
+const JRA_VENUES=['東京','中山','京都','阪神','中京','新潟','福島','札幌','函館','小倉'];
+const JRA_GRADE_ALIASES_2026={
+ 'GⅠ':['フェブラリーステークス','フェブラリーS','高松宮記念','大阪杯','桜花賞','皐月賞','天皇賞（春）','天皇賞春','NHKマイルカップ','NHKマイルC','ヴィクトリアマイル','優駿牝馬','オークス','東京優駿','日本ダービー','安田記念','宝塚記念','スプリンターズステークス','スプリンターズS','秋華賞','菊花賞','天皇賞（秋）','天皇賞秋','エリザベス女王杯','マイルチャンピオンシップ','マイルCS','ジャパンカップ','ジャパンC','チャンピオンズカップ','チャンピオンズC','阪神ジュベナイルフィリーズ','阪神ジュベナイルF','朝日杯フューチュリティステークス','朝日杯フューチュリティS','ホープフルステークス','ホープフルS','有馬記念'],
+ 'GⅡ':['日経新春杯','アメリカジョッキークラブカップ','アメリカJCC','AJCC','プロキオンステークス','プロキオンS','京都記念','中山記念','チューリップ賞','フィリーズレビュー','弥生賞ディープインパクト記念','弥生賞','スプリングステークス','スプリングS','金鯱賞','阪神大賞典','日経賞','ニュージーランドトロフィー','ニュージーランドT','阪神牝馬ステークス','阪神牝馬S','青葉賞','フローラステークス','フローラS','マイラーズカップ','マイラーズC','京王杯スプリングカップ','京王杯スプリングC','京都新聞杯','目黒記念','札幌記念','紫苑ステークス','紫苑S','セントウルステークス','セントウルS','セントライト記念','ローズステークス','ローズS','オールカマー','神戸新聞杯','毎日王冠','京都大賞典','アイルランドトロフィー','アイルランドT','スワンステークス','スワンS','富士ステークス','富士S','アルゼンチン共和国杯','デイリー杯2歳ステークス','デイリー杯2歳S','東京スポーツ杯2歳ステークス','東スポ杯2歳S','ステイヤーズステークス','ステイヤーズS','阪神カップ','阪神C'],
+ 'GⅢ':['中山金杯','京都金杯','フェアリーステークス','フェアリーS','シンザン記念','京成杯','小倉牝馬ステークス','小倉牝馬S','根岸ステークス','根岸S','シルクロードステークス','シルクロードS','きさらぎ賞','東京新聞杯','クイーンカップ','クイーンC','共同通信杯','ダイヤモンドステークス','ダイヤモンドS','阪急杯','小倉大賞典','オーシャンステークス','オーシャンS','中山牝馬ステークス','中山牝馬S','フラワーカップ','フラワーC','ファルコンステークス','ファルコンS','愛知杯','毎日杯','マーチステークス','マーチS','ダービー卿チャレンジトロフィー','ダービー卿チャレンジT','チャーチルダウンズカップ','チャーチルダウンズC','アンタレスステークス','アンタレスS','福島牝馬ステークス','福島牝馬S','エプソムカップ','エプソムC','ユニコーンステークス','ユニコーンS','平安ステークス','平安S','葵ステークス','葵S','新潟大賞典','府中牝馬ステークス','府中牝馬S','しらさぎステークス','しらさぎS','ラジオNIKKEI賞','函館記念','北九州記念','七夕賞','小倉記念','函館2歳ステークス','函館2歳S','関屋記念','東海ステークス','東海S','アイビスサマーダッシュ','アイビスSD','クイーンステークス','クイーンS','エルムステークス','エルムS','レパードステークス','レパードS','CBC賞','中京記念','新潟2歳ステークス','新潟2歳S','キーンランドカップ','キーンランドC','新潟記念','中京2歳ステークス','中京2歳S','京成杯オータムハンデ','京成杯オータムH','札幌2歳ステークス','札幌2歳S','チャレンジカップ','チャレンジC','シリウスステークス','シリウスS','サウジアラビアロイヤルカップ','サウジアラビアロイヤルC','アルテミスステークス','アルテミスS','ファンタジーステークス','ファンタジーS','みやこステークス','みやこS','武蔵野ステークス','武蔵野S','福島記念','京都2歳ステークス','京都2歳S','京阪杯','鳴尾記念','中日新聞杯','カペラステークス','カペラS','ターコイズステークス','ターコイズS']
+};
+function normalizeRaceNameForGrade(value){return norm(String(value||'').replace(/第\s*\d+\s*回/g,'').replace(/[（(].*?[）)]/g,'').replace(/[・･]/g,''));}
+function resolveJraGrade(name,date){const title=normalizeRaceNameForGrade(name);if(!title)return '';const year=Number(String(date||'').slice(0,4));if(title.includes(normalizeRaceNameForGrade('プロキオンステークス')))return year===2026?'GⅡ':'GⅢ';if(year&&year!==2026)return '';const maps=JRA_GRADE_ALIASES_2026;for(const grade of ['GⅠ','GⅡ','GⅢ']){const aliases=maps[grade].slice().sort((a,b)=>normalizeRaceNameForGrade(b).length-normalizeRaceNameForGrade(a).length);for(const alias of aliases){const key=normalizeRaceNameForGrade(alias);if(key&&title.includes(key))return grade;}}
+ return '';
+}
+function parseJraPdfMeta(pages){
+ const first=pages[0],items=(first?.items||[]).filter(x=>x.y<90);
+ const text=normalizePdfText(items.slice().sort((a,b)=>a.y-b.y||a.x-b.x).map(x=>x.t).join(' '));
+ const dateM=text.match(/(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
+ const raceNoM=text.match(new RegExp('(?:^|\\s)('+JRA_VENUES.join('|')+')\\s*(\\d{1,2})R'))||text.match(new RegExp('('+JRA_VENUES.join('|')+')\\s*\\d{1,2}日\\s*(\\d{1,2})R'));
+ const venue=raceNoM?raceNoM[1]:(JRA_VENUES.find(v=>text.includes(v))||'');
+ const raceNumber=raceNoM?Number(raceNoM[2]||raceNoM[0].match(/(\d{1,2})R/)?.[1]):(text.match(/\b(\d{1,2})R\b/)?.[1]?Number(text.match(/\b(\d{1,2})R\b/)[1]):null);
+ let name='';
+ const titleM=text.match(/第\s*\d+\s*回\s*(.+?)(?=\s+(?:本賞金|付加賞)|$)/);
+ if(titleM)name=titleM[1].trim();
+ if(!name){const afterRace=text.match(new RegExp('(?:'+JRA_VENUES.join('|')+')\\s*\\d{1,2}R\\s*(?:第\\s*\\d+\\s*回\\s*)?(.+?)(?=\\s+(?:本賞金|付加賞)|$)'));if(afterRace)name=afterRace[1].trim();}
+ name=name.replace(/^第\s*\d+\s*回\s*/,'').replace(new RegExp('\\s+(?:'+JRA_VENUES.join('|')+')\\s*\\d{1,2}R.*$'),'').replace(/\s+/g,' ').trim();
+ const courseM=text.match(/コース\s*(\d{3,4})\s*m\s*(芝|ダ)/)||text.match(/(\d{3,4})\s*m\s*(芝|ダ)/);
+ const explicitGrade=text.match(/(?:Jpn\s*)?G\s*(Ⅰ|Ⅱ|Ⅲ|1|2|3|I{1,3})/i);
+ let grade=resolveJraGrade(name,dateM?`${dateM[1]}-${dateM[2]}-${dateM[3]}`:'');
+ if(!grade&&explicitGrade){const g=String(explicitGrade[1]).toUpperCase();grade=({'1':'GⅠ','2':'GⅡ','3':'GⅢ','I':'GⅠ','II':'GⅡ','III':'GⅢ','Ⅰ':'GⅠ','Ⅱ':'GⅡ','Ⅲ':'GⅢ'})[g]||'';}
+ return {name,date:dateM?`${dateM[1]}-${String(dateM[2]).padStart(2,'0')}-${String(dateM[3]).padStart(2,'0')}`:'',raceNumber,course:venue,distance:courseM?Number(courseM[1]):null,surface:courseM?(courseM[2]==='芝'?'芝':'ダート'):'',grade,rawHeader:text};
+}
+function parseJraPdfRun(block,left,right){
+ const lines=groupPdfLines(block.filter(x=>x.x>=left&&x.x<right));
+ const text=lines.map(x=>x.text).join(' '),compact=text.replace(/\s+/g,'');
+ const dateM=compact.match(/(20\d{2})[./年](\d{1,2})[./月](\d{1,2})/),rankM=compact.match(/(\d{1,2})着/);
+ if(!dateM&&!rankM)return null;
+ const distanceM=compact.match(/(\d{3,4})m?(芝|ダ)/),going=['稍重','不良','重','良'].find(x=>compact.includes(x))||'',course=JRA_VENUES.find(x=>compact.includes(x))||'';
+ let raceName='';for(const line of lines){const v=JRA_VENUES.find(x=>line.text.includes(x));if(v){raceName=line.text.replace(v,'').replace(/(?:OP|1勝ク|2勝ク|3勝ク)/g,'').trim();break;}}
+ const timeM=compact.match(/(\d{1,2}:\d{2}\.\d)/);let pass='';
+ if(timeM){const after=compact.slice(compact.indexOf(timeM[1])+timeM[1].length);pass=(after.match(/(\d{1,2}(?:-\d{1,2}){1,4})/)||[])[1]||'';}
+ const agariM=compact.match(/3F([\d.]+)/),marginMatches=[...compact.matchAll(/\((\d+(?:\.\d+)?)\)/g)],fieldM=compact.match(/(\d{1,2})頭/),horseNoM=compact.match(/(\d{1,2})番(?!人気)/),popularityM=compact.match(/(\d{1,2})番人気/);
+ let bodyWeight=null,carriedWeight=null,jockey='';
+ const weightLine=lines.find(line=>{const c=line.text.replace(/\s+/g,'');return /\d{3}kg/.test(c)&&/(?<!\d)\d{2}(?:\.\d)?kg/.test(c);});
+ if(weightLine){const c=weightLine.text.replace(/\s+/g,''),bwM=c.match(/(\d{3})kg/),after=bwM?c.slice(c.indexOf(bwM[0])+bwM[0].length):'',wtM=after.match(/(?<!\d)(\d{2}(?:\.\d)?)kg/);bodyWeight=bwM?Number(bwM[1]):null;if(wtM){carriedWeight=Number(wtM[1]);jockey=after.slice(0,wtM.index).replace(/[()]/g,'').trim();}}
+ return {date:dateM?`${dateM[1]}-${String(dateM[2]).padStart(2,'0')}-${String(dateM[3]).padStart(2,'0')}`:'',rank:rankM?Number(rankM[1]):null,distance:distanceM?Number(distanceM[1]):null,surface:distanceM?(distanceM[2]==='芝'?'芝':'ダート'):'',going,course,raceName,fieldSize:fieldM?Number(fieldM[1]):null,horseNumber:horseNoM?Number(horseNoM[1]):null,popularity:popularityM?Number(popularityM[1]):null,time:timeM?timeM[1]:'',pass,agari:agariM?Number(agariM[1]):null,margin:marginMatches.length?Number(marginMatches[marginMatches.length-1][1]):null,bodyWeight,weight:carriedWeight,jockey};
+}
+function parseJraPdfPage(page){
+ const items=page.items||[],anchors=[];
+ for(const x of items){if(x.x>=60&&x.x<=76&&/^\d{1,2}$/.test(x.t)&&x.y>95&&x.y<780){const n=Number(x.t);if(n>=1&&n<=18&&!anchors.some(a=>a.number===n&&Math.abs(a.y-x.y)<2.2))anchors.push({number:n,y:x.y});}}
+ anchors.sort((a,b)=>a.y-b.y);if(!anchors.length)return {horses:[],anchorCount:0};
+ const out=[];
+ for(let i=0;i<anchors.length;i++){
+  const a=anchors[i],top=i?(anchors[i-1].y+a.y)/2:98,bottom=i+1<anchors.length?(a.y+anchors[i+1].y)/2:780,block=items.filter(x=>x.y>=top&&x.y<bottom);
+  const leftLines=groupPdfLines(block.filter(x=>x.x>=74&&x.x<215)),nameLine=leftLines.find(line=>line.items.some(x=>x.x<165&&x.t!=='父'&&x.t!=='母')&&!line.text.includes('プレレーティング'));
+  let name='',odds=null,pop=null;
+  if(nameLine){const lineText=nameLine.text,compact=lineText.replace(/\s+/g,''),oddsPop=compact.match(/(\d{1,3}(?:\.\d+)?)\((\d+)番人気\)/),oddsOnly=compact.match(/(\d{1,3}(?:\.\d+)?)$/);if(oddsPop){odds=Number(oddsPop[1]);pop=Number(oddsPop[2]);name=compact.slice(0,oddsPop.index);}else{if(oddsOnly)odds=Number(oddsOnly[1]);name=oddsOnly?compact.slice(0,oddsOnly.index):compact;}name=name.replace(/\s+/g,'').trim();}
+  const bodyLine=leftLines.find(line=>/\d{3}kg/.test(line.text.replace(/\s+/g,''))),bodyCompact=bodyLine?.text.replace(/\s+/g,''),bodyM=bodyCompact?.match(/(\d{3})kg/),changeM=bodyCompact?.match(/\(([^)]*kg)\)/);
+  const centralLines=groupPdfLines(block.filter(x=>x.x>=215&&x.x<254)),centralText=centralLines.map(x=>x.text).join(' '),centralCompact=centralText.replace(/\s+/g,'');
+  const sexAgeM=centralCompact.match(/(牡|牝|セ|騙)(\d{1,2})/),currentWeightM=centralCompact.match(/(?<!\d)(\d{2}(?:\.\d)?)kg/);
+  let jockey='';for(const line of centralLines){const t=line.text.trim(),c=t.replace(/\s+/g,'');if(/(牡|牝|セ|騙)\d/.test(c)||/(?<!\d)\d{2}(?:\.\d)?kg/.test(c)||/^\d{2,3}$/.test(c))continue;if(/[一-龥ぁ-ゔァ-ヴA-Za-z.]/.test(t)){jockey=t.replace(/\s+/g,' ').trim();break;}}
+  const gateItem=block.filter(x=>x.x>=52&&x.x<62&&/^[1-8]$/.test(x.t)).sort((x,y)=>Math.abs(x.y-a.y)-Math.abs(y.y-a.y))[0];
+  const colRanges=[[254,327],[327,401],[401,475],[475,551]],pastRuns=colRanges.map(([l,r])=>parseJraPdfRun(block,l,r)).filter(Boolean).slice(0,4),rank=pastRuns[0]?.rank||0;
+  out.push({id:uid()+out.length,gate:gateItem?Number(gateItem.t):null,number:a.number,name,sex:sexAgeM?.[1]||'',age:sexAgeM?Number(sexAgeM[2]):null,jockey,weight:currentWeightM?Number(currentWeightM[1]):null,bodyWeight:bodyM?Number(bodyM[1]):null,bodyWeightChange:changeM?changeM[1]:'',pop,odds,last:rank,second:pastRuns[1]?.rank||0,third:pastRuns[2]?.rank||0,fourth:pastRuns[3]?.rank||0,margin:pastRuns[0]?.margin??null,agari:pastRuns[0]?.agari??null,style:'',mark:'',pastRuns});
+ }
+ return {horses:out,anchorCount:anchors.length};
+}
+function validateEntryDraft(list,meta){
+ const errors=[],warnings=[];
+ if(!Array.isArray(list)||list.length<3)errors.push('出走馬を3頭以上認識できませんでした。');
+ if(list.length>18)errors.push('18頭を超える馬データが検出されました。JRA出馬表の構造を確認してください。');
+ const seen=new Set();
+ for(const h of list||[]){
+  const n=Number(h.number);
+  if(!Number.isInteger(n)||n<1||n>18)errors.push(`馬番が不正です（${h.name||'馬名不明'}）。`);else if(seen.has(n))errors.push(`馬番${n}が重複しています。`);else seen.add(n);
+  if(!String(h.name||'').trim())errors.push(`馬番${h.number||'?'}の馬名を取得できませんでした。`);
+  if(!Number.isInteger(Number(h.gate))||Number(h.gate)<1||Number(h.gate)>8)errors.push(`馬番${h.number}の枠番を取得できませんでした。`);
+ }
+ if(!meta?.name)errors.push('レース名を取得できません。プレビューで補完してください。');
+ if(!/^20\d{2}-\d{2}-\d{2}$/.test(meta?.date||''))errors.push('開催日を取得できません。プレビューで補完してください。');
+ if(!JRA_VENUES.includes(meta?.course||''))errors.push('競馬場を取得できません。プレビューで補完してください。');
+ if(!Number.isFinite(Number(meta?.distance))||Number(meta.distance)<800)errors.push('距離を取得できません。プレビューで補完してください。');
+ if(!['芝','ダート'].includes(meta?.surface||''))errors.push('芝・ダートを取得できません。プレビューで補完してください。');
+ const missingJ=(list||[]).filter(x=>!x.jockey).length,missingSex=(list||[]).filter(x=>!x.sex||!x.age).length,missingBody=(list||[]).filter(x=>x.bodyWeight==null||!Number.isFinite(Number(x.bodyWeight))).length,missingW=(list||[]).filter(x=>x.weight==null||!Number.isFinite(Number(x.weight))).length,missingPast=(list||[]).filter(x=>!x.pastRuns?.length).length,missingMarket=(list||[]).filter(x=>!Number.isFinite(Number(x.odds))||Number(x.odds)<=0||!Number.isFinite(Number(x.pop))||Number(x.pop)<=0).length;
+ if(missingJ)warnings.push(`騎手を取得できない馬：${missingJ}頭`);if(missingSex)warnings.push(`性齢を取得できない馬：${missingSex}頭`);if(missingW)warnings.push(`斤量を取得できない馬：${missingW}頭`);if(missingBody)warnings.push(`馬体重を取得できない馬：${missingBody}頭`);if(missingMarket)warnings.push(`人気または単勝オッズを取得できない馬：${missingMarket}頭`);if(missingPast)warnings.push(`過去走を取得できない馬：${missingPast}頭（新馬等を含む可能性があります）`);
+ if(!meta?.raceNumber)warnings.push('レース番号を取得できませんでした。開催情報を確認してください。');
+ if(!meta?.grade)warnings.push('レース名のグレード対照表に該当しませんでした。グレードを確認してください。');
+ const nums=[...seen].sort((a,b)=>a-b);if(nums.length&&nums.some((n,i)=>n!==i+1))warnings.push('馬番に欠番があります。取消・除外またはPDFの読み取り漏れがないか確認してください。');
+ return {ok:errors.length===0,errors,warnings};
+}
+function prepareEntryDraft(list,meta,source='pdf',anchorCount=null){
+ const incoming=Array.isArray(list)?list:[];
+ entryDraft=incoming.map((h,i)=>({
+  id:h.id||uid()+i,
+  gate:h.gate==null?null:num(h.gate,null),
+  number:h.number==null?null:num(h.number,null),
+  name:String(h.name||'').trim(),
+  sex:String(h.sex||'').trim(),
+  age:h.age==null||h.age===''?null:num(h.age,null),
+  jockey:String(h.jockey||'').trim(),
+  weight:h.weight==null||h.weight===''?null:num(h.weight,null),
+  bodyWeight:h.bodyWeight==null||h.bodyWeight===''?null:num(h.bodyWeight,null),
+  bodyWeightChange:String(h.bodyWeightChange||'').trim(),
+  pop:h.pop==null||h.pop===''?null:num(h.pop,null),
+  odds:h.odds==null||h.odds===''?null:num(h.odds,null),
+  last:num(h.last,0),second:num(h.second,0),third:num(h.third,0),fourth:num(h.fourth,0),
+  margin:h.margin==null?null:num(h.margin,null),agari:h.agari==null?null:num(h.agari,null),
+  style:String(h.style||''),mark:String(h.mark||''),
+  pastRuns:(Array.isArray(h.pastRuns)?h.pastRuns:[]).slice(0,4).map(r=>({...r}))
+ }));
+ entryDraftMeta={...(meta||{})};
+ if(!entryDraftMeta.grade)entryDraftMeta.grade=resolveJraGrade(entryDraftMeta.name,entryDraftMeta.date);
+ entryDraftDiagnostics={source,anchorCount,extraError:''};
+ if(source==='pdf'&&Number.isFinite(Number(anchorCount))&&Number(anchorCount)!==entryDraft.length){
+  entryDraftDiagnostics.extraError=`PDFの馬番アンカー数（${anchorCount}）と抽出頭数（${entryDraft.length}）が一致しません。登録を停止しました。`;
+ }
+ if(entryDraft.length>18)entryDraftDiagnostics.extraError=`18頭を超える出走馬（${entryDraft.length}頭）が検出されました。未対応レイアウトまたは誤認識の可能性があるため登録できません。`;
+ renderEntryPreview();
+ const validation=validateEntryDraft(entryDraft,entryDraftMeta);
+ if(entryDraftDiagnostics.extraError||!validation.ok){
+  setStatus('entryStatus','PDFをプレビューに変換しましたが、必須情報または頭数に不整合があります。内容を確認・修正してください。','err');
+ }else{
+  const warningCount=validation.warnings.length;
+  setStatus('entryStatus',`${entryDraft.length}頭を解析しました。レース条件・馬ごとの情報を確認してから登録してください。${warningCount?` 確認事項：${warningCount}件。`:''}`,'ok');
+ }
+}
+
+function renderEntryPreview(){
+ if(!entryDraft.length){$('entryPreview').innerHTML='';return;}
+ const v=validateEntryDraft(entryDraft,entryDraftMeta||{}),m=entryDraftMeta||{};if(entryDraftDiagnostics.extraError)v.errors.push(entryDraftDiagnostics.extraError);v.ok=v.errors.length===0;
+ const metaField=(k,label,value,type='text')=>`<div class="field"><label>${label}</label><input data-emeta="${k}" type="${type}" value="${esc(value??'')}"></div>`;
+ const metaSelect=(k,label,value,opts)=>`<div class="field"><label>${label}</label><select data-emeta="${k}">${opts.map(o=>`<option value="${esc(o)}" ${String(value??'')===String(o)?'selected':''}>${o||'未設定・要確認'}</option>`).join('')}</select></div>`;
+ $('entryPreview').innerHTML=`<div class="panel" style="padding:12px"><h3 style="font-size:14px;margin:0 0 8px">出馬表PDF解析プレビュー（${entryDraft.length}頭）</h3><p class="hint">馬番・馬名を基準に馬ごとの情報を抽出しています。登録前に全頭を確認してください。馬場状態は出馬表から取得しないため、レース設定で別途指定します。</p><div class="fields">${metaField('name','レース名',m.name)}${metaField('date','開催日',m.date,'date')}${metaField('raceNumber','レース番号',m.raceNumber,'number')}${metaSelect('grade','グレード',m.grade||'', ['', 'GⅠ','GⅡ','GⅢ'])}${metaSelect('course','競馬場',m.course||'', ['',...JRA_VENUES])}${metaField('distance','距離（m）',m.distance,'number')}${metaSelect('surface','芝・ダート',m.surface||'', ['', '芝','ダート'])}</div>${v.errors.length?`<div class="warning"><b>登録できません。</b><br>${v.errors.map(esc).join('<br>')}</div>`:''}${v.warnings.length?`<div class="warning" style="margin-top:8px"><b>確認事項</b><br>${v.warnings.map(esc).join('<br>')}</div>`:''}<div class="table-wrap" style="margin-top:10px"><table style="min-width:1150px"><thead><tr><th>枠</th><th>馬番</th><th>馬名</th><th>性別</th><th>年齢</th><th>騎手</th><th>斤量</th><th>馬体重</th><th>馬体重増減</th><th>人気</th><th>単勝オッズ</th><th>過去走数</th><th>過去4走概要</th></tr></thead><tbody>${entryDraft.map((h,i)=>`<tr>${[['gate',h.gate,'number'],['number',h.number,'number'],['name',h.name,'text'],['sex',h.sex,'text'],['age',h.age,'number'],['jockey',h.jockey,'text'],['weight',h.weight,'number'],['bodyWeight',h.bodyWeight,'number'],['bodyWeightChange',h.bodyWeightChange,'text'],['pop',h.pop,'number'],['odds',h.odds,'number']].map(([f,val,t])=>`<td><input class="cell-input" data-ei="${i}" data-ef="${f}" type="${t}" value="${esc(val??'')}"></td>`).join('')}<td>${h.pastRuns?.length||0}</td><td>${(h.pastRuns||[]).length?`<details><summary>${h.pastRuns.length}走の詳細</summary><div style="min-width:360px;white-space:normal">${h.pastRuns.map((r,j)=>`<div style="padding:4px 0;border-bottom:1px solid var(--line)"><b>${j+1}走目</b> ${esc(r.date||'日付不明')} ${esc(r.course||'')} ${esc(r.raceName||'')}｜${r.distance||'—'}m ${esc(r.surface||'')}・${esc(r.going||'馬場不明')}｜${r.rank||'—'}着 着差${r.margin??'—'}｜${esc(r.time||'')}｜通過 ${esc(r.pass||'—')}｜上がり${r.agari??'—'}｜馬体重${r.bodyWeight??'—'}kg｜斤量${r.weight??'—'}kg｜${esc(r.jockey||'')}</div>`).join('')}</div></details>`:'—'}</td></tr>`).join('')}</tbody></table></div><div class="actions"><button id="registerEntryBtn" ${v.ok?'':'disabled'}>確認して出走馬を登録</button><button class="secondary" id="discardEntryBtn">プレビューを破棄</button></div></div>`;
+ $('entryPreview').querySelectorAll('[data-ei]').forEach(el=>el.addEventListener('change',e=>{const i=num(e.target.dataset.ei),f=e.target.dataset.ef,val=e.target.value;entryDraft[i][f]=['gate','number','age','weight','bodyWeight','pop','odds'].includes(f)?(val===''?null:num(val,null)):val;renderEntryPreview();}));
+ $('entryPreview').querySelectorAll('[data-emeta]').forEach(el=>el.addEventListener('change',e=>{const f=e.target.dataset.emeta,val=e.target.value;entryDraftMeta[f]=['raceNumber','distance'].includes(f)?(val===''?null:num(val,null)):val;if(f==='name')entryDraftMeta.grade=resolveJraGrade(val,entryDraftMeta.date);renderEntryPreview();}));
+ $('registerEntryBtn').onclick=registerEntryDraft;$('discardEntryBtn').onclick=()=>{entryDraft=[];entryDraftMeta=null;entryDraftDiagnostics={};$('entryPreview').innerHTML='';setStatus('entryStatus','解析プレビューを破棄しました。','ok')};
+}
+function applyEntryMeta(meta){
+ if(meta.name)$('raceName').value=meta.name;
+ if(meta.date)$('raceDate').value=meta.date;
+ if(meta.raceNumber)$('raceNumber').value=meta.raceNumber;
+ $('grade').value=meta.grade||'';
+ if(meta.course)$('course').value=meta.course;
+ if(meta.distance)$('distance').value=meta.distance;
+ if(meta.surface)$('surface').value=meta.surface;
+ // 馬場状態は出馬表の情報ではない。別レースの状態を誤って引き継がないよう未設定に戻す。
+ $('going').value='';
+}
+function pastRunKey(run){return [run.date||'',norm(run.raceName||run.name||''),run.course||'',run.distance||'',run.surface||''].join('|');}
+function enrichFromHorseRecords(list){
+ return (list||[]).map(h=>{
+  const record=horseRecords.find(x=>norm(x.name)===norm(h.name)),current=Array.isArray(h.pastRuns)?h.pastRuns:[],stored=Array.isArray(record?.runs)?record.runs:[];
+  const merged=[],seen=new Set();
+  for(const run of [...current,...stored]){const key=pastRunKey(run);if(seen.has(key))continue;seen.add(key);merged.push({...run});}
+  merged.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  const runs=merged.slice(0,4);
+  return {...h,pastRuns:runs,last:runs[0]?.rank??h.last??0,second:runs[1]?.rank??h.second??0,third:runs[2]?.rank??h.third??0,fourth:runs[3]?.rank??h.fourth??0,margin:runs[0]?.margin??h.margin??null,agari:runs[0]?.agari??h.agari??null};
+ });
+}
+async function registerEntryDraft(){
+ const v=validateEntryDraft(entryDraft,entryDraftMeta||{});
+ if(entryDraftDiagnostics.extraError||!v.ok){setStatus('entryStatus','必須項目または馬番に不整合があるため登録できません。プレビューを確認してください。','err');return;}
+ if(horses.length&&!confirm('現在画面に表示されている出走馬データを、今回確認した出馬表の内容に置き換えますか？予測履歴・確定結果は保持されます。'))return;
+ try{
+  const parsed=enrichFromHorseRecords(entryDraft.map((h,i)=>({...h,id:uid()+i,pastRuns:Array.isArray(h.pastRuns)?h.pastRuns.slice(0,4):[]}))).sort((a,b)=>a.number-b.number);
+  applyEntryMeta(entryDraftMeta||{});
+  horses=parsed;
+  render();
+  await save();
+  const registeredCount=horses.length;
+  entryDraft=[];entryDraftMeta=null;entryDraftDiagnostics={};$('entryPreview').innerHTML='';
+  setStatus('entryStatus',`${registeredCount}頭を登録しました。レース設定と予測結果を更新しました。馬場状態はレース設定で別途指定してください。`,'ok');
+ }catch(err){setStatus('entryStatus','登録処理でエラーが発生しました。出走馬データは切り替えていません：'+(err?.message||err),'err');}
+}
+function extractMetaFromPlainText(text){const t=normalizePdfText(text);const d=t.match(/(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/);const venue=JRA_VENUES.find(v=>t.includes(v))||'';const rn=t.match(new RegExp('(?:'+JRA_VENUES.join('|')+')\\s*(\\d{1,2})R'));const tm=t.match(/第\s*\d+\s*回\s*(.+?)(?=\s+(?:東京|中山|京都|阪神|中京|新潟|福島|札幌|函館|小倉)\s*\d{1,2}R|\s+本賞金|$)/);const cm=t.match(/コース\s*(\d{3,4})\s*m\s*(芝|ダ)/)||t.match(/(\d{3,4})\s*m\s*(芝|ダ)/);const name=tm?tm[1].trim().replace(/^第\s*\d+\s*回\s*/,''):'';const date=d?`${d[1]}-${String(d[2]).padStart(2,'0')}-${String(d[3]).padStart(2,'0')}`:'';return {name,date,raceNumber:rn?Number(rn[1]):null,course:venue,distance:cm?Number(cm[1]):null,surface:cm?(cm[2]==='芝'?'芝':'ダート'):'',grade:resolveJraGrade(name,date)};}
+function parseEntryTextToDraft(){const raw=$('entryText').value;if(!raw.trim()){setStatus('entryStatus','全文テキストを貼り付けてください。','err');return;}const parsed=parseEntryText(raw);const meta=extractMetaFromPlainText(raw);if(!parsed.length){setStatus('entryStatus','全文テキストを出走馬データとして認識できませんでした。JRA公式PDFのアップロードをお試しください。数字だけの行を馬データと推測して登録することはしません。','err');return;}prepareEntryDraft(parsed,meta,'clipboard');}
+async function extractPdfPositioned(file){const pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.mjs');pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.mjs';const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),useSystemFonts:true}).promise;const pages=[];let ocrWorker=null,ocrPages=0;try{for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n),content=await page.getTextContent(),view=page.view,width=view[2]-view[0],height=view[3]-view[1],sx=595/width,sy=842/height,sourceItems=(content.items||[]).filter(it=>it.str?.trim()&&Array.isArray(it.transform)&&it.transform.length>=6);let items=[];if(sourceItems.length>=20){for(const it of sourceItems){const t=normalizePdfText(it.str);if(!t)continue;items.push({x:(it.transform[4]-view[0])*sx,y:(view[3]-it.transform[5])*sy,t});}}else{if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');if(!ocrWorker)ocrWorker=await Tesseract.createWorker('jpn+eng',1,{logger:m=>{if(m.status)setStatus('entryStatus',`PDF画像をOCR解析中：${m.status} ${m.progress?Math.round(m.progress*100)+'%':''}`)}});const viewport=page.getViewport({scale:2.4}),canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);const ctx=canvas.getContext('2d');if(!ctx)throw new Error('PDFページ画像を作成できませんでした。');await page.render({canvasContext:ctx,viewport}).promise;const {data}=await ocrWorker.recognize(canvas);items=(data.words||[]).filter(w=>w.text?.trim()&&w.bbox).map(w=>({x:w.bbox.x0*595/viewport.width,y:w.bbox.y0*842/viewport.height,t:normalizePdfText(w.text)}));canvas.width=0;canvas.height=0;ocrPages++;}pages.push({items,width,height,pageNumber:n,ocrUsed:sourceItems.length<20});}}finally{if(ocrWorker)await ocrWorker.terminate();}return {pages,numPages:pdf.numPages,ocrPages};}
+function parseJraPdfDocument(doc){const pages=(doc.pages||[]).map(page=>({...page,items:(page.items||[]).map(item=>({...item,t:normalizePdfText(item.t)}))}));const meta=parseJraPdfMeta(pages),horses=[];let anchorCount=0;for(const page of pages){const parsed=parseJraPdfPage(page);horses.push(...parsed.horses);anchorCount+=parsed.anchorCount;}const seen=new Set();const duplicate=[];for(const h of horses){if(seen.has(Number(h.number)))duplicate.push(h.number);seen.add(Number(h.number));}return {horses,meta,anchorCount,duplicate};}
 async function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('外部ライブラリを読み込めませんでした'));document.head.appendChild(s);});}
 async function extractPdf(file){const pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.mjs');pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.mjs';const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let all='';for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n);const content=await page.getTextContent();const rows=new Map();for(const it of content.items){if(!it.str?.trim())continue;const y=Math.round(it.transform?.[5]||0);if(!rows.has(y))rows.set(y,[]);rows.get(y).push({x:it.transform?.[4]||0,s:it.str});}const ys=[...rows.keys()].sort((a,b)=>b-a);for(const y of ys){all+=rows.get(y).sort((a,b)=>a.x-b.x).map(x=>x.s).join('\t')+'\n';}}return all;}
-$('entryParseBtn').onclick=()=>importEntries();$('clearEntryTextBtn').onclick=()=>{$('entryText').value='';setStatus('entryStatus','貼り付け入力欄のみクリアしました。登録済みデータは保持されています。','ok')};$('entryCsv').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('entryText').value=await f.text();importEntries();e.target.value=''};$('entryPdf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{$('entryStatus').textContent='PDFの文字情報を抽出しています…';$('entryText').value=await extractPdf(f);importEntries();}catch(err){setStatus('entryStatus','PDFを解析できませんでした：'+err.message,'err');}e.target.value=''};
+$('entryParseBtn').onclick=parseEntryTextToDraft;$('clearEntryTextBtn').onclick=()=>{$('entryText').value='';setStatus('entryStatus','貼り付け入力欄のみクリアしました。登録済みデータは保持されています。','ok')};$('entryPdf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{setStatus('entryStatus','PDFの文字情報と配置座標を抽出しています…');const doc=await extractPdfPositioned(f);const parsed=parseJraPdfDocument(doc);if(!parsed.horses.length)throw new Error('JRA出馬表の馬番列を識別できませんでした。文字情報がない画像PDF、または未対応レイアウトの可能性があります。');if(parsed.duplicate.length)throw new Error('馬番が重複して検出されました：'+parsed.duplicate.join(',')+'。登録を中止しました。');prepareEntryDraft(parsed.horses,parsed.meta,'pdf',parsed.anchorCount);if(doc.ocrPages)setStatus('entryStatus',`${parsed.horses.length}頭をOCRで解析しました（${doc.ocrPages}ページ）。画像認識の誤りがあり得るため、馬番・馬名・全項目を必ず確認してから登録してください。`,'ok');}catch(err){entryDraft=[];entryDraftMeta=null;$('entryPreview').innerHTML='';setStatus('entryStatus','PDFを登録用データに変換できませんでした：'+err.message,'err');}e.target.value=''};
 function parseResultText(text){const raw=text.replace(/\r/g,'').trim();if(!raw)return [];const delim=detectDelimiter(raw);const lines=raw.split('\n').filter(x=>x.trim());const mat=lines.map(x=>parseDelimitedLine(x,delim).map(y=>y.trim()));const headAt=mat.findIndex(row=>{const hh=row.map(norm);return findCol(hh,[/着順/,/^順位$/])>=0&&findCol(hh,[/馬番/])>=0;});
  if(headAt>=0){const heads=mat[headAt].map(norm);const ix={rank:findCol(heads,[/着順/,/^順位$/]),number:findCol(heads,[/馬番/]),name:findCol(heads,[/馬名/]),sexage:findCol(heads,[/性齢/]),sex:findCol(heads,[/^性別$/]),age:findCol(heads,[/^年齢$/]),weight:findCol(heads,[/斤量/]),jockey:findCol(heads,[/騎手/]),time:findCol(heads,[/タイム/,/走破時計/]),margin:findCol(heads,[/着差/]),agari:findCol(heads,[/上がり3?f/,/上り3?f/,/後3f/]),pass:findCol(heads,[/通過/,/コーナー/]),body:findCol(heads,[/馬体重/]),pop:findCol(heads,[/人気/]),odds:findCol(heads,[/単勝オッズ/,/^オッズ$/]),payout:findCol(heads,[/単勝払戻/,/単勝配当/,/払戻金/])};return mat.slice(headAt+1).map((p,i)=>{const sa=ix.sexage>=0?(p[ix.sexage]||'').match(/(牡|牝|セ|騙)?\s*(\d{1,2})?/):null;return {id:uid()+i,rank:num(p[ix.rank]),number:num(p[ix.number]),name:ix.name>=0?p[ix.name]||'':'',sex:ix.sex>=0?p[ix.sex]||sa?.[1]||'':sa?.[1]||'',age:ix.age>=0?p[ix.age]||sa?.[2]||'':sa?.[2]||'',weight:ix.weight>=0?num(p[ix.weight],null):null,jockey:ix.jockey>=0?p[ix.jockey]||'':'',time:ix.time>=0?p[ix.time]||'':'',margin:ix.margin>=0?p[ix.margin]||'':'',agari:ix.agari>=0?num(p[ix.agari],null):null,pass:ix.pass>=0?p[ix.pass]||'':'',bodyWeight:ix.body>=0?p[ix.body]||'':'',pop:ix.pop>=0?num(p[ix.pop],null):null,odds:ix.odds>=0?num(p[ix.odds],null):null,winPayout:ix.payout>=0?num(p[ix.payout],null):null};}).filter(x=>x.number>0&&x.rank>0);}
  const jraRows=[];for(const line of lines){const m=line.trim().match(/^(\d{1,2})\s+(\d{1,2})\s+(\d{1,2})\s+(.+?)\s+(牡|牝|セ|騙)\s*(\d{1,2})\s+([\d.]+)\s+(.+?)\s+(\d:\d{2}\.\d)\s+([^\s]+)\s+([\d.]+)(?:\s+(\d+)人気)?/);if(m)jraRows.push({id:uid()+jraRows.length,rank:num(m[1]),gate:num(m[2]),number:num(m[3]),name:m[4].trim(),sex:m[5],age:m[6],weight:num(m[7]),jockey:m[8].trim(),time:m[9],margin:m[10],agari:num(m[11]),pop:num(m[12],null)});}if(jraRows.length)return jraRows;
@@ -160,20 +473,20 @@ $('ocrBtn').onclick=async()=>{const f=$('resultImage').files[0];if(!f){setStatus
 function renderResultPreview(){if(!resultDraft.length){$('resultPreview').innerHTML='<div class="warning">結果データを認識できませんでした。テキストを調整するか「馬番,着順」の簡易形式で入力してください。</div>';setStatus('resultStatus','取り込み可能な結果行がありません。','err');return;}$('resultPreview').innerHTML=`<h3 style="font-size:13px;margin:0 0 7px">解析プレビュー・修正（${resultDraft.length}頭）</h3><div class="table-wrap"><table style="min-width:1000px"><thead><tr><th>着順</th><th>馬番</th><th>馬名</th><th>騎手</th><th>斤量</th><th>タイム</th><th>着差</th><th>上がり3F</th><th>通過順位</th><th>馬体重</th><th>単勝払戻</th></tr></thead><tbody>${resultDraft.map((r,i)=>`<tr class="preview-row">${[['rank',r.rank],['number',r.number],['name',r.name],['jockey',r.jockey],['weight',r.weight],['time',r.time],['margin',r.margin],['agari',r.agari],['pass',r.pass],['bodyWeight',r.bodyWeight],['winPayout',r.winPayout]].map(([f,v])=>`<td><input data-ri="${i}" data-rf="${f}" value="${esc(v??'')}"></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="actions"><button id="registerResultBtn">確認した結果を登録・照合</button><button class="secondary" id="discardResultBtn">プレビューを破棄</button></div>`;
  $('resultPreview').querySelectorAll('input').forEach(el=>el.addEventListener('change',e=>{const i=num(e.target.dataset.ri),f=e.target.dataset.rf;resultDraft[i][f]=['rank','number','weight','agari','winPayout'].includes(f)?(e.target.value===''?null:num(e.target.value)):e.target.value;}));$('registerResultBtn').onclick=registerResults;$('discardResultBtn').onclick=()=>{$('resultPreview').innerHTML='';resultDraft=[];setStatus('resultStatus','プレビューを破棄しました。','ok')};setStatus('resultStatus','解析結果を確認・修正してから登録してください。','ok');}
 async function registerResults(){const valid=resultDraft.filter(r=>r.number>0&&r.rank>0);if(!valid.length){setStatus('resultStatus','馬番・着順が入力された行がありません。','err');return;}const seen=new Set();for(const r of valid){if(seen.has(r.number)){setStatus('resultStatus',`馬番${r.number}が重複しています。確認してください。`,'err');return;}seen.add(r.number);}const info=raceInfo(),key=raceKey(info);for(const r of valid){const cur=horses.find(h=>Number(h.number)===Number(r.number));if(cur){r.name=r.name||cur.name;r.sex=r.sex||cur.sex||'';r.age=r.age||cur.age||'';r.jockey=r.jockey||cur.jockey||'';r.weight=r.weight??cur.weight??null;}}const rec={id:uid(),race:info,raceKey:key,recordedAt:new Date().toISOString(),source:'import',results:valid.map(r=>({...r}))};const existing=raceResults.findIndex(x=>x.raceKey===key);if(existing>=0){if(!confirm('同じレースの結果が既に登録されています。既存結果を今回の内容で更新しますか？'))return;raceResults[existing]=rec;}else raceResults.push(rec);for(const r of valid){const current=horses.find(h=>Number(h.number)===Number(r.number));const name=r.name||current?.name;if(!name)continue;let hr=horseRecords.find(x=>norm(x.name)===norm(name));if(!hr){hr={name,runs:[]};horseRecords.push(hr);}const run={date:info.date,raceName:info.name,rank:Number(r.rank),margin:r.margin,agari:r.agari,distance:info.distance,surface:info.surface,course:info.course,going:info.going,weight:r.weight,jockey:r.jockey||current?.jockey||'',sex:r.sex||current?.sex||'',age:r.age||current?.age||'',time:r.time,pass:r.pass,bodyWeight:r.bodyWeight};const runKey=[run.date,run.raceName].join('|');const prior=hr.runs.findIndex(x=>[x.date,x.raceName||''].join('|')===runKey);if(prior>=0)hr.runs[prior]=run;else hr.runs.unshift(run);hr.runs=hr.runs.slice(0,50);if(current){current.pastRuns=[run,...(current.pastRuns||[]).filter(x=>[x.date||'',x.raceName||''].join('|')!==runKey)].slice(0,4);current.last=run.rank;}}await save();render();renderVerification();$('resultRegisteredStatus').textContent=`${info.name}の結果 ${valid.length}頭分を登録しました。`;const matched=history.filter(h=>h.raceKey===key).length;setStatus('resultStatus',matched?`${valid.length}頭の結果を登録しました。保存済み予測 ${matched}件と照合できます。`:`${valid.length}頭の結果を登録しました。同一レースの事前予測スナップショットは見つかりませんでした。今後の検証のため結果は保存されています。`,matched?'ok':'');$('resultPreview').innerHTML='';}
-function snapshot(){return {app:'JRA重賞競馬予想シミュレーター',version:'2.0',savedAt:new Date().toISOString(),race:raceInfo(),bias:{inner:$('biasInner').checked,outer:$('biasOuter').checked,lastWin:$('biasLastWin').checked,popular:$('biasPopular').checked,chaos:$('biasChaos').checked},horses,history,raceResults,horseRecords};}
-function applySnapshot(d){if(!d||!Array.isArray(d.horses))throw Error('バックアップ形式が正しくありません');const r=d.race||{};$('raceName').value=r.name||'';$('raceDate').value=r.date||'';$('grade').value=r.grade||'GⅡ';$('surface').value=r.surface||'芝';$('course').value=r.course||'東京';$('distance').value=r.distance||2000;$('going').value=r.going||'良';const b=d.bias||{};for(const [id,k] of [['biasInner','inner'],['biasOuter','outer'],['biasLastWin','lastWin'],['biasPopular','popular'],['biasChaos','chaos']])$(id).checked=!!b[k];horses=d.horses.map((h,i)=>({id:h.id??i+1,gate:num(h.gate,1),number:num(h.number,i+1),name:String(h.name||'馬'+(i+1)),sex:String(h.sex||''),age:h.age??'',jockey:String(h.jockey||''),weight:h.weight==null?null:num(h.weight),style:String(h.style||''),pop:num(h.pop,0),last:num(h.last,0),second:num(h.second,0),third:num(h.third,0),fourth:num(h.fourth,0),margin:num(h.margin,1),agari:num(h.agari,35),odds:num(h.odds,0),mark:marks.includes(h.mark)?h.mark:'',pastRuns:Array.isArray(h.pastRuns)?h.pastRuns:[]}));
+function snapshot(){return {app:'JRA重賞競馬予想シミュレーター',version:'2.4',savedAt:new Date().toISOString(),race:raceInfo(),bias:{inner:$('biasInner').checked,outer:$('biasOuter').checked,lastWin:$('biasLastWin').checked,popular:$('biasPopular').checked,chaos:$('biasChaos').checked},horses,history,raceResults,horseRecords};}
+function applySnapshot(d){if(!d||!Array.isArray(d.horses))throw Error('バックアップ形式が正しくありません');const r=d.race||{};$('raceName').value=r.name||'';$('raceDate').value=r.date||'';$('raceNumber').value=r.raceNumber??'';$('grade').value=r.grade??'GⅡ';$('surface').value=r.surface||'芝';$('course').value=r.course||'東京';$('distance').value=r.distance||2000;$('going').value=r.going??'良';const b=d.bias||{};for(const [id,k] of [['biasInner','inner'],['biasOuter','outer'],['biasLastWin','lastWin'],['biasPopular','popular'],['biasChaos','chaos']])$(id).checked=!!b[k];horses=d.horses.map((h,i)=>({id:h.id??i+1,gate:num(h.gate,1),number:num(h.number,i+1),name:String(h.name||'馬'+(i+1)),sex:String(h.sex||''),age:h.age??'',jockey:String(h.jockey||''),weight:h.weight==null?null:num(h.weight),bodyWeight:h.bodyWeight==null?null:num(h.bodyWeight),bodyWeightChange:String(h.bodyWeightChange||''),style:String(h.style||''),pop:num(h.pop,0),last:num(h.last,0),second:num(h.second,0),third:num(h.third,0),fourth:num(h.fourth,0),margin:num(h.margin,1),agari:num(h.agari,35),odds:num(h.odds,0),mark:marks.includes(h.mark)?h.mark:'',pastRuns:Array.isArray(h.pastRuns)?h.pastRuns:[]}));
  history=Array.isArray(d.history)?d.history:[];raceResults=Array.isArray(d.raceResults)?d.raceResults:[];horseRecords=Array.isArray(d.horseRecords)?d.horseRecords:[];for(const old of history){if(old.results&&!old.raceKey&&old.race){const k=raceKey(old.race);old.raceKey=k;if(!raceResults.some(x=>x.raceKey===k)){raceResults.push({id:uid(),race:old.race,raceKey:k,recordedAt:old.recordedAt||new Date().toISOString(),source:'legacy-import',results:Object.entries(old.results).map(([number,rank])=>({number:Number(number),rank:Number(rank),name:(old.predictions||[]).find(p=>Number(p.number)===Number(number))?.name||''}))});}}}render();}
 async function dbSave(data){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){try{localStorage.setItem('jra_gr_sim_v1',JSON.stringify(data));resolve();}catch(e){reject(e)}return;}const req=indexedDB.open('JRA_Graded_Simulator',1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('state'))db.createObjectStore('state');};req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,tx=db.transaction('state','readwrite');tx.objectStore('state').put(data,'current');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};};});}
 async function dbLoad(){return new Promise(resolve=>{if(!('indexedDB'in window)){try{resolve(JSON.parse(localStorage.getItem('jra_gr_sim_v1')||'null'))}catch(e){resolve(null)}return;}const req=indexedDB.open('JRA_Graded_Simulator',1);req.onerror=()=>resolve(null);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('state'))db.createObjectStore('state');};req.onsuccess=()=>{const db=req.result,tx=db.transaction('state','readonly'),get=tx.objectStore('state').get('current');get.onsuccess=()=>resolve(get.result||null);get.onerror=()=>resolve(null);tx.oncomplete=()=>db.close()};});}
 async function save(){try{await dbSave(snapshot());}catch(e){setStatus('entryStatus','保存できませんでした：'+e.message,'err');}}
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function savePrediction(){if(!horses.length){setStatus('predictionStatus','先に出馬表を取り込んでください。','err');return;}const info=raceInfo(),key=raceKey(info);if(raceResults.some(r=>r.raceKey===key)){setStatus('predictionStatus','このレースの確定結果は既に登録済みです。結果登録後の予測を事前予測として保存することはできません。','err');return;}if(history.some(h=>h.raceKey===key&&h.modelVersion===MODEL_VERSION)&&!confirm('同一レース・同一モデルの予測が既に保存されています。追加スナップショットとして保存しますか？'))return;const data=scores();const record={id:uid(),race:info,raceKey:key,recordedAt:new Date().toISOString(),modelVersion:MODEL_VERSION,predictions:data.map(h=>({number:h.number,name:h.name,gate:h.gate,sex:h.sex,age:h.age,jockey:h.jockey,weight:h.weight,style:h.style,pop:h.pop,odds:h.odds,win:h.win,place:h.place,ev:h.ev,abilityScore:h.abilityScore,marketScore:h.marketScore,finalScore:h.finalScore,pastRuns:h.pastRuns||[]}))};history.push(record);save().then(()=>{setStatus('predictionStatus',`予測を固定保存しました（${record.predictions.length}頭・${new Date(record.recordedAt).toLocaleString('ja-JP')}）。`,'ok');renderVerification();});}
+function savePrediction(){if(!horses.length){setStatus('predictionStatus','先に出馬表を取り込んでください。','err');return;}const info=raceInfo(),key=raceKey(info);if(raceResults.some(r=>r.raceKey===key)){setStatus('predictionStatus','このレースの確定結果は既に登録済みです。結果登録後の予測を事前予測として保存することはできません。','err');return;}if(history.some(h=>h.raceKey===key&&h.modelVersion===MODEL_VERSION)&&!confirm('同一レース・同一モデルの予測が既に保存されています。追加スナップショットとして保存しますか？'))return;const data=scores();const record={id:uid(),race:info,raceKey:key,recordedAt:new Date().toISOString(),modelVersion:MODEL_VERSION,predictions:data.map(h=>({number:h.number,name:h.name,gate:h.gate,sex:h.sex,age:h.age,jockey:h.jockey,weight:h.weight,bodyWeight:h.bodyWeight,bodyWeightChange:h.bodyWeightChange,style:h.style,pop:h.pop,odds:h.odds,win:h.win,place:h.place,ev:h.ev,abilityScore:h.abilityScore,marketScore:h.marketScore,finalScore:h.finalScore,pastRuns:h.pastRuns||[]}))};history.push(record);save().then(()=>{setStatus('predictionStatus',`予測を固定保存しました（${record.predictions.length}頭・${new Date(record.recordedAt).toLocaleString('ja-JP')}）。`,'ok');renderVerification();});}
 function evaluate(pred,res){const map=new Map(res.results.map(x=>[Number(x.number),x]));const ps=pred.predictions||[];const winner=res.results.find(x=>Number(x.rank)===1);const bW=winner?ps.reduce((s,p)=>{const actual=Number(map.get(Number(p.number))?.rank)===1?1:0;return s+Math.pow(Number(p.win||0)/100-actual,2)},0)/Math.max(1,ps.length):null;const placeObserved=ps.filter(p=>map.has(Number(p.number)));const bP=placeObserved.length?placeObserved.reduce((s,p)=>{const actual=Number(map.get(Number(p.number)).rank)<=3?1:0;return s+Math.pow(Number(p.place||0)/100-actual,2)},0)/placeObserved.length:null;const top=[...ps].sort((a,b)=>b.win-a.win)[0],top3=[...ps].sort((a,b)=>b.place-a.place).slice(0,3),topEV=[...ps].sort((a,b)=>b.ev-a.ev)[0];const winnerRow=winner?map.get(Number(winner.number)):null;const payout=Number(winnerRow?.winPayout||0);const roiEligible=!!(winner&&payout>0);const roiReturn=roiEligible&&topEV&&Number(topEV.number)===Number(winner.number)?payout:0;const hit=!!(top&&winner&&Number(top.number)===Number(winner.number));const placeTested=top3.filter(p=>map.has(Number(p.number))).length;const placeHits=top3.filter(p=>map.has(Number(p.number))&&Number(map.get(Number(p.number)).rank)<=3).length;return {bW,bP,top,winner,hit,placeHits,placeTested,topEV,roiEligible,roiReturn};}
 function renderVerification(){const latestByModelRace=new Map();for(const h of history){const k=(h.raceKey||raceKey(h.race||{}))+'|'+(h.modelVersion||'legacy');const old=latestByModelRace.get(k);if(!old||String(h.recordedAt)>String(old.recordedAt))latestByModelRace.set(k,h);}const matched=[];for(const h of latestByModelRace.values()){const rr=raceResults.find(r=>r.raceKey===h.raceKey);if(rr)matched.push({h,rr,ev:evaluate(h,rr)});} const n=matched.length;$('metricRaces').textContent=n;const hit=n?matched.filter(x=>x.ev.hit).length/n*100:null;$('metricWinHit').textContent=hit===null?'—':pct(hit);$('metricBrier').textContent=n?fmt(matched.filter(x=>x.ev.bW!==null).reduce((s,x)=>s+x.ev.bW,0)/Math.max(1,matched.filter(x=>x.ev.bW!==null).length),4):'—';$('metricPlaceBrier').textContent=n?fmt(matched.filter(x=>x.ev.bP!==null).reduce((s,x)=>s+x.ev.bP,0)/Math.max(1,matched.filter(x=>x.ev.bP!==null).length),4):'—';const roiRows=matched.filter(x=>x.ev.roiEligible);$('metricEVROI').textContent=roiRows.length?pct(roiRows.reduce((s,x)=>s+x.ev.roiReturn,0)/(roiRows.length*100)*100):'—';$('verificationRows').innerHTML=matched.slice().reverse().map(x=>`<tr><td>${esc(x.h.race?.name||'レース')}</td><td>${new Date(x.h.recordedAt).toLocaleString('ja-JP')}</td><td>${esc(x.ev.top?.name||'—')}</td><td>${esc(x.ev.winner?.name||'—')}</td><td>${x.ev.hit?'的中':'不的中'}</td><td>${x.ev.placeHits}/${x.ev.placeTested}頭確認</td><td>${x.ev.bW===null?'—':fmt(x.ev.bW,4)}</td><td>${x.ev.bP===null?'—':fmt(x.ev.bP,4)}</td><td>${x.ev.roiEligible?pct(x.ev.roiReturn/100*100):'—'}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">予測を固定保存し、同じレースの確定結果を登録すると検証結果が表示されます。</td></tr>';
  const latest=matched.slice().sort((a,b)=>String(b.rr.recordedAt).localeCompare(String(a.rr.recordedAt)))[0];if(!latest){$('comparisonPanel').innerHTML='';return;}const actual=new Map(latest.rr.results.map(x=>[Number(x.number),x]));const ps=[...(latest.h.predictions||[])].sort((a,b)=>b.win-a.win);$('comparisonPanel').innerHTML=`<h3 style="font-size:13px;margin:0 0 7px">直近の馬別比較：${esc(latest.h.race.name)} <span class="pill">${ps.length}頭</span></h3><div class="table-wrap"><table style="min-width:760px"><thead><tr><th>予測順位</th><th>馬番</th><th>馬名</th><th>予測勝率</th><th>予測複勝率</th><th>能力</th><th>市場</th><th>実着順</th><th>結果</th></tr></thead><tbody>${ps.map((p,i)=>{const r=actual.get(Number(p.number));return `<tr><td>${i+1}</td><td>${p.number}</td><td class="horse">${esc(p.name)}</td><td>${pct(p.win)}</td><td>${pct(p.place)}</td><td>${fmt(p.abilityScore,1)}</td><td>${fmt(p.marketScore,1)}</td><td>${r?.rank??'未照合'}</td><td>${r?(r.rank===1?'1着':r.rank<=3?'複勝圏':'圏外'):'—'}</td></tr>`}).join('')}</tbody></table></div>`;}
 function exportLearningCsv(){const rows=[['race_date','race_name','grade','course','distance','surface','going','model_version','horse_number','horse_name','sex','age','jockey','weight','style','popularity','odds','ability_score','market_score','win_probability','place_probability','finish_rank','is_winner','is_top3','result_jockey','result_weight','result_time','result_margin','result_agari','result_pass','result_body_weight','win_payout']];for(const h of history){const rr=raceResults.find(r=>r.raceKey===h.raceKey);if(!rr)continue;const map=new Map(rr.results.map(x=>[Number(x.number),x]));for(const p of h.predictions||[]){const r=map.get(Number(p.number));rows.push([h.race.date,h.race.name,h.race.grade,h.race.course,h.race.distance,h.race.surface,h.race.going,h.modelVersion,p.number,p.name,p.sex,p.age,p.jockey,p.weight,p.style,p.pop,p.odds,p.abilityScore,p.marketScore,p.win,p.place,r?.rank??'',r?.rank===1?1:0,(r?.rank||999)<=3?1:0,r?.jockey||'',r?.weight??'',r?.time||'',r?.margin||'',r?.agari??'',r?.pass||'',r?.bodyWeight||'',r?.winPayout??'']);}}if(rows.length===1){alert('予測と結果が紐付いた検証データがまだありません。');return;}const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('jra_learning_dataset_'+new Date().toISOString().slice(0,10)+'.csv','\uFEFF'+csv,'text/csv;charset=utf-8');}
 $('sampleBtn').onclick=()=>{if(confirm('現在の編集内容をサンプルデータに戻しますか？（保存済みの予測履歴・結果は保持されます）')){seed();save()}};$('saveBtn').onclick=()=>save().then(()=>alert('ブラウザ内に保存しました。'));$('exportBtn').onclick=()=>download('jra_gr_sim_backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(snapshot(),null,2),'application/json');$('learningExportBtn').onclick=exportLearningCsv;$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());applySnapshot(d);await save();alert('バックアップを復元しました。');}catch(err){alert('復元に失敗しました：'+err.message)}e.target.value=''};$('clearBtn').onclick=async()=>{if(!confirm('このアプリの保存データを削除しますか？予測履歴・結果も削除されます。JSONバックアップがない場合は復元できません。'))return;try{localStorage.removeItem('jra_gr_sim_v1');if('indexedDB'in window)indexedDB.deleteDatabase('JRA_Graded_Simulator');horses=[];history=[];raceResults=[];render();setStatus('entryStatus','保存データ削除を要求しました。','ok')}catch(e){setStatus('entryStatus','削除に失敗しました。','err')}};$('savePredictionBtn').onclick=savePrediction;
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()});['biasInner','biasOuter','biasLastWin','biasPopular','biasChaos'].forEach(id=>$(id).onchange=()=>{render();save()});['raceName','raceDate','grade','surface','course','distance','going'].forEach(id=>$(id).addEventListener('change',()=>{render();save()}));
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()});['biasInner','biasOuter','biasLastWin','biasPopular','biasChaos'].forEach(id=>$(id).onchange=()=>{render();save()});['raceName','raceDate','raceNumber','grade','surface','course','distance','going'].forEach(id=>$(id).addEventListener('change',()=>{render();save()}));
 (async()=>{const d=await dbLoad();if(d){try{applySnapshot(d);setStatus('entryStatus','前回の保存データを読み込みました。','ok')}catch(e){seed()}}else seed();renderVerification()})();
 </script>
 </body>
