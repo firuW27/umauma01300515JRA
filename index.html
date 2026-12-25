@@ -542,6 +542,76 @@ body.dark-mode .mark[data-mark="▲"]{background:#4a2517!important;color:#ffc4ab
 body.dark-mode .mark[data-mark="△"]{background:#31244d!important;color:#d8c7ff!important}
 body.dark-mode .mark[data-mark="消"]{background:#2a2d2c!important;color:#a8b2ad!important}
 
+
+/* GRaSim 改修: ダークモード色統一・馬番2番視認性・レース情報アイコン */
+.race-icon{display:inline-flex;align-items:center;justify-content:center;color:var(--green)}
+body.dark-mode .race-icon{color:#7fd3a8}
+
+.frame-black{background:#1b201e;color:#f4f7f5;border-color:#5a6861}
+.gate-bib.frame-black{background:#1b201e;color:#f4f7f5;border-color:#5a6861}
+body.dark-mode .horse-number-bib.frame-black,
+body.dark-mode .gate-bib.frame-black{background:#2d3733;color:#ffffff;border-color:#9ab0a4;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,255,255,.12)}
+
+body.dark-mode .horse-ranking-wrap th.sticky-gate,
+body.dark-mode .horse-ranking-wrap th.sticky-number,
+body.dark-mode .horse-ranking-wrap th.sticky-name,
+body.dark-mode .horse-ranking-wrap thead th.sticky-gate,
+body.dark-mode .horse-ranking-wrap thead th.sticky-number,
+body.dark-mode .horse-ranking-wrap thead th.sticky-name{
+ background:#1b231f!important;
+ color:#eef3f0!important;
+ border-color:#2f3c36!important;
+}
+body.dark-mode .horse-ranking-wrap td.sticky-gate,
+body.dark-mode .horse-ranking-wrap td.sticky-number,
+body.dark-mode .horse-ranking-wrap td.sticky-name,
+body.dark-mode .horse-ranking-wrap tbody tr:first-child td.sticky-number,
+body.dark-mode .horse-ranking-wrap tbody tr:first-child td.sticky-name,
+body.dark-mode .horse-ranking-wrap tbody tr:nth-child(2) td.sticky-number,
+body.dark-mode .horse-ranking-wrap tbody tr:nth-child(2) td.sticky-name,
+body.dark-mode .horse-ranking-wrap tbody tr:nth-child(3) td.sticky-number,
+body.dark-mode .horse-ranking-wrap tbody tr:nth-child(3) td.sticky-name{
+ background:#151a18!important;
+ color:#eef3f0!important;
+}
+body.dark-mode .horse-ranking-wrap tbody tr:hover td.sticky-gate,
+body.dark-mode .horse-ranking-wrap tbody tr:hover td.sticky-number,
+body.dark-mode .horse-ranking-wrap tbody tr:hover td.sticky-name{
+ background:#1d2622!important;
+}
+body.dark-mode .horse-ranking-wrap th.metric-win,
+body.dark-mode .horse-ranking-wrap td.metric-win{
+ background:#172430!important;
+}
+body.dark-mode .horse-ranking-wrap thead th.metric-win{
+ background:#1e2f3e!important;
+ color:#dcebf7!important;
+}
+body.dark-mode .horse-ranking-wrap th.metric-place,
+body.dark-mode .horse-ranking-wrap td.metric-place{
+ background:#162821!important;
+}
+body.dark-mode .horse-ranking-wrap thead th.metric-place{
+ background:#1d352b!important;
+ color:#d7efe2!important;
+}
+body.dark-mode .horse-ranking-wrap th.metric-abilityScore,
+body.dark-mode .horse-ranking-wrap td.metric-abilityScore{
+ background:#262216!important;
+}
+body.dark-mode .horse-ranking-wrap thead th.metric-abilityScore{
+ background:#332c1c!important;
+ color:#f2e2b6!important;
+}
+body.dark-mode .rank-column{
+ background:#1b211f!important;
+ color:#eef3f0!important;
+}
+body.dark-mode .horse-ranking-wrap thead th.rank-column{
+ background:#222927!important;
+ color:#eef3f0!important;
+}
+
 </style>
 </head>
 <body>
@@ -586,7 +656,7 @@ body.dark-mode .mark[data-mark="消"]{background:#2a2d2c!important;color:#a8b2ad
    </div>
    <div class="race-info-integrated">
     <div class="race-hero">
-     <h2>🏇 レース情報 <small>JRA重賞専用</small></h2>
+     <h2>レース情報</h2>
      <div class="fields">
       <div class="field"><label>レース名</label><input id="raceName" value="" placeholder="レース名を入力"></div><div class="field"><label>開催日</label><input id="raceDate" type="date"></div><div class="field"><label>レース番号</label><input id="raceNumber" type="number" min="1" max="12" placeholder="例：11"></div>
       <div class="field"><label>グレード</label><select id="grade"><option value="">未設定・要確認</option><option>GⅠ</option><option selected>GⅡ</option><option>GⅢ</option></select></div><div class="field"><label>芝・ダート</label><select id="surface"><option>芝</option><option>ダート</option></select></div>
