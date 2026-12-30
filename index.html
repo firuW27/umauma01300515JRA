@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10251f">
-<title>GRaSim｜競馬予想シミュレーター Ver.6.0.9</title>
+<title>GRaSim｜競馬予想シミュレーター Ver.6.0.10</title>
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json">
 
 
 
 
-<link rel="stylesheet" href="css/style-6.0.9.css">
+<link rel="stylesheet" href="css/style-6.0.10.css">
 </head>
 <body>
 <header id="pageTop511" class="grasim-header">
@@ -18,18 +18,18 @@
   <button type="button" id="darkModeToggle" class="theme-toggle-btn" aria-pressed="false" aria-label="ダークモード切替">🌙 ダークモード切替</button>
   <label id="deviceControl605">表示<select id="device605" aria-label="端末表示モード"><option value="auto">自動</option><option value="pc">パソコン</option><option value="android">Android</option><option value="iphone">iPhone</option></select><span id="layoutState605"></span></label><label id="textControl608">文字サイズ<select id="textSize608" aria-label="文字サイズ"><option value="normal">標準</option><option value="large">大きめ</option></select></label>
  </div>
- <div class="brand-lockup"><h1>GRaSim</h1><span class="brand-horse" aria-hidden="true">🏇</span></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.6.0.9</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p><a id="noteTop604" href="#userNotes604">📒 利用者ノート</a>
+ <div class="brand-lockup"><h1>GRaSim</h1><span class="brand-horse" aria-hidden="true">🏇</span></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.6.0.10</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p><a id="noteTop604" href="#userNotes604">📒 利用者ノート</a>
 </header>
 <div id="startupNotice" role="status" style="max-width:1200px;margin:12px auto;padding:10px 16px;text-align:center;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px">内蔵のレースデータと保存内容を読み込んでいます…</div>
 <main inert aria-busy="true">
 <aside id="side59">
-<nav id="nav605" aria-label="主要機能">
+<nav id="nav605" aria-label="中央カラムのショートカット"><h3 id="navTitle610">中央カラムのショートカット</h3>
 <a href="#entryImportPanel" data-jump605="entryImportPanel">出馬表取り込み</a><a href="#predictionPanel" data-jump605="predictionPanel">AI予想</a><a href="#userMarks607" data-jump605="userMarks607">自分の予想入力</a>
 <a href="#expertPredictionPanel" data-jump605="expertPredictionPanel">予想対決</a><a href="#resultEntryPanel" data-jump605="resultEntryPanel">結果入力</a>
-<a href="#userNotes604" data-jump605="userNotes604">利用者ノート</a><a href="#verification59" data-jump605="verification59">成績検証</a>
-<a href="#game515" data-jump605="game515">架空馬券収支</a><a href="#dataManagement" data-jump605="dataManagement">データ管理</a>
+<a href="#game515" data-jump605="game515">馬券収支</a><a href="#verification59" data-jump605="verification59">成績検証</a>
+<a href="#userNotes604" data-jump605="userNotes604">利用者ノート</a><a href="#dataManagement" data-jump605="dataManagement">データ閲覧</a><a href="#backupPanel610" data-jump605="backupPanel610">バックアップ</a><a class="devShortcut610" href="#devAppendix606" data-jump605="devAppendix606">開発APPENDIX</a>
 </nav><div id="support605"></div>
-<details id="cal156">
+<section id="todayClock610" aria-label="現在の日時"><time id="todayDate610"></time><time id="todayTime610"></time></section><details id="cal156">
  <summary><span>JRAレースカレンダー</span><span id="now156"></span><span id="renew156" hidden></span></summary>
  <div class="pick156">
  <select id="yr156" aria-label="開催年"></select>
@@ -50,10 +50,10 @@
   <section class="insightPart607"><h4>想定隊列（脚質別）</h4><div id="lineup607"></div></section><details id="paceDetail608"><summary>全頭のペース別適性を見る</summary><div id="paceDetail608Body"></div></details>
  </div>
 </details>
-<details id="highlights608" open><summary>🏇 GRaSimの注目馬</summary><div id="highlights608Body"></div><p class="hint608">各項目の評価が高い馬や材料が少ない馬を表示します。印や本予想とは別の参考情報です。</p></details>
-<details id="bloodPanel609"><summary>🏇 血統・騎手の分析</summary><div id="bloodBody609"></div><p>出馬表の血統情報を確認して固定保存すると、血統の記録が蓄積されます。騎手の条件別評価は学習候補で検証中です。</p></details>
+<details id="highlights608" open><summary>🏇 GRaSimの注目馬</summary><div id="highlights608Body"></div><section class="ticketPreview610"><h4>単勝・馬連・三連単の予想</h4><div id="ticketPreview610"></div><p>AIの確率上位の予想です。予想対決の買い目とは別です。</p></section></details>
+<details id="bloodPanel609"><summary>血統分析</summary><div id="bloodBody609"></div><p>出馬表で確認した血統の記録を表示します。</p></details><details id="jockeyPanel610"><summary>騎手分析</summary><div id="jockeyBody610"></div></details>
 <section id="digest5151" class="league" aria-labelledby="digestTitle5151">
- <div class="digestHead"><h2 id="digestTitle5151">🏆 年間収支ランキング（架空）</h2><a href="#game515" id="digestLink5151">詳細へ</a></div>
+ <div class="digestHead"><h2 id="digestTitle5151">🏆 予想対決の年間収支ランキング</h2><a href="#game515" id="digestLink5151">詳細へ</a></div>
  <div id="digestBody5151"></div>
 </section>
 <section id="flowStatus608" aria-label="次の操作"><h3>次にすること</h3><div id="stepPills608"></div><p id="stepText608" role="status"></p><button id="stepButton608" type="button">出馬表取り込みへ</button></section>
@@ -68,14 +68,14 @@
 <a href="#game515"><b>架空馬券の対決を楽しむ</b><span>5人のレース収支・年間ランキングを確認。</span></a>
 <a id="noteGuide604" href="#userNotes604"><b>利用者ノートに記録</b><span>購入額・払戻額・メモなど、自分の競馬記録を残す。架空馬券とは別管理。</span></a>
 </nav>
-<div class="guideLinks606"><a href="#cal156" class="backupLink59">レースカレンダー</a><a href="#verification59" class="backupLink59">予想履歴</a><a href="#dataManagement" class="backupLink59">バックアップ</a></div>
+<div class="guideLinks606"><a href="#cal156" class="backupLink59">レースカレンダー</a><a href="#verification59" class="backupLink59">予想履歴</a><a href="#backupPanel610" data-jump605="backupPanel610" class="backupLink59">バックアップ</a></div>
 </details>
 </aside><div id="central59">
 
 
   <details open class="panel full entry-import-panel" id="entryImportPanel">
    <summary class="entry-heading"><strong>📄 出馬表PDF取り込み</strong><a class="jra-home-link" href="https://www.jra.go.jp/" target="_blank" rel="noopener noreferrer" aria-label="JRA公式ホームページ（新しいタブで開く）">JRA公式HP <span aria-hidden="true">↗</span></a></summary>
-   <div class="actions"><label class="filelabel">JRA公式出馬表PDFを選択<input id="entryPdf" type="file" accept="application/pdf"></label></div>
+   <p class="start610">まずはJRAの出馬表PDFを取り込みましょう。</p><div class="actions"><label class="filelabel">JRA公式出馬表PDFを選択<input id="entryPdf" type="file" accept="application/pdf"></label></div>
    <div id="entryStatus" class="status" aria-live="polite"></div><div id="entryPreview" class="result-preview"></div>
 </details>
  <section class="grid">
@@ -99,7 +99,7 @@
 
     </div>
     <div id="resultCaption" class="mini">1着になる予想確率。全頭合計は100%です。</div>
-    <div id="topFivePanel" class="top-five-panel" aria-live="polite"></div><div class="quick607"><a href="#raceInsights607" data-jump605="raceInsights607">展開・隊列を見る</a><a href="#highlights608" data-jump605="highlights608">注目馬を見る</a><a href="#userMarks607" data-jump605="userMarks607">自分の予想を入力</a></div></div></div><div class="prediction-content">
+    <div id="topFivePanel" class="top-five-panel" aria-live="polite"></div></div></div><div class="prediction-content">
     <details id="conf154" hidden><summary><strong>予想信頼度</strong><b id="grade154"></b><strong id="basis154"></strong><span id="keys154"></span></summary><div id="ref156"></div>
 <p>標準・勾配ブースティング・順位学習・条件別補正の4方式で、勝率1位が標準と同じかを調べます。統合モデルは重複するため除きます。</p>
 <p>過去走がある馬が6割未満、または本命の過去走がない場合はDです。Sは勝率30%以上・2位との差10ポイント以上・全方式一致・過去走あり8割以上。Aは勝率25%以上・差5ポイント以上・3方式以上一致です。残りは差3ポイント未満または一致が1方式ならC、それ以外はBです。</p><p>予想の集中度を表す目安です。的中や回収を保証するものではありません。各区分の実績は「開発APPENDIX」で確認できます。信頼度は標準予想や予想対決の印を変更しません。</p></details>
@@ -108,19 +108,19 @@
 <details class="fold57" id="new162" hidden><summary>スタッキングの勝率と専門家B・Dの候補印</summary><div id="body162"></div></details>
 <details class="fold57" id="new161" hidden><summary>学習期間別の勝率を比較</summary><div id="body161"></div></details>
 <details class="fold57" id="new160" hidden><summary>展開・成長度・騎手の分析</summary><div id="body160"></div></details>
-<section id="userMarks607" aria-labelledby="markTitle607">
+<div class="ranking-toolbar" id="marks59"><div class="all-horses-heading">全頭ランキング・詳細データ</div>     <div class="sort-control-row"><label class="ranking-sort-label">表示順：<select id="horseSortMode" aria-label="全頭詳細データの表示順"><option value="rank" selected>勝ち切り順位順</option><option value="number">馬番順</option></select></label></div></div>
+<div class="table-wrap horse-ranking-wrap" id="horseRankingTable" tabindex="0" aria-label="全頭ランキング・詳細データ"><table><thead><tr id="horseHeader"></tr></thead><tbody id="horseRows"></tbody></table></div>
+
+    <section id="userMarks607" aria-labelledby="markTitle607">
  <h3 id="markTitle607">あなたの予想を入力</h3>
  <p>下の選択欄を押して、馬番・馬名から1頭ずつ選んでください。◎・○・▲は必須、△は最大3頭までです。</p>
  <div id="markForm607"></div>
  <b id="markProgress607" role="status"></b>
  <p id="markEntryNotice607" role="status"></p>
- <p>ほかの印が付いた馬は先に元の印を解除してください。全頭ランキングの印も連動します。入力後は発走前に固定保存しましょう。</p>
+ <p>ほかの印が付いた馬は先に元の印を解除してください。入力後は発走前に固定保存しましょう。</p>
  <div class="markActions607"><a href="#expertPredictionPanel" data-jump605="expertPredictionPanel">予想対決・固定保存へ</a><div class="user-mark-actions"><button type="button" class="secondary" id="resetMarksBtn" disabled>利用者予想をリセット</button><span class="status" role="status" id="markResetStatus"></span></div></div>
 </section>
-<div class="ranking-toolbar" id="marks59"><div class="all-horses-heading">全頭ランキング・詳細データ</div>     <div class="sort-control-row"><label class="ranking-sort-label">表示順：<select id="horseSortMode" aria-label="全頭詳細データの表示順"><option value="rank" selected>勝ち切り順位順</option><option value="number">馬番順</option></select></label></div></div>
-<div class="markCall59"><div><strong>あなたの予想を登録</strong><span>「利用者予想」で印を選択してください。◎・○・▲は各1頭、△は最大3頭です。</span><b id="markLive59" role="status"></b></div></div>    <div class="table-wrap horse-ranking-wrap" id="horseRankingTable" tabindex="0" aria-label="全頭ランキング・詳細データ（縦・横スクロール）"><table><thead><tr id="horseHeader"></tr></thead><tbody id="horseRows"></tbody></table></div>
-
-    <section class="expert-panel" id="expertPredictionPanel"><h3>🏇 予想対決</h3><p class="duel59">4人の専門家とあなたの印を馬ごとに比較できます。専門家はそれぞれ独立して全頭を評価します。</p><div class="expert-guide514"><div class="expert-legend"><span><b>専門家A</b> 実績と地力</span><span><b>専門家B</b> 距離・コース適性</span><span><b>専門家C</b> 展開と安定性</span><span><b>専門家D</b> 一発を狙う穴党</span></div></div><div id="expertPredictionTable" class="table-wrap" tabindex="0" aria-label="予想対決（全頭表示・横スクロール）"></div><p class="hint">◎ 本命　○ 対抗　▲ 単穴　△ 連下</p></section>
+<section class="expert-panel" id="expertPredictionPanel"><h3>🏇 予想対決</h3><p class="duel59">4人の専門家とあなたの印を馬ごとに比較できます。専門家はそれぞれ独立して全頭を評価します。</p><div class="expert-guide514"><div class="expert-legend"><span><b>専門家A</b> 実績と地力</span><span><b>専門家B</b> 距離・コース適性</span><span><b>専門家C</b> 展開と安定性</span><span><b>専門家D</b> 一発を狙う穴党</span></div></div><div id="expertPredictionTable" class="table-wrap" tabindex="0" aria-label="予想対決（全頭表示・横スクロール）"></div><p class="hint">◎ 本命　○ 対抗　▲ 単穴　△ 連下</p></section>
 <details class="fold57" id="read153" hidden><summary>混戦度と馬連・三連単の予想</summary><div id="indicators153"></div><p class="hint">予想確率の上位5通りです。馬連は順不同、三連単は着順どおりです。対決の買い目は各自の印で決まります。</p><div id="forecasts153"></div></details>
     <details id="why57" class="fold57"><summary>馬ごとの評価根拠</summary><div class="reasons510"><select id="horse57" aria-label="評価根拠を見る馬"></select><div id="facts57"></div></div><div id="factors155"></div></details>
     <details class="fold57" id="power603Panel" hidden><summary>対戦地力・勝率補正候補</summary>
@@ -152,7 +152,7 @@
 
   <details id="editor59" class="panel full collapse-panel">
    <summary>🔍 出走馬データの確認・修正</summary>
-   <div class="inside"><p class="hint">性別・年齢・騎手・斤量・馬体重を修正できます。過去走の着順は確認用です。脚質は直近の通過順位と頭数から自動判定します。判定材料がない場合は「—」です。</p>
+   <div class="inside"><p class="editorIntro610">取り込んだ出馬表の情報を確認する場所です。誤りがあるときだけ修正してください。修正した内容はAI予想にも反映されます。</p><p class="hint">性別・年齢・騎手・斤量・馬体重を修正できます。過去走の着順は確認用です。脚質は直近の通過順位と頭数から自動判定します。判定材料がない場合は「—」です。</p>
    <div class="table-wrap" id="editScroll515" tabindex="0" aria-label="出走馬データ編集"><table style="min-width:1200px"><thead><tr><th>枠</th><th>馬番</th><th>馬名</th><th>性別</th><th>年齢</th><th>騎手</th><th>斤量</th><th>馬体重</th><th>脚質（自動）</th><th>前走着順</th><th>2走前</th><th>3走前</th><th>4走前</th><th>過去走数</th></tr></thead><tbody id="horseEditRows"></tbody></table></div>
    <details class="collapse-panel factor-collapse" style="margin-top:12px"><summary>📊 競走能力・直近の適性内訳</summary><div class="inside"><div class="table-wrap small-table"><table><thead><tr><th>馬名</th><th>能力</th><th>距離</th><th>競馬場</th><th>芝・ダート／馬場状態</th><th>回り</th><th>騎手3着内率</th><th>性齢別3着内率</th><th>斤量変化</th><th>展開</th></tr></thead><tbody id="factorRows"></tbody></table></div></div></details>
    </div>
@@ -174,7 +174,7 @@
     </details>
    </details>
 <details class="panel full" id="game515">
- <summary>🏆 予想対決の馬券収支（架空）</summary>
+ <summary>🏆 予想対決の馬券収支</summary>
  <div class="league">
   <p class="intro">専門家4人とあなたが、毎レース同じ3,000円で競います。予想を固定保存すると仮想の買い目が決まり、結果登録で収支と順位が更新されます。実際の購入・払戻は利用者ノートで別に記録します。</p>
   <div class="stakebar"><span>単勝 <b>1,000円</b></span><span>馬連 <b>800円</b></span><span>三連単 <b>1,200円</b></span></div>
@@ -204,7 +204,7 @@
  </ol>
  <div class="noteInputTypes606">
   <div class="noteType606 manual606"><b>手入力する項目</b>購入番号・購入額・実際の払戻額・返還額・開始時残高・WIN5の購入内容・メモ。未収録のレース情報も手入力できます。</div>
-  <div class="noteType606 link606"><b>GRaSimから検索・取込</b>レース名・グレード・開催条件・着順上位3頭・騎手など、収録済みの情報や登録結果を選んで取り込めます。騎手名も候補検索できます。</div>
+  <div class="noteType606 link606"><b>GRaSimから検索・取込</b>レース名・グレード・開催条件などを検索・取込できます。レース詳細やWIN5では登録結果や騎手名も検索できます。</div>
  </div>
  <p class="noteAuto606"><b>自動計算：</b>収支・残高・回収率。払戻未確定は空欄、外れは0円。検索で公式払戻を参照してもあなたの受取額は自動入力されません。端末移行にはJSONバックアップを使います。</p>
 </div>
@@ -215,14 +215,14 @@
   <label>保存済みノート<select id="noteSaved604"><option value="">開催日を選択</option></select></label>
  </div>
  <div class="noteStatus604"><span id="noteStatus604" role="status">編集すると自動保存します。</span><button type="button" class="secondary" id="noteRetry604" hidden>再保存</button></div>
- <div class="noteDay604">
+ <nav class="noteNav610" aria-label="利用者ノート内の移動"><a href="#notePurchase610" data-jump605="notePurchase610">馬券購入記録</a><a href="#noteWinPanel604" data-jump605="noteWinPanel604">WIN5</a><a href="#noteJournal610" data-jump605="noteJournal610">メモ・注目馬</a><a href="#noteStatsPanel604" data-jump605="noteStatsPanel604">収支分析</a><a href="#noteHistory604" data-jump605="noteHistory604">過去ノート</a></nav><div class="noteDay604">
   <div class="noteHead604">
    <div class="noteMain604"><div class="noteField604"><label>メインレース（任意）<input id="noteMain604" data-scope604="main" data-field604="name" maxlength="100" placeholder="レース名"></label><label>グレード<select id="noteGrade604" data-scope604="main" data-field604="grade"><option value="">未設定</option><option>GⅠ</option><option>GⅡ</option><option>GⅢ</option><option>L</option><option>OP</option><option>その他</option></select></label><button type="button" class="secondary" id="noteLookupMain604">レース検索・取込</button></div>
    <small id="noteMainInfo604"></small></div>
    <div class="noteField604"><label>開始時残高（円・任意）<input type="number" step="1" min="0" inputmode="numeric" data-scope604="day" data-field604="start" id="noteStart604" placeholder="未入力"></label><button type="button" class="secondary" id="noteCarry604">前のノートから転記</button></div>
   </div>
   <div id="noteSummary604" aria-live="polite"></div>
-  <div class="noteSection604">
+  <div class="noteSection604" id="notePurchase610">
    <h3>馬券購入記録</h3>
    <div class="noteTools604 noteCompact604"><label>競馬場<select id="noteVenue604"></select></label><button type="button" class="secondary" id="noteVenueMove604">記録の競馬場を変更</button><span class="hint" id="noteVenues604"></span></div><div class="noteTools604" id="noteVenueMoveBox604" hidden><label>移動先<select id="noteVenueDest604"></select></label><button type="button" class="secondary" id="noteVenueMoveApply604">この競馬場の記録を移動</button><button type="button" class="ghost" id="noteVenueMoveCancel604">取消</button></div>
    <p class="hint">1〜12Rを競馬場ごとに記録します。払戻0円は「0」を入力し、未確定は空欄にしてください。返還は払戻とは別に入力します。</p>
@@ -231,14 +231,13 @@
    <small class="hint">残高は全競馬場をR番号順・競馬場順に計算した記録上の金額（WIN5は除きます）。実口座の取引時系列ではありません。</small>
    <div id="noteDetail604" class="noteDetail604" hidden></div>
   </div>
-  <details class="fold57 noteInner604" id="noteJockeyPanel604"><summary>1〜3着騎手・レース結果メモ</summary><p class="hint">騎手名を入力すると内蔵の成績から候補を検索できます。レース名の詳細から登録済み結果も参照できます。</p><div class="noteTable604"><table><thead><tr><th>R</th><th>1着騎手</th><th>2着騎手</th><th>3着騎手</th></tr></thead><tbody id="noteJockeyRows604"></tbody></table></div></details>
   <details class="fold57 noteInner604" id="noteWinPanel604"><summary>WIN5 記録</summary>
    <p class="hint">対象5レースをそれぞれ検索・手入力できます。選んだ馬番に勝ち馬が含まれていたかを照合します。実際の的中・購入額・払戻は自己記録とします。</p>
    <div id="noteWinLegs604" class="noteLegs604"></div>
    <div class="noteField604 noteWinTotals604" id="noteWinTotals604"></div>
    <div id="noteWinSummary604"></div>
   </details>
-  <div class="noteJournal604">
+  <div class="noteJournal604" id="noteJournal610">
    <section class="noteSection604"><h3>利用者メモ</h3><div id="noteComments604" class="noteComments604"></div></section>
    <section class="noteSection604"><h3>注目馬</h3><p class="hint">馬名とメモを保存すると、後日の出馬表で同名馬をお知らせします。生年を入力すると同名馬の取り違えを減らせます。</p><div id="noteWatch604"></div><button type="button" class="secondary" id="noteWatchAdd604">＋ 注目馬を追加</button></section>
   </div>
@@ -256,7 +255,7 @@
   <div id="noteHistoryList604"></div>
   <div class="noteTools604"><button type="button" class="secondary" id="noteXlsx604">Excelに出力</button><button type="button" class="secondary" id="noteCsv604">購入記録CSVに出力</button><button type="button" class="secondary" id="noteImportBtn604">旧Excel記録を取り込む</button><input type="file" id="noteImportFile604" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div>
   <div id="noteImportPreview604" hidden></div>
-  <p class="hint">Excel・CSVは閲覧・分析用です。旧Excel取込みは対応する形式の旧馬券購入表を取り込めます。GRaSimの端末移行にはデータ管理欄のJSONバックアップを使います。ノートはHTMLに書き込まれず、GitHubにも送信されません。</p>
+  <p class="hint">Excel・CSVは閲覧・分析用です。旧Excel取込みは対応する形式の旧馬券購入表を取り込めます。GRaSimの端末移行には「バックアップ（データの保存）」のJSONバックアップを使います。ノートはHTMLに書き込まれず、GitHubにも送信されません。</p>
  </details>
 </details>
 <dialog id="noteLookup604" class="noteDialog604" aria-labelledby="noteLookupTitle604">
@@ -382,7 +381,7 @@
 
  <section class="panel full data-management" id="dataManagement">
 <div class="dataHead59">
- <h2 id="dataTitle513">💾 データ管理・バックアップ</h2>
+ <h2 id="dataTitle513">データ閲覧</h2>
  <a href="#expertPredictionPanel">↑ 予想対決に戻る</a>
  <button type="button" id="toggleData512" aria-labelledby="dataTitle513" aria-expanded="true" aria-controls="dataBody512"></button>
 </div>
@@ -403,7 +402,7 @@
   <div><dt>標準の予想モデル</dt><dd id="activeModelVersion">—</dd></div>
   <div><dt>予想対決の専門家</dt><dd id="activeExpertVersion">—</dd></div>
  </dl>
- <p>毎年末にその年のJRA平地重賞・L・OPの公式成績を収集・検証し、HTMLの内蔵データに追加し、学習モデルを再検証します。2012年以降の記録を残し、新しい年を追加します。更新前にJSONバックアップを作成し、新しいHTMLへ置き換えてください。重賞データの個別取込みは不要です。</p>
+ <p>毎年末にその年のJRA平地重賞・L・OPの公式成績を収集・検証し、アプリの収録データに追加し、学習モデルを再検証します。2012年以降の記録を残し、新しい年を追加します。更新前にJSONバックアップを作成し、新しいアプリ一式へ置き換えてください。重賞データの個別取込みは不要です。</p>
  <p id="embeddedInfo" class="hint"></p>
 </div>
 <p class="hint">2012年以降の収録済みレースを検索できます。閲覧対象年を変えても予想や保存した記録は変わりません。</p>
@@ -419,15 +418,15 @@
 <div id="archiveQuality"></div><div class="table-wrap" id="archiveList"></div><div id="archiveDetail"></div>
 </div></details>
 
-<div class="primary510">
+</div></section><details class="panel full" id="backupPanel610" open><summary>💾 バックアップ（データの保存）</summary><p class="backupLead610">入力した記録はこの端末に保存されます。端末の故障・買い替えやアプリの更新に備えて、JSONバックアップを作って保管しましょう。</p><div class="primary510">
 <button id="saveBtn">出馬表・予想・登録結果を端末に保存</button>
 <button id="exportBtn">JSONバックアップ</button></div>
-<p class="important510">重賞・L・OPの内蔵記録には復元先のHTMLを使います。端末への自動保存では内蔵重賞の重複保存を省き、利用者の追加分・修正分を保持します。大切な予想・結果・馬券収支を守るため、<strong>JSONバックアップ</strong>で保存用ファイルを作成し、ダウンロードしたファイルを保管してください。普段は復元する必要はありません。</p>
+<p class="important510"><strong>JSONバックアップ：</strong>予想・レース結果・馬券収支・利用者ノートを一つのファイルに保存します。ダウンロードしたファイルは自分専用の場所に保管してください。普段は復元不要です。</p>
 <div class="toolbar tools510">
 <label class="filelabel secondary">JSON復元<input id="restoreFile" type="file" accept=".json,application/json"></label><button class="secondary" id="restoreSafetyBtn">復元前バックアップから戻す</button><button class="secondary" id="learningExportBtn">検証データCSV</button><button type="button" class="secondary" id="runs59">学習用の過去走を出力</button>
 </div><div class="quiet510"><button class="ghost" id="clearBtn">保存データ削除</button><button id="sampleBtn" class="ghost">↻ サンプルデータに戻す</button></div>
  <div class="backup-summary" id="backupSummary" aria-live="polite"></div>
-  <details class="help-accordion" id="backupGuide"><summary>データ管理・バックアップの使い方</summary>
+  <details class="help-accordion" id="backupGuide"><summary>バックアップの使い方</summary>
    <div class="inside backup-guide-content">
 <section class="backup-guide-section">
 <h4>端末への保存とJSONバックアップの違い</h4><p>「AI予想と利用者予想を固定保存する」で、その時点の予想と5人の印を履歴に残します。再計算しても過去の固定記録は変わりません。</p>
@@ -436,13 +435,13 @@
  <div><dt>JSONバックアップ</dt><dd>その時点のデータの控えを、ダウンロードできるファイルにまとめます。出馬表、5人の予想印・予想履歴（未知レース検証の固定予想を含む）、登録済みの着順と払戻金、入力途中の下書き、仮想馬券の買い目・収支、重賞・L・OPの記録、利用者ノート（実際の購入記録・WIN5・メモ）などが対象です。端末内の保存データが消えても、保管したJSONファイルから復元できます。</dd></div>
 </dl><p><b>レース結果の入力を中断するとき</b>　「下書き保存済み」を確認して「中断して戻る」を押します。「登録済みレース結果一覧」の「入力途中のレース」から再開できます。下書きは登録・更新するまで収支や成績に反映されません。</p><p>登録済みの結果は一覧から修正できます。「入力欄をクリア」は編集中の内容と下書きだけを消します。「キャンセル」で登録済みの表示に戻れます。修正後は新しいJSONバックアップを作成してください。</p>
 <p>端末への保存やJSONバックアップだけでは、予想は固定されません。入力途中の結果は下書きとして保存されますが、確定結果や対決の収支に反映するには結果登録が必要です。</p>
-<p>標準の過去レースデータはHTMLにも内蔵されています。利用者の予想や結果はHTMLに追記されません。別の端末やブラウザには自動同期されません。</p>
+<p>標準の過去レースデータはアプリ一式に収録されています。利用者の予想や結果はHTMLに追記されません。別の端末やブラウザには自動同期されません。</p>
 </section>
 <section class="backup-guide-section">
 <h4>JSONバックアップの作成方法</h4>
 <ol>
  <li>予想の固定保存・レース結果の登録など、残したい作業を終えます。</li>
- <li>「データ管理・バックアップ」の「JSONバックアップ」を押します。<code>GRaSim_backup_日付.json</code> がダウンロードされます。</li>
+ <li>「バックアップ（データの保存）」の「JSONバックアップ」を押します。<code>GRaSim_backup_日付.json</code> がダウンロードされます。</li>
  <li>PC・Androidは「ダウンロード」、iPhoneは「ファイル」アプリのダウンロード先などを開き、実際にファイルがあることを確認します。</li>
  <li>ファイルを自分が分かる場所に保管します。端末故障に備えて、別端末・外部記憶媒体・自分専用のクラウド（iCloud Driveなど）にもコピーすると安心です。</li>
 </ol>
@@ -452,12 +451,12 @@
 <section class="backup-guide-section">
 <h4>JSONバックアップからの復元</h4>
 <ol>
- <li>復元先のGRaSimを開きます。「データ管理・バックアップ」の「JSON復元」を押してください。</li>
+ <li>復元先のGRaSimを開きます。「バックアップ（データの保存）」の「JSON復元」を押してください。</li>
  <li>保管した <code>GRaSim_backup_日付.json</code> を選択し、復元したい時点のファイルか確認します。</li>
  <li>画面に表示される件数と置き換えの注意を確認し、続行します。復元前のデータはアプリ内に自動退避され、<code>GRaSim_pre_restore_…json</code> もダウンロードされます。</li>
  <li>復元後に予想履歴・結果件数・年間収支と利用者ノートの日数を確認してください。問題がある場合は「復元前バックアップから戻す」、または保管した復元前JSONから戻せます。</li>
 </ol>
-<p class="backup-guide-warning"><b>復元は上書きです。</b> 現在とバックアップの利用者データは合算されません。古いJSONを選ぶと、その作成後に追加した予想や結果が失われる場合があります。標準重賞は現在のHTMLにある不足分が自動補完されます。自動退避ができないときは復元を中止します。</p>
+<p class="backup-guide-warning"><b>復元は上書きです。</b> 現在とバックアップの利用者データは合算されません。古いJSONを選ぶと、その作成後に追加した予想や結果が失われる場合があります。標準の過去レースは現在のアプリに収録された不足分が自動補完されます。自動退避ができないときは復元を中止します。</p>
 </section>
 <section class="backup-guide-section">
 <h4>おすすめの運用方法・注意事項</h4><p>利用者ノートは入力すると別に自動保存されます。JSONには実際の購入金額や個人的なメモも含まれるため、自分専用の場所に保管し、GitHubなどに公開しないでください。旧形式のJSONには利用者ノートが含まれず、復元時は現在のノートを保持します。ノートを含むJSONでは、ノートもその時点の内容に置き換わります。</p>
@@ -472,8 +471,8 @@
 </div>
 <div class="backup-scenario5152">
  <h5>アプリのバージョンアップ</h5>
- <ol><li>更新前に最新のJSONバックアップを作成・保管。</li><li>GitHubのHTML（index.html）を最新版に置き換えます。JSONはGitHubにアップロードしません。</li><li>従来と同じブラウザ・サイトで最新版を開き、履歴や結果が残っているか確認。残っていれば復元は不要です。</li><li>データが表示されない場合に、更新前のJSONを復元します。</li></ol>
- <p>年末の内蔵重賞データ更新も同じ手順です。最新版HTMLに追加された標準重賞は自動登録されます。JSONを復元してもアプリや予想モデルのバージョンは古くなりません。</p>
+ <ol><li>更新前に最新のJSONバックアップを作成・保管。</li><li>GitHubでアプリ一式を最新版に更新します。JSONはGitHubにアップロードしません。</li><li>従来と同じブラウザ・サイトで最新版を開き、履歴や結果が残っているか確認。残っていれば復元は不要です。</li><li>データが表示されない場合に、更新前のJSONを復元します。</li></ol>
+ <p>年末の内蔵重賞データ更新も同じ手順です。最新版のアプリに追加された標準の過去レースは自動登録されます。JSONを復元してもアプリや予想モデルのバージョンは古くなりません。</p>
 </div>
 <div class="backup-scenario5152">
  <h5>サイトデータの削除・端末の故障に備える</h5>
@@ -493,12 +492,11 @@
 </section>
    </div>
   </details>
- </div></section></div>
+ </details></div>
 <aside id="analysis605" aria-label="予想の分析"><details id="researchGroup605"><summary>モデル研究・追加分析</summary><div class="researchGroupBody605"></div></details></aside>
 <section id="work605" aria-label="記録と検証"><h2>レース後の記録・成績</h2></section>
 <details id="devAppendix606">
  <summary>開発APPENDIX</summary>
- <p class="devIntro606">開発・モデル検証用。通常の予想、結果入力、架空馬券対決、利用者ノートの操作には開く必要はありません。</p>
  <div class="devGrid606">
   <details class="devGroup606" id="devCurrent606"><summary>予想モデル・評価根拠</summary><details id="rankPanel609" class="fold57"><summary>騎手・条件・着順学習の比較候補</summary><p>騎乗馬の過去成績から算出した期待着順相当と実績の差を縮小集計し、騎手・競馬場・距離・コンビの特徴を学習。3着までの順位を条件付き確率で学習します。本予想・専門家の印は変更しません。血統の欠損は推測しません。</p><div id="rankCurrent609"></div></details><details id="current608" class="fold57"><summary>能力変化・展開の学習候補</summary><p>本予想とは別の検証用候補です。対象日より前の内蔵成績を用い、対戦相手を考慮した近走の能力変化を算出。条件付きロジットの残差を学習し、極端な補正を抑えます。比較走が不足する場合は変化を推定しません。</p><p id="currentStatus608"></p><div id="currentBody608"></div><details><summary>学習した係数（統合候補）</summary><div id="coeff608"></div></details></details></details>
   <details class="devGroup606" id="devMetrics606"><summary>予想精度・学習モデルの検証</summary><details id="rankBack609" class="fold57"><summary>騎手・条件・着順学習の時系列検証</summary><p>2023〜2026年の1,062競走で学習。2024〜2026年の各年は前年末以前に学習したモデルで評価します。内蔵成績から再現した予想（実PDFとは条件が異なる）です。上位3着の順位を学習する候補と勝馬学習候補を比較。勝率Brierは1戦内の二乗誤差和、3着内Brierは馬別平均、いずれも小さいほど良好。</p><div class="filters608"><label>年度<select id="rankYear609"><option value="all">2024〜2026</option><option>2024</option><option>2025</option><option>2026</option></select></label><label>区分<select id="rankScope609"><option>全体</option><option>重賞</option><option>L</option><option>OP</option><option>芝</option><option>ダート</option></select></label></div><div id="rankBackBody609"></div><p id="rankCI609"></p></details>
@@ -511,7 +509,7 @@
   <details class="devGroup606" id="devData606"><summary>収録データ・学習用出力</summary><details id="archiveAudit608" class="fold57"><summary>内蔵データの品質・収録監査</summary><div id="auditBody608"></div><p><a href="https://www.jra.go.jp/" target="_blank" rel="noopener noreferrer">JRA公式HPで開催日程と結果を確認</a></p></details><div id="devExports606"></div><details class="fold57" id="devExportsHelp606"><summary>学習用データ出力の使い方</summary></details></details>
  </div>
 </details>
-<div class="footer foot510"><span>🏇 GRaSim Ver.6.0.9 · Grade Race Simulator</span><a id="top510" href="#pageTop511">TOPへ戻る</a></div>
+<div class="footer foot510"><span>🏇 GRaSim Ver.6.0.10 · Grade Race Simulator</span><a id="top510" href="#pageTop511">TOPへ戻る</a></div>
 </main>
 <script type="application/octet-stream" id="embeddedOpen601"></script>
 
@@ -522,8 +520,8 @@
 <script src="data/models/rank-6.0.9.js"></script>
 <script src="data/pedigree/catalog-6.0.9.js"></script>
 <script src="js/v609/jockey-features.js"></script>
-<script src="js/v609/analysis.js"></script>
-<script src="js/v609/app.js"></script>
+<script src="js/v609/analysis-6.0.10.js"></script>
+<script src="js/v609/app-6.0.10.js"></script>
 
 <script src="js/v609/theme.js"></script>
 </body>
