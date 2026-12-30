@@ -1,0 +1,1 @@
+window.addEventListener('error',e=>{const t=e.target;if(t?.tagName==='SCRIPT'||t?.tagName==='LINK'){const n=document.getElementById('startupNotice');if(n){n.hidden=false;n.textContent='必要なファイルを読み込めませんでした。GitHubに全ファイルをアップロードしたか確認してください：'+(t.getAttribute('src')||t.getAttribute('href')||'');n.setAttribute('role','alert')}}},true);

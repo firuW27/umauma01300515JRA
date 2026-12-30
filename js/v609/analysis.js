@@ -1,0 +1,115 @@
+// GRaSim 6.0.9 challenger: previous results only, no popularity/odds, no future results.
+const labels609=['現行予想','騎手・条件補正（勝馬学習）','騎手・条件補正（上位着順学習）'];
+const pedName609=s=>{const t=String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ');return t.length>=2&&t.length<=80&&!/[<>\n\r]|\d{4}[.\/-]\d|kg|人気|馬体重/.test(t)?t:''};
+function parseBlood609(lines){
+ const father=lines.map(x=>x.text).map(t=>String(t).normalize('NFKC').trim()).find(t=>/^父\s*[^母]/.test(t));
+ const mother=lines.map(x=>x.text).map(t=>String(t).normalize('NFKC').trim()).find(t=>/^母\s*[^父]/.test(t));
+ const m=mother?.match(/^母\s*(.*?)\s*\(([^()]+)\)\s*$/);
+ return {sire609:pedName609(father?.replace(/^父\s*/,'')),dam609:pedName609(m?m[1]:mother?.replace(/^母\s*/,'')),damsire609:pedName609(m?.[2])};
+}
+const pedigreeFields609=h=>({sire609:pedName609(h?.sire609),dam609:pedName609(h?.dam609),damsire609:pedName609(h?.damsire609)});
+let memoJ609=null;
+function jockeyIndex609(date){
+ if(memoJ609?.date===date&&memoJ609.archive===archive60)return memoJ609.ix;
+ const ix=index609();let i=0;while(i<archive60.length&&archive60[i].date<date){let j=i+1;while(j<archive60.length&&archive60[j].date===archive60[i].date)j++;update609(ix,archive60.slice(i,j));i=j}
+ memoJ609={date,archive:archive60,ix};return ix
+}
+// Local pedigree observations: only PDF-origin pre-race fixed snapshots, no guessing and no sharing.
+// Conflicting values for a horse are omitted rather than merging unrelated horses.
+function catalog609(date){
+ const map=new Map(),conflict=new Set();
+ const put=(h,d)=>{const k=identity609(h,d);if(!k||conflict.has(k))return;const p=pedigreeFields609(h);if(!p.sire609&&!p.damsire609&&!p.dam609)return;
+  const old=map.get(k);
+  if(old&&Object.keys(p).some(f=>p[f]&&old[f]&&norm609(p[f])!==norm609(old[f]))){map.delete(k);conflict.add(k);return}
+  map.set(k,Object.fromEntries(Object.keys(p).map(f=>[f,p[f]||old?.[f]||''])))
+ };
+ for(const h of pedigreeCatalog609.entries||[]){if(h.observedAt<date)put(h,h.date)}
+ for(const rec of history){if(!rec.race?.date||rec.race.date>=date||!rec.pdfPedigree609||!game515.official(rec))continue;for(const h of rec.predictions||[])put(h,rec.race.date)}
+ return {map,conflict}
+}
+function bloodEvidence609(rows,r){
+ const cat=catalog609(r.date),current=new Set(rows.map(h=>identity609(h,r.date))),sire=new Map(),damSire=new Map(),add=(map,s,k,res,ctx)=>{if(!s)return;const key=norm609(s),z=map.get(key)||{horses:new Set(),n:0,sum:0,cn:0,cs:0};z.horses.add(k);z.n++;z.sum+=res;if(ctx){z.cn++;z.cs+=res}map.set(key,z)};
+ if(cat.map.size){for(const a of archive60){if(a.date>=r.date)break;const starters=a.runners.filter(h=>+h.rank>0);if(starters.length<3)continue;
+  for(const h of starters){const k=identity609(h,a.date);if(current.has(k))continue;const p=cat.map.get(k);if(!p)continue;const res=(starters.length-h.rank)/(starters.length-1)-.5,ctx=context609(a)===context609(r);add(sire,p.sire609,k,res,ctx);add(damSire,p.damsire609,k,res,ctx)}
+ }}
+ const info=(m,name)=>{const z=m.get(norm609(name));if(!z)return {horses:0,n:0,condition:0,score:null};return {horses:z.horses.size,n:z.n,condition:z.cn,score:z.horses.size>=8&&z.cn>=15?z.cs/(z.cn+20):null}};
+ return {known:cat.map.size,conflicts:cat.conflict.size,values:rows.map(h=>{const cur=horses.find(x=>+x.number===+h.number),p=pedigreeFields609(cur),old=cat.map.get(identity609(h,r.date));if(!p.sire609&&!p.damsire609&&old)Object.assign(p,old);return {...p,sire:info(sire,p.sire609),damsire:info(damSire,p.damsire609)}})}
+}
+function rankProb609(base,X,m){
+ const mean=m.b.map((_,j)=>X.reduce((s,a)=>s+a[j],0)/X.length),l=X.map((a,i)=>Math.log(Math.max(1e-12,base[i]))+.5*Math.tanh(m.b.reduce((s,b,j)=>s+b*clip609((a[j]-mean[j])/m.scale[j],-5,5),0)/.5)),max=Math.max(...l),p=l.map(x=>Math.exp(x-max)),den=p.reduce((s,x)=>s+x,0);return p.map(x=>x/den)
+}
+function placePL609(p){
+ const a=p.slice();
+ for(let i=0;i<p.length;i++)for(let j=0;j<p.length;j++){if(i===j)continue;const q=p[i]*p[j]/Math.max(1e-12,1-p[i]);a[j]+=q;for(let k=0;k<p.length;k++)if(k!==i&&k!==j)a[k]+=q*p[k]/Math.max(1e-12,1-p[i]-p[j])}
+ return a.map(x=>Math.min(1,x))
+}
+function predict609(rows,r){
+ if(!rows.length||!/^20\d\d-\d\d-\d\d$/.test(r.date||'')||r.date<'2013-01-01')return rows;
+ const ix=jockeyIndex609(r.date),field=rows.map(h=>horses.find(x=>+x.number===+h.number)||h),extra=field.map(h=>rowFeatures609(ix,r,field,h)),blood=bloodEvidence609(rows,r);
+ rows.forEach((h,i)=>{h.factors.jockey609=extra[i].jf;h.factors.blood609=blood.values[i]});
+ rows.blood609={known:blood.known,conflicts:blood.conflicts,field:blood.values.filter(p=>p.sire609||p.damsire609).length};
+ const year=Math.min(2026,+r.date.slice(0,4)-1),models=rankFit609.models[year];if(!models||rows.length<5||!rows.form608)return rows;
+ const X=rows.map((h,i)=>[...input608(h,h.factors.form608),...extra[i].x]);if(X.some(x=>x.length!==models[0].b.length||x.some(v=>!Number.isFinite(v))))return rows;
+ const probs=models.map(m=>rankProb609(rows.map(h=>h.win/100),X,m)),places=probs.map(placePL609);
+ rows.forEach((h,i)=>h.factors.rank609={through:year,win:probs[0][i]*100,place:places[0][i]*100,rankWin:probs[1][i]*100,rankPlace:places[1][i]*100});
+ const evidence=blood.values.map(p=>[p.sire.score,p.damsire.score].filter(Number.isFinite)),eligible=evidence.filter(a=>a.length).length;
+ if(eligible>=2){const log=probs[1].map((v,i)=>Math.log(Math.max(1e-12,v))+clip609(.6*(evidence[i].length?evidence[i].reduce((s,x)=>s+x,0)/evidence[i].length:0),-.12,.12)),z=log.map(Math.exp),sum=z.reduce((s,x)=>s+x,0),p=z.map(v=>v/sum),pl=placePL609(p);rows.forEach((h,i)=>Object.assign(h.factors.rank609,{bloodWin:p[i]*100,bloodPlace:pl[i]*100}))}
+ rows.rank609={through:year,training:models[0].n,bloodEligible:eligible};return rows
+}
+function freeze609(rec,rows){
+ if(!rec.race.date?.startsWith('2027-')||!rec.game?.official||!game515.official(rec)||rows.rank609?.through!==2026)return null;
+ const f={edition:'F609',through:2026,values:rows.map(h=>[+h.number,h.win,h.place,h.factors.rank609.win,h.factors.rank609.place,h.factors.rank609.rankWin,h.factors.rank609.rankPlace]),...(rows.rank609.bloodEligible>=2?{blood:rows.map(h=>[+h.number,h.factors.rank609.bloodWin,h.factors.rank609.bloodPlace])}:{})};
+ return validForward609({...rec,forward609:f})?f:null
+}
+function validForward609(h){
+ const f=h.forward609;if(f==null)return true;
+ if(f.edition!=='F609'||f.through!==2026||!h.race?.date?.startsWith('2027-')||!game515.official(h)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(h.game?.postTime||'')||!Array.isArray(f.values)||!Array.isArray(h.predictions)||f.values.length!==h.predictions.length||f.values.length<5)return false;
+ const ns=new Set();for(const x of f.values){if(!Array.isArray(x)||x.length!==7||!Number.isInteger(x[0])||ns.has(x[0])||x.slice(1).some(v=>!Number.isFinite(v)||v<0||v>100.00001))return false;ns.add(x[0]);const p=h.predictions.find(a=>+a.number===x[0]),q=p?.factors?.rank609;if(q?.through!==2026||![p.win,p.place,q.win,q.place,q.rankWin,q.rankPlace].every((v,i)=>Number.isFinite(v)&&Math.abs(v-x[i+1])<1e-4))return false}
+ if(f.blood!==undefined){if(!Array.isArray(f.blood)||f.blood.length!==f.values.length||new Set(f.blood.map(v=>v[0])).size!==f.blood.length)return false;for(const x of f.blood){const q=h.predictions.find(p=>+p.number===x[0])?.factors?.rank609;if(!Array.isArray(x)||x.length!==3||!ns.has(x[0])||![q?.bloodWin,q?.bloodPlace].every((v,i)=>Number.isFinite(v)&&Number.isFinite(x[i+1])&&Math.abs(v-x[i+1])<1e-4&&v>=0&&v<=100.00001))return false}if([1,2].some(i=>Math.abs(f.blood.reduce((s,v)=>s+v[i],0)-(i===1?100:300))>1e-3))return false}
+ return [1,2,3,4,5,6].every(i=>Math.abs(f.values.reduce((s,v)=>s+v[i],0)-(i%2?100:300))<1e-3)
+}
+const signed609=(x,d=2)=>Number.isFinite(x)?(x>=0?'+':'')+x.toFixed(d):'—';
+const rate609=v=>v==null?'—':pct(v*100);
+function drawBlood609(rows=scores()){
+ const body=$('bloodBody609');if(!$('bloodPanel609').open)return;
+ const a=rows.blood609;if(!a){body.innerHTML='<p>出馬表を取り込むと表示します。</p>';return}
+ body.innerHTML='<p><b>今回の血統取得 '+a.field+' / '+rows.length+'頭</b> ／ 既存の固定予想に蓄積された血統 '+a.known+'頭（不一致を除外 '+a.conflicts+'頭）。表は横・縦にスクロールできます。</p>'+grid57(['馬番・馬名','父','母','母父','騎手','騎手の内蔵競走数','騎手勝率（加重）','騎手3着内率（加重）'],rows.slice().sort((a,b)=>a.number-b.number).map(h=>{const p=h.factors.blood609,j=h.factors.jockey609;return [h.number+' '+h.name,p.sire609||'未取得',p.dam609||'未取得',p.damsire609||'未取得',h.jockey||'—',j.starts,rate609(j.win),rate609(j.place)]}))+ '<p>騎手成績は内蔵の重賞・L・OPのみ、過去の成績を新しいものほど重く集計。一般競走の公式通算成績ではありません。血統はPDFに記載された情報のみ。</p>'+(rows.some(h=>h.factors.blood609.sire.n||h.factors.blood609.damsire.n)?grid57(['馬番・馬名','父産駒（別馬・走数）','同条件成績の参考値','母父産駒（別馬・走数）','同条件成績の参考値'],rows.slice().sort((a,b)=>a.number-b.number).map(h=>{const p=h.factors.blood609;return [h.number+' '+h.name,p.sire.horses+'頭 / '+p.sire.n+'走',p.sire.score==null?'材料不足':signed609(p.sire.score*100)+'pt',p.damsire.horses+'頭 / '+p.damsire.n+'走',p.damsire.score==null?'材料不足':signed609(p.damsire.score*100)+'pt']})):'<p><b>血統別成績：蓄積中</b>（比較できる過去の産駒データがありません。）</p>')+'<p>父・母父別の他馬8頭かつ同条件15走以上で参考値を表示します。2頭以上で血統評価が可能なレースでは、上位着順学習に小さな参考補正を追加し別候補として検証します。学習済みの血統係数ではありません。</p>';
+}
+function drawRank609(rows=scores()){
+ if(!$('rankPanel609').open)return;const a=rows.rank609;
+ $('rankCurrent609').innerHTML=a?'<p>候補学習 '+a.training+'戦（'+a.through+'年まで）</p>'+grid57(['馬番・馬名','本予想勝率','順位学習勝率','順位学習3着内率','騎手補正参考値'],rows.slice().sort((a,b)=>b.factors.rank609.rankWin-a.factors.rank609.rankWin||a.number-b.number).map(h=>[h.number+' '+h.name,pct(h.win),pct(h.factors.rank609.rankWin),pct(h.factors.rank609.rankPlace),signed609(h.factors.jockey609.adjusted*100)+'pt']))+(a.bloodEligible>=2?'<p>血統補正の検証候補（ルールベース、小幅補正のみ）</p>'+grid57(['馬番・馬名','補正勝率','補正3着内率'],rows.map(h=>[h.number+' '+h.name,pct(h.factors.rank609.bloodWin),pct(h.factors.rank609.bloodPlace)])):'<p>血統補正候補：必要な血統成績が不足しています。</p>'):'<p>現在の競走では学習候補を算出できません。</p>';
+}
+function metricRank609(name,a){const n=a[0];return [name,n,...[1,2,3].map(k=>n?pct(100*a[k]/n):'—'),n?pct(a[4]/n):'—',...a.slice(5,8).map(v=>n?(v/n).toFixed(5):'—'),n?(a[8]/n).toFixed(2):'—']}
+const heads609=['方式','戦数','単勝的中率','上位3頭に勝馬','本命3着内率','仮想単勝回収率','勝率Brier','対数損失','3着内Brier','上位3頭の実3着内数'];
+function drawRankBack609(){
+ if(!$('rankBack609').open)return;
+ const year=$('rankYear609').value,scope=$('rankScope609').value,a=rankFit609.summary.find(x=>x.year===year&&x.scope===scope);
+ $('rankBackBody609').innerHTML=a?grid57(heads609,a.m.map((m,i)=>metricRank609(labels609[i],m))):'対象なし';
+ const ci=rankFit609.ci2026[1];$('rankCI609').textContent='2026年全区分：上位着順学習−現行の対数損失差 95%区間 '+signed609(ci[0][6],4)+' ～ '+signed609(ci[1][6],4)+'。単勝回収率差 '+signed609(ci[0][4],1)+' ～ '+signed609(ci[1][4],1)+'pt。2024〜2026年の的中率・回収率も確認し、現行モデルを維持。';
+}
+function drawForward609(){
+ if(!$('rankFuture609').open)return;
+ const seen=new Map();for(const h of history){if(!h.forward609||!validForward609(h))continue;const k=game515.key(h.race),old=seen.get(k);if(!old||Date.parse(h.recordedAt)<Date.parse(old.recordedAt))seen.set(k,h)}
+ let pending=0,excluded=0,done=0;const bloodPairs=[];const sums=Array.from({length:3},()=>Array(9).fill(0));
+ for(const h of seen.values()){const rr=raceResults.find(x=>x.raceKey===h.raceKey)||raceResults.find(x=>sameRaceInfo(x.race,h.race)),r=result602(h,rr);if(!r){pending++;continue}if(r.excluded){excluded++;continue}done++;if(h.forward609.blood){const ranked=h.forward609.values.slice().sort((x,y)=>y[5]-x[5]||x[0]-y[0]),b=h.forward609.blood.slice().sort((x,y)=>y[1]-x[1]||x[0]-y[0]);bloodPairs.push([(ranked[0][0]===r.winner)?1:0,(b[0][0]===r.winner)?1:0,-Math.log(Math.max(1e-15,ranked.find(x=>x[0]===r.winner)[5]/100)),-Math.log(Math.max(1e-15,b.find(x=>x[0]===r.winner)[1]/100))])}
+  for(let k=0;k<3;k++){const col=1+2*k,a=h.forward609.values.slice().sort((x,y)=>y[col]-x[col]||x[0]-y[0]),pick=a[0][0],v=[1,+(pick===r.winner),+a.slice(0,3).some(x=>x[0]===r.winner),+r.top3.has(pick),pick===r.winner?r.payout:0,a.reduce((s,x)=>s+(x[col]/100-+(x[0]===r.winner))**2,0),-Math.log(Math.max(1e-15,a.find(x=>x[0]===r.winner)[col]/100)),a.reduce((s,x)=>s+(x[col+1]/100-+r.top3.has(x[0]))**2,0)/a.length,a.slice(0,3).filter(x=>r.top3.has(x[0])).length];v.forEach((x,i)=>sums[k][i]+=x)}
+ }
+ $('rankFutureCount609').textContent='初回固定 '+seen.size+'戦 ／ 検証済 '+done+'戦 ／ 結果待ち '+pending+'戦 ／ 対象外 '+excluded+'戦';
+ $('rankFutureBody609').innerHTML=grid57(heads609,sums.map((m,i)=>metricRank609(labels609[i],m)))+'<p>血統補正検証：'+bloodPairs.length+'戦'+(bloodPairs.length?' ／ 順位学習の的中 '+pct(100*bloodPairs.reduce((a,b)=>a+b[0],0)/bloodPairs.length)+'、血統補正 '+pct(100*bloodPairs.reduce((a,b)=>a+b[1],0)/bloodPairs.length)+'。対数損失差 '+signed609(bloodPairs.reduce((a,b)=>a+b[3]-b[2],0)/bloodPairs.length,4):'（評価材料を蓄積中）')+'</p>';
+}
+function init609(){
+ $('bloodPanel609').addEventListener('toggle',()=>{if(appReady&&$('bloodPanel609').open)drawBlood609()});
+ $('rankPanel609').addEventListener('toggle',()=>{if(appReady&&$('rankPanel609').open)drawRank609()});
+ $('rankBack609').addEventListener('toggle',drawRankBack609);$('rankYear609').onchange=$('rankScope609').onchange=drawRankBack609;
+ $('rankFuture609').addEventListener('toggle',drawForward609);
+}
+function previewBlood609(){
+ if(entryDraftDiagnostics.source!=='pdf'||!entryDraft.length)return;
+ const n=entryDraft.filter(h=>h.sire609||h.damsire609).length;
+ const node=document.createElement('details');node.id='previewBlood609';node.className='fold57';node.innerHTML='<summary>血統情報の確認（'+n+'/'+entryDraft.length+'頭）</summary><p>PDFに記載がある場合だけ取り込みます。誤りがあれば修正できます。未取得は空欄のままで構いません。</p><div class="table-wrap"><table><thead><tr><th>馬番・馬名</th><th>父</th><th>母</th><th>母父</th></tr></thead><tbody>'+entryDraft.map((h,i)=>'<tr><td>'+h.number+' '+esc(h.name)+'</td>'+['sire609','dam609','damsire609'].map((k,j)=>'<td><input class="cell-input" data-ped-i="'+i+'" data-ped-k="'+k+'" aria-label="'+esc(h.name)+'の'+['父','母','母父'][j]+'" value="'+esc(h[k]||'')+'" maxlength="80"></td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ $('entryPreview').append(node);node.querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>{const h=entryDraft[+el.dataset.pedI];if(h)h[el.dataset.pedK]=pedName609(el.value);el.value=h?.[el.dataset.pedK]||''}));
+}
+function savedRank609(h){
+ const f=h.forward609;if(!f)return '';
+ return fold154('保存時の騎手・着順学習候補',grid57(['馬番・馬名','現行勝率','現行3着内','勝馬学習勝率','勝馬学習3着内','順位学習勝率','順位学習3着内'],f.values.map(x=>[x[0]+' '+(h.predictions.find(p=>+p.number===x[0])?.name||''),...x.slice(1).map(pct)]))+(f.blood?grid57(['馬番','血統補正勝率','血統補正3着内'],f.blood.map(x=>[x[0],pct(x[1]),pct(x[2])])):''))
+}
