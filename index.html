@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10251f">
-<title>GRaSim｜競馬予想シミュレーター Ver.6.15</title>
+<title>GRaSim｜競馬予想シミュレーター Ver.6.16</title>
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json">
 
 
 
 
-<link rel="stylesheet" href="css/style-6.13.css">
+<link rel="stylesheet" href="css/style-6.16.css">
 </head>
 <body>
 <header id="pageTop511" class="grasim-header">
@@ -18,7 +18,7 @@
   <button type="button" id="darkModeToggle" class="theme-toggle-btn" aria-pressed="false" aria-label="ダークモード切替">🌙 ダークモード切替</button>
   <label id="deviceControl605">表示<select id="device605" aria-label="端末表示モード"><option value="auto">自動</option><option value="pc">パソコン</option><option value="android">Android</option><option value="iphone">iPhone</option></select><span id="layoutState605"></span></label><label id="textControl608">文字サイズ<select id="textSize608" aria-label="文字サイズ"><option value="normal">標準</option><option value="large">大きめ</option></select></label>
  </div>
- <div class="brand-lockup"><h1>GRaSim</h1><span class="brand-horse" aria-hidden="true">🏇</span></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.6.15</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p><a id="noteTop604" href="#userNotes604">📒 利用者ノート</a>
+ <div class="brand-lockup"><h1>GRaSim</h1><span class="brand-horse" aria-hidden="true">🏇</span></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.6.16</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p><a id="noteTop604" href="#userNotes604">📒 利用者ノート</a>
 </header>
 <div id="startupNotice" role="status" style="max-width:1200px;margin:12px auto;padding:10px 16px;text-align:center;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px">内蔵のレースデータと保存内容を読み込んでいます…</div>
 <main inert aria-busy="true">
@@ -29,10 +29,10 @@
 <a href="#game515" data-jump605="game515">馬券収支</a><a href="#verification59" data-jump605="verification59">成績検証</a>
 <a href="#userNotes604" data-jump605="userNotes604">利用者ノート</a><a href="#dataManagement" data-jump605="dataManagement">データ閲覧</a><a href="#backupPanel610" data-jump605="backupPanel610">バックアップ</a><a class="devShortcut610" href="#devAppendix606" data-jump605="devAppendix606">開発APPENDIX</a>
 </nav><section id="digest5151" class="league" aria-labelledby="digestTitle5151">
- <div class="digestHead"><h2 id="digestTitle5151">🏆 予想対決の年間収支ランキング</h2><a href="#game515" id="digestLink5151">詳細へ</a></div>
+ <div class="digestHead"><h2 id="digestTitle5151">🏆 予想対決の年間収支ランキング</h2><a href="#league515" id="digestLink5151">詳細へ</a></div>
  <div id="digestBody5151"></div>
 </section><div id="support605"></div>
-<section id="todayClock610" aria-label="現在の日時"><time id="todayDate610"></time><time id="todayTime610"></time></section><details id="cal156">
+<section id="todayClock610" aria-label="現在の日時"><h2>現在の日時</h2><time id="todayDate610"></time><time id="todayTime610"></time></section><details id="cal156">
  <summary><span>JRAレースカレンダー</span><span id="now156"></span><span id="renew156" hidden></span></summary>
  <div class="pick156">
  <select id="yr156" aria-label="開催年"></select>
@@ -54,13 +54,14 @@
  </div>
 </details>
 <details id="highlights608" open><summary>🏇 GRaSimの注目馬</summary><div id="highlights608Body"></div><section class="ticketPreview610"><h4>単勝・馬連・三連単の予想</h4><div id="ticketPreview610"></div><p>AIの確率上位の予想です。予想対決の買い目とは別です。</p></section></details>
-<details id="bloodPanel609"><summary>血統分析</summary><div id="bloodBody609"></div><div id="bloodExplanation613" class="reference612"></div><div id="pedHints612" class="reference612"></div><p>出馬表の血統と内蔵データを照合します。未取得は空欄相当の「未取得」で表示します。</p><p class="hint">内蔵血統の出典：<a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata（CC0）</a>。血統を用いる補正は2027年の対象競走に反映します。騎手との追加統合は検証中です。</p></details><details id="jockeyPanel610"><summary>騎手分析</summary><div id="jockeyBody610"></div><div id="jockeyHints612" class="reference612"></div></details>
+<details id="bloodPanel609"><summary>出走馬の血統</summary><div id="bloodBody609"></div></details>
 
 <section id="flowStatus608" aria-label="次の操作">
  <div class="flowHeading610"><h3>次にすること</h3><span id="stepCounter610">1 / 5</span></div>
  <div id="stepPills608" aria-label="進行状況"></div>
  <div class="flowMessage610" role="status" aria-live="polite" aria-atomic="true"><p id="stepText608">出馬表PDFを取り込みましょう</p><p id="stepHelp610">JRA公式HPの印刷用出馬表をPDFで保存し、取り込みます。</p><p id="stepFinish610" hidden>一連のレース操作が完了しました。<strong>次のレース予想も頑張ってください！</strong></p></div>
  <button id="stepButton608" type="button">出馬表取り込みへ</button>
+ <button id="stepBackup616" type="button" hidden>JSONバックアップへ</button>
  <button id="stepNext610" type="button" hidden>次の出馬表を取り込む</button>
 </section>
 <details class="panel guide59" id="guide59" open>
@@ -73,6 +74,7 @@
 <a href="#resultEntryPanel"><b>レース後に結果を入力</b><span>1〜5着と単勝・馬連・三連単の払戻金を登録。</span></a>
 <a href="#game515"><b>架空馬券の対決を楽しむ</b><span>5人のレース収支・年間ランキングを確認。</span></a>
 <a id="noteGuide604" href="#userNotes604"><b>利用者ノートに記録</b><span>購入額・払戻額・メモなど、自分の競馬記録を残す。架空馬券とは別管理。</span></a>
+<a href="#backupPanel610" data-jump605="backupPanel610"><b>JSONバックアップを作成</b><span>結果や競馬記録を残したら、バックアップをダウンロードして保管します。</span></a>
 </nav>
 <div class="guideLinks606"><a href="#cal156" class="backupLink59">レースカレンダー</a><a href="#verification59" class="backupLink59">予想履歴</a><a href="#backupPanel610" data-jump605="backupPanel610" class="backupLink59">バックアップ</a></div>
 </details>
@@ -148,10 +150,10 @@
 <p class="hint">参考オッズを入力すると、勝率 × 倍率で理論回収率を表示します。確定払戻や利益を保証する値ではありません。オッズは予想・印・学習には使いません。</p>
 <div class="odds58Row oh58"><span>馬番・馬名</span><span>勝率</span><span>単勝</span><span>理論回収率</span></div>
 <div id="odds58Rows"></div><div class="actions"><button type="button" class="secondary" id="odds58Reset">参考オッズをクリア</button></div></details>
-<div id="noteWatchNotice604" hidden></div>
+
 <div id="pastMatchJump" hidden>
- <button type="button" id="recentMatchJump" aria-controls="recentMatchCard"><span>① 直近4走の照合</span><strong id="pastMatchJumpCount"></strong><span aria-hidden="true">›</span></button>
- <button type="button" id="allGradeJump" aria-controls="allGradeCard"><span>② 重賞・L・OPの出走履歴</span><strong id="allGradeJumpCount"></strong><span aria-hidden="true">›</span></button>
+ <button type="button" id="recentMatchJump" aria-controls="recentMatchCard"><span>直近4走の照合</span><strong id="pastMatchJumpCount"></strong><span aria-hidden="true">›</span></button>
+ <button type="button" id="allGradeJump" aria-controls="allGradeCard"><span>重賞・L・OPの出走履歴</span><strong id="allGradeJumpCount"></strong><span aria-hidden="true">›</span></button>
 </div>
     <div class="jump515"><span id="gameHint515"></span><button type="button" class="secondary" id="goGame515">予想対決の馬券収支を見る</button></div>
    </div>
@@ -199,8 +201,8 @@
    <p>締切後の初回保存は参考対決です。参考対決・未精算・サンプル・買い目の記録がない過去の予想は年間成績に含めません。結果を訂正した場合は同じレースの収支を再計算します。</p>
   </details>
   <div class="gameFilters"><label class="select60">競走区分<select id="scope60"><option value="all">総合</option><option value="G">重賞</option><option>GⅠ</option><option>GⅡ</option><option>GⅢ</option><option value="L">L（リステッド）</option><option value="OP">OP（オープン特別）</option></select></label><label>集計期間<select id="year515"></select></label><label>表示対象<select id="mode515"><option value="official">年間対決</option><option value="practice">参考対決</option></select></label></div>
-  <div id="league515"></div>
   <div id="raceView515"></div>
+  <div id="league515"></div>
   <div id="years515"></div>
  </div>
 </details>
@@ -208,8 +210,8 @@
 <details class="panel full" id="userNotes604">
  <summary>📒 利用者ノート <span class="noteBadge604" id="noteCount604">0日</span></summary>
  <p class="noteIntro604"><b>実際の馬券購入記録・競馬日誌</b>　架空馬券の予想対決とは完全に別の記録です。実際に買わない日もメモとして使えます。</p>
-<div id="noteGuideBox606">
- <h4>はじめての使い方</h4>
+<details id="noteGuideBox606">
+ <summary>はじめての使い方</summary>
  <ol>
   <li><b>開催日・競馬場を選ぶ。</b> 過去の記録は「保存済みノート」から開けます。</li>
   <li><b>レースを選ぶ。</b> レース名欄（スマホは「レース検索・入力」）から検索または手入力。「表示中のレースを取り込む」でも登録できます。</li>
@@ -220,7 +222,7 @@
   <div class="noteType606 link606"><b>GRaSimから検索・取込</b>レース名・グレード・開催条件などを検索・取込できます。レース詳細やWIN5では登録結果や騎手名も検索できます。</div>
  </div>
  <p class="noteAuto606"><b>自動計算：</b>収支・残高・回収率。払戻未確定は空欄、外れは0円。検索で公式払戻を参照してもあなたの受取額は自動入力されません。端末移行にはJSONバックアップを使います。</p>
-</div>
+</details>
  <div class="noteTools604">
   <label>開催日 <input type="date" id="noteDate604"></label>
   <button type="button" class="secondary" id="noteToday604">今日</button>
@@ -228,7 +230,7 @@
   <label>保存済みノート<select id="noteSaved604"><option value="">開催日を選択</option></select></label>
  </div>
  <div class="noteStatus604"><span id="noteStatus604" role="status">編集すると自動保存します。</span><button type="button" class="secondary" id="noteRetry604" hidden>再保存</button></div>
- <nav class="noteNav610" aria-label="利用者ノート内の移動"><a href="#notePurchase610" data-jump605="notePurchase610">馬券購入記録</a><a href="#noteWinPanel604" data-jump605="noteWinPanel604">WIN5</a><a href="#noteJournal610" data-jump605="noteJournal610">メモ・注目馬</a><a href="#noteStatsPanel604" data-jump605="noteStatsPanel604">収支分析</a><a href="#noteHistory604" data-jump605="noteHistory604">過去ノート</a></nav><div class="noteDay604">
+ <nav class="noteNav610" aria-label="利用者ノート内の移動"><a href="#notePurchase610" data-jump605="notePurchase610">馬券購入記録</a><a href="#noteWinPanel604" data-jump605="noteWinPanel604">WIN5</a><a href="#noteJournal610" data-jump605="noteJournal610">メモ</a><a href="#noteStatsPanel604" data-jump605="noteStatsPanel604">収支分析</a><a href="#noteHistory604" data-jump605="noteHistory604">過去ノート</a></nav><div class="noteDay604">
   <div class="noteHead604">
    <div class="noteMain604"><div class="noteField604"><label>メインレース（任意）<input id="noteMain604" data-scope604="main" data-field604="name" maxlength="100" placeholder="レース名"></label><label>グレード<select id="noteGrade604" data-scope604="main" data-field604="grade"><option value="">未設定</option><option>GⅠ</option><option>GⅡ</option><option>GⅢ</option><option>L</option><option>OP</option><option>その他</option></select></label><button type="button" class="secondary" id="noteLookupMain604">レース検索・取込</button></div>
    <small id="noteMainInfo604"></small></div>
@@ -252,7 +254,6 @@
   </details>
   <div class="noteJournal604" id="noteJournal610">
    <section class="noteSection604"><h3>利用者メモ</h3><div id="noteComments604" class="noteComments604"></div></section>
-   <section class="noteSection604"><h3>注目馬</h3><p class="hint">馬名とメモを保存すると、後日の出馬表で同名馬をお知らせします。生年を入力すると同名馬の取り違えを減らせます。</p><div id="noteWatch604"></div><button type="button" class="secondary" id="noteWatchAdd604">＋ 注目馬を追加</button></section>
   </div>
   <div class="noteDelete604"><button type="button" class="ghost" id="noteDelete604">この日のノートを削除</button></div>
  </div>
@@ -507,7 +508,7 @@
   </details>
  </details></div>
 <aside id="analysis605" aria-label="予想の分析"><details id="researchGroup605"><summary>モデル研究・追加分析</summary><div class="researchGroupBody605"></div></details></aside>
-<section id="work605" aria-label="記録と検証"><h2>レース後の記録・成績</h2></section>
+<section id="work605" aria-label="記録と検証"><h2 id="recordsHeading616">レース後の記録・成績</h2></section>
 <details id="devAppendix606">
  <summary>開発APPENDIX</summary>
  <div class="devGrid606">
@@ -522,7 +523,7 @@
   <details class="devGroup606" id="devData606"><summary>収録データ・学習用出力</summary><details id="archiveAudit608" class="fold57"><summary>内蔵データの品質・収録監査</summary><div id="auditBody608"></div><p><a href="https://www.jra.go.jp/" target="_blank" rel="noopener noreferrer">JRA公式HPで開催日程と結果を確認</a></p></details><div id="devExports606"></div><details class="fold57" id="devExportsHelp606"><summary>学習用データ出力の使い方</summary></details></details>
  </div>
 </details>
-<div class="footer foot510"><span>🏇 GRaSim Ver.6.15 · Grade Race Simulator</span><a id="top510" href="#pageTop511">TOPへ戻る</a></div>
+<div class="footer foot510"><span>🏇 GRaSim Ver.6.16 · Grade Race Simulator</span><a id="top510" href="#pageTop511">TOPへ戻る</a></div>
 </main>
 <script type="application/octet-stream" id="embeddedOpen601"></script>
 
@@ -541,12 +542,13 @@
 <script src="js/v609/features-6.12.js"></script>
 <script src="js/v609/features-6.13.js"></script>
 <script src="js/v609/features-6.14.js"></script>
-<script src="js/v609/analysis-6.13.js"></script>
-<script src="js/v609/integration-6.14.js"></script>
-<script src="js/v609/blood-6.13.js"></script>
+<script src="js/v609/analysis-6.16.js"></script>
+<script src="js/v609/integration-6.16.js"></script>
+<script src="js/v609/blood-6.16.js"></script>
 <script src="js/v609/next-6.14.js"></script>
 <script src="js/v609/calibration-6.15.js"></script>
-<script src="js/v609/app-6.15.js"></script>
+<script src="js/v609/layout-6.16.js"></script>
+<script src="js/v609/app-6.16.js"></script>
 
 <script src="js/v609/theme.js"></script>
 </body>
