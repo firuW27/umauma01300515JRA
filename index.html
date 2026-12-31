@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10251f">
-<title>GRaSim｜競馬予想シミュレーター Ver.7.1.0</title>
+<title>GRaSim｜競馬予想シミュレーター Ver.7.1.1</title>
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json">
 
 
 
 
-<link rel="stylesheet" href="css/style-7.1.0.css">
+<link rel="stylesheet" href="css/style-7.1.1.css">
 </head>
 <body>
 <header id="pageTop511" class="grasim-header">
@@ -18,7 +18,7 @@
   <button type="button" id="darkModeToggle" class="theme-toggle-btn" aria-pressed="false" aria-label="ダークモード切替">🌙 ダークモード切替</button>
   <label id="deviceControl605">表示<select id="device605" aria-label="端末表示モード"><option value="auto">自動</option><option value="pc">パソコン</option><option value="android">Android</option><option value="iphone">iPhone</option></select><span id="layoutState605"></span></label><label id="textControl608">文字サイズ<select id="textSize608" aria-label="文字サイズ"><option value="normal">標準</option><option value="large">大きめ</option></select></label>
  </div><a id="noteTop604" href="#userNotes604">📒 利用者ノート</a></div>
- <div id="brandBlock617"><div class="brand-lockup"><h1>GRaSim</h1><span class="brand-horse" aria-hidden="true">🏇</span></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.7.1.0</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p></div>
+ <div id="brandBlock617"><div class="brand-lockup"><h1>GRaSim</h1><span class="brand-horse" aria-hidden="true">🏇</span></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.7.1.1</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p></div>
 </header>
 <div id="startupNotice" role="status" style="max-width:1200px;margin:12px auto;padding:10px 16px;text-align:center;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px">内蔵のレースデータと保存内容を読み込んでいます…</div>
 <main inert aria-busy="true">
@@ -241,10 +241,10 @@
   <li><b>自分の購入・払戻を入力する。</b> 購入・収支の記録は自動保存されます。</li>
  </ol>
  <div class="noteInputTypes606">
-  <div class="noteType606 manual606"><b>手入力する項目</b>購入番号・購入額・実際の払戻額・返還額・開始時残高・WIN5の購入内容・メモ。未収録のレース情報も手入力できます。</div>
+  <div class="noteType606 manual606"><b>手入力する項目</b>購入番号（任意）・購入額・実際の払戻額・返還額・WIN5・メモ。未収録のレース情報も手入力できます。</div>
   <div class="noteType606 link606"><b>GRaSimから検索・取込</b>レース名・グレード・開催条件などを検索・取込できます。レース詳細やWIN5では登録結果や騎手名も検索できます。</div>
  </div>
- <p class="noteAuto606"><b>自動計算：</b>収支・残高・回収率。払戻未確定は空欄、外れは0円。検索で公式払戻を参照してもあなたの受取額は自動入力されません。端末移行にはJSONバックアップを使います。</p>
+ <p class="noteAuto606"><b>自動計算：</b>収支・回収率。払戻未確定は空欄、外れは0円。検索で公式払戻を参照してもあなたの受取額は自動入力されません。端末移行にはJSONバックアップを使います。</p>
 </details>
  <div class="noteTools604 noteDateTools618">
   <label class="noteDateLabel618">開催日 <input type="date" id="noteDate604"></label>
@@ -257,18 +257,16 @@
   <div class="noteHead604">
    <div class="noteMain604"><div class="noteField604"><label>メインレース（任意）<input id="noteMain604" data-scope604="main" data-field604="name" maxlength="100" placeholder="レース名"></label><label>グレード<select id="noteGrade604" data-scope604="main" data-field604="grade"><option value="">未設定</option><option>GⅠ</option><option>GⅡ</option><option>GⅢ</option><option>L</option><option>OP</option><option>その他</option></select></label><button type="button" class="secondary" id="noteLookupMain604">レース検索・取込</button></div>
    <small id="noteMainInfo604"></small></div>
-   <div class="noteField604"><label>開始時残高（円・任意）<input type="number" step="1" min="0" inputmode="numeric" data-scope604="day" data-field604="start" id="noteStart604" placeholder="未入力"></label><button type="button" class="secondary" id="noteCarry604">前のノートから転記</button></div>
   </div>
-  <div id="noteSummary604" aria-live="polite"></div>
+  <h3 class="noteSummaryTitle711">この日の収支（通常レース・WIN5）</h3><div id="noteSummary604" aria-live="polite"></div>
   <div class="noteSection604" id="notePurchase610">
    <h3>馬券購入記録</h3>
    <p class="notePurchaseLead618">開催日と競馬場を選び、レースごとに実際の購入額・払戻額を記録しましょう。入力内容は自動保存されます。</p>
    <div class="noteTools604 noteCompact604"><label>競馬場<select id="noteVenue604"></select></label><button type="button" class="secondary" id="noteVenueMove604">記録の競馬場を変更</button><span class="hint" id="noteVenues604"></span></div><div class="noteTools604" id="noteVenueMoveBox604" hidden><label>移動先<select id="noteVenueDest604"></select></label><button type="button" class="secondary" id="noteVenueMoveApply604">この競馬場の記録を移動</button><button type="button" class="ghost" id="noteVenueMoveCancel604">取消</button></div>
    <p class="noteMoneyHint618"><b>払戻：</b>外れは「0」、未確定は空欄。返還額は別欄に入力します。</p>
-   <p class="noteLedgerHint618">レース名を押すと検索・詳細入力ができます。表が収まりきらない場合は横にスクロールしてください。</p>
-   <div class="noteMobile604"><div class="noteTools604"><label>入力するレース<select id="noteMobileRace604"></select></label><button type="button" class="secondary" id="noteMobileList604" aria-expanded="false">12R一覧を表示</button></div><div id="noteMobileFields604"></div><div id="noteMobileTotal604" class="noteOfficial604"></div></div>
-   <div class="noteTable604 noteLedgerWrap604" id="noteLedgerWrap604"><table id="noteLedger604"><thead><tr><th>R</th><th>レース名</th><th>購入番号<br><small>IPAT控え</small></th><th>購入額</th><th>払戻額</th><th>返還額</th><th>収支・状態</th><th>購入後残高</th><th>確定後残高</th></tr></thead><tbody id="noteRows604"></tbody></table></div>
-   <small class="hint">残高は全競馬場をR番号順・競馬場順に計算した記録上の金額（WIN5は除きます）。実口座の取引時系列ではありません。</small>
+   <p class="noteLedgerHint618">レース名を押すとレース詳細を編集できます。購入番号は任意です。</p>
+   <div class="noteMobile604"><div class="noteTools604"><label>入力するレース<select id="noteMobileRace604"></select></label><button type="button" class="secondary" id="noteMobileList604" aria-expanded="false">12R一覧を表示</button></div><div class="noteRacePager711"><button type="button" class="secondary" id="notePrevRace711">‹ 前のレース</button><button type="button" class="secondary" id="noteNextRace711">次のレース ›</button></div><div id="noteMobileFields604"></div><div id="noteMobileTotal604" class="noteOfficial604"></div></div>
+   <div class="noteTable604 noteLedgerWrap604" id="noteLedgerWrap604"><table id="noteLedger604"><thead><tr><th>R</th><th>レース名</th><th>購入番号<br><small>IPAT控え</small></th><th>購入額</th><th>払戻額</th><th>返還額</th><th>収支・状態</th></tr></thead><tbody id="noteRows604"></tbody></table></div>
    <div id="noteDetail604" class="noteDetail604" hidden></div>
   </div>
   <details class="fold57 noteInner604" id="noteWinPanel604"><summary>WIN5 記録</summary>
@@ -572,7 +570,7 @@
   <details class="devGroup606" id="devData606"><summary>収録データ・学習用出力</summary><details id="archiveAudit608" class="fold57"><summary>内蔵データの品質・収録監査</summary><div id="auditBody608"></div><p><a href="https://www.jra.go.jp/" target="_blank" rel="noopener noreferrer">JRA公式HPで開催日程と結果を確認</a></p></details><div id="devExports606"></div><details class="fold57" id="devExportsHelp606"><summary>学習用データ出力の使い方</summary></details></details>
  </div>
 </details>
-<div class="footer foot510"><span>🏇 GRaSim Ver.7.1.0 · Grade Race Simulator</span><a id="top510" href="#pageTop511">トップに戻る</a></div>
+<div class="footer foot510"><span>🏇 GRaSim Ver.7.1.1 · Grade Race Simulator</span><a id="top510" href="#pageTop511">トップに戻る</a></div>
 </main>
 <script type="application/octet-stream" id="embeddedOpen601"></script>
 
@@ -598,10 +596,11 @@
 <script src="js/v609/performance-7.0.1.js"></script>
 <script src="js/v609/next-7.0.1.js"></script>
 <script src="js/v609/calibration-6.15.js"></script>
-<script src="js/v609/layout-7.1.0.js"></script>
-<script src="js/v609/race-archive-7.1.0.js"></script>
+<script src="js/v609/layout-7.1.1.js"></script>
+<script src="js/v609/race-archive-7.1.1.js"></script>
 <script src="js/v609/diagnostics-7.1.0.js"></script>
-<script src="js/v609/app-7.1.0.js"></script>
+<script src="data/models/note-jockey-7.1.1.js"></script>
+<script src="js/v609/app-7.1.1.js"></script>
 
 <script src="js/v609/theme.js"></script>
 </body>

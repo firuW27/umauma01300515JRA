@@ -1,0 +1,198 @@
+// Responsive navigation shell. A single DOM and state are shared by all device layouts.
+const views616=[
+ ['predict','AI予想','M3 3h18v18H3z M7 15l3-4 3 3 4-6 M7 18h10'],
+ ['duel','予想対決','M4 3l16 16 M20 3L4 19 M3 16l5 5 M16 21l5-5 M3 3v6 M3 3h6 M21 3v6 M21 3h-6'],
+ ['result','結果・収支','M4 20V10h4v10 M10 20V4h4v16 M16 20V7h4v13 M2 20h20'],
+ ['note','利用者ノート','M6 3h14v18H6z M3 7h6 M3 12h6 M3 17h6 M11 8h6 M11 12h6 M11 16h4'],
+ ['calendar','JRA日程','M3 5h18v16H3z M7 2v6 M17 2v6 M3 10h18 M7 14h2 M11 14h2 M15 14h2 M7 17h2 M11 17h2'],
+ ['more','設定・管理','M4 6h16 M4 12h16 M4 18h16']
+];
+let view616='predict',layout616='',mode616='auto',flowCollapsed617=true;
+let mobileControls700=false,showFlow700=true,showNotes700=true;
+const mobileKey700='grasim_mobile_display700';
+function mobileDevice700(mode,touch,ua){
+ return mode==='android'||mode==='iphone'||mode==='auto'&&(touch||/Android|iPhone|iPod|iPad/i.test(ua));
+}
+function noteHidden700(){return mobileControls700&&!showNotes700}
+function applyMobilePrefs700(){
+ const flowOff=mobileControls700&&!showFlow700,noteOff=noteHidden700();
+ Object.assign(document.body.dataset,{mobilePrefs700:mobileControls700?'on':'off',flow700:flowOff?'off':'on',notes700:noteOff?'off':'on'});
+ $('mobileSettings700').hidden=!mobileControls700;
+ $('mobileGuide700').hidden=!mobileControls700;
+ $('showFlow700').checked=showFlow700;
+ $('showNotes700').checked=showNotes700;
+ $('flowStatus608').hidden=flowOff;
+ for(const id of ['userNotes604','noteTop604','noteGuide604','noteResultJump604','noteShortcut700'])$(id).hidden=noteOff;
+ for(const b of document.querySelectorAll('#tabBar616 button'))if(b.dataset.view616==='note')b.hidden=noteOff;
+ // A hidden tab must never remain selected.
+ if(layout616==='phone'&&view616==='note'&&noteOff)selectView616('more',true);
+}
+function saveMobilePrefs700(){
+ showFlow700=$('showFlow700').checked;
+ showNotes700=$('showNotes700').checked;
+ try{localStorage.setItem(mobileKey700,JSON.stringify({flow:showFlow700,note:showNotes700}))}catch{}
+ applyMobilePrefs700();step608();
+}
+function top700(){
+ if(layout616==='phone')selectView616('predict');
+ const header=$('pageTop511');header.tabIndex=-1;header.focus({preventScroll:true});
+ $('railRest616').scrollTop=0;
+ window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+}
+
+function applyFlow617(){
+ const available=layout616==='phone',collapsed=available&&flowCollapsed617;
+ const button=$('flowToggle617'),body=$('flowBody617');
+ button.hidden=!available;
+ button.setAttribute('aria-expanded',String(!collapsed));
+ button.setAttribute('aria-label',collapsed?'次にすることを開く':'次にすることを閉じる');
+ button.textContent=collapsed?'開く ＋':'閉じる −';
+ body.hidden=collapsed;
+ $('flowStatus608').dataset.collapsed617=String(collapsed);
+}
+function stickyRightOffset617(viewHeight,railHeight){return Math.min(10,viewHeight-railHeight-10)}
+function measureRight617(){
+ if(layout616!=='wide')return;
+ const rail=$('analysis605'),top=stickyRightOffset617(window.innerHeight,rail.offsetHeight);
+ rail.style.setProperty('--rail-top617',top+'px');
+}
+
+function classify616(mode,w,land,touch,ua){
+ const apple=/iPhone|iPod/i.test(ua),android=/Android/i.test(ua)||touch&&!apple;
+ if(mode==='iphone'||mode==='auto'&&apple)return 'phone';
+ if(mode==='android'||mode==='auto'&&android)return land&&w>=800?'wide':'phone';
+ return w>=(mode==='pc'?800:1000)?'wide':'phone';
+}
+function markViews616(el,views){if(el)el.dataset.views616=views}
+function selectView616(view,scroll=false){
+ if(!views616.some(v=>v[0]===view))return;
+ if(view==='note'&&noteHidden700())view='more';
+ view616=view;document.body.dataset.tab616=view;applyFlow617();
+ document.querySelectorAll('[data-views616]').forEach(el=>el.classList.toggle('viewOff616',!el.dataset.views616.split(' ').includes(view)));
+ document.querySelectorAll('#tabBar616 button').forEach(b=>{
+  const active=b.dataset.view616===view;b.classList.toggle('selected616',active);
+  if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+ });
+ if(layout616==='phone'){
+  if(view==='note')$('userNotes604').open=true;
+  if(view==='result')$('resultEntryPanel').open=true;
+  if(view==='calendar')$('cal156').open=true;
+  if(view==='more')$('backupPanel610').open=true;
+  if(scroll)window.scrollTo({top:0,behavior:'instant'});
+  requestAnimationFrame(sizeHorseRanking);
+ }
+}
+function revealView616(box){
+ if(layout616!=='phone')return;
+ const tagged=box.closest('[data-views616]');
+ if(!tagged)return;
+ const choices=tagged.dataset.views616.split(' ');
+ const explicit={predictionPanel:'predict',work605:'result',central59:'predict',side59:'more',analysis605:'calendar'};
+ const view=explicit[box.id]||(choices.includes(view616)?view616:choices[0]);
+ selectView616(view);
+}
+function rearrange616(){
+ const touch=matchMedia('(pointer: coarse)').matches,ua=navigator.userAgent;
+ const kind=classify616(mode616,innerWidth,matchMedia('(orientation: landscape)').matches,touch,ua);
+ mobileControls700=mobileDevice700(mode616,touch,ua);
+ document.body.dataset.layout605=kind;document.body.dataset.device605=mode616;
+ $('navTitle610').textContent=kind==='wide'?'中央カラムのショートカット':'各機能のショートカット';
+ $('nav605').setAttribute('aria-label',$('navTitle610').textContent);
+ $('layoutState605').textContent=kind==='wide'?'3カラム':'タブ表示';
+ if(layout616!==kind){
+  layout616=kind;
+  const right=$('analysis605'),actions=$('darkModeToggle').parentElement;
+  if(kind==='wide'){
+   $('headerControls617').prepend(actions);
+   right.querySelector('.columnHead616').after($('todayClock610'),$('cal156'),$('digest5151'),$('raceInsights607'),$('highlights608'),$('nav605'),$('mobileSettings700'));
+   $('cal156').open=true;
+  }else{
+   $('railRest616').prepend(actions);
+   $('railRest616').append($('nav605'));
+   $('work605').append($('mobileSettings700'));
+   $('cal156').after($('digest5151'));
+   $('marks59').before($('raceInsights607'),$('highlights608'));
+   if(view616==='predict'){$('raceInsights607').open=false;$('highlights608').open=false;}
+   flowCollapsed617=true;
+  }
+  selectView616(view616);
+ }
+ applyMobilePrefs700();
+ requestAnimationFrame(()=>{sizeHorseRanking();measureRight617()});
+}
+function initShell616(){
+ const main=document.querySelector('main'),left=$('side59'),center=$('central59'),right=$('analysis605'),work=$('work605');
+ center.append(work,$('devAppendix606'));
+ // The post-race workflow is a real, distinct region; notes and backups stay outside it.
+ const post=document.createElement('section');post.id='raceAfter617';post.setAttribute('aria-labelledby','recordsHeading616');
+ work.prepend(post);
+ post.append($('recordsHeading616'),$('resultEntryPanel'),$('game515'),$('verification59'));
+ post.after($('raceArchive621'));work.append($('mobileSettings700'));
+
+ const rail=document.createElement('div');rail.id='railRest616';rail.tabIndex=0;rail.setAttribute('aria-label','GRaSimの使い方');
+ const actions=$('darkModeToggle').parentElement;
+ rail.append($('guide59'),$('support605'));
+ const toggle=document.createElement('label');toggle.id='columnControl616';toggle.innerHTML='<input type="checkbox" id="columnToggle616"> カラム見出しを表示';
+ // One instance of each control follows the active layout. The note-only group
+ // keeps the column checkbox directly below its button on wide screens.
+ const noteSettings=document.createElement('div');noteSettings.id='noteSettings619';
+ noteSettings.append($('noteTop604'),toggle);
+ actions.append($('deviceControl605'),$('textControl608'),$('darkModeToggle'),noteSettings);
+ for(const [col,label] of [[left,'左カラム'],[center,'中央カラム'],[right,'右カラム']]){
+  const h=document.createElement('h2');h.className='columnHead616';h.textContent=label;col.prepend(h);
+ }
+ left.querySelector('.columnHead616').after($('flowStatus608'),rail);
+ $('flowToggle617').onclick=()=>{flowCollapsed617=!flowCollapsed617;applyFlow617()};
+ let head=true;try{head=localStorage.getItem('grasim_column_headings616')!=='off'}catch{}
+ const applyHead=v=>{document.body.dataset.columnHeadings616=v?'on':'off';$('columnToggle616').checked=v;try{localStorage.setItem('grasim_column_headings616',v?'on':'off')}catch{}};
+ applyHead(head);$('columnToggle616').onchange=e=>applyHead(e.target.checked);
+ // Organize technical information by evaluation horizon; keep original element instances.
+ const metrics=$('devMetrics606');
+ function group(id,title){const el=document.createElement('details');el.id=id;el.className='devGroup606';const summary=document.createElement('summary');summary.textContent=title;el.append(summary);return el}
+ const future=group('devFuture616','2027年以降・未知レースの実戦検証'),record=group('devRecord616','保存予想・結果からのモデル検証');
+ metrics.querySelector('summary').textContent='過去レースのバックテスト・精度検証';
+ metrics.after(future,record);
+ for(const el of [...metrics.children])if(el.id&&/^(future|forward|.*Future)/.test(el.id))future.append(el);
+ record.append($('devActual606'),$('devSaved606'),$('period59'),$('personalWrap153'));
+ $('devData606').prepend($('pedCatalog611'));
+ $('devCurrent606').querySelector('summary').textContent='現在のレース・予想モデルと評価根拠';
+ // Classify existing sections; no copies of input controls, event handlers or records.
+ const map={
+  side59:'predict duel result note calendar more',railRest616:'more',flowStatus608:'predict duel result note calendar more',
+  central59:'predict duel result note more',entryImportPanel:'predict',editor59:'predict',
+  marks59:'predict',rankSwipe618:'predict',horseRankingTable:'predict',bloodApplied613:'predict',raceInsights607:'predict',highlights608:'predict',
+  userMarks607:'duel',expertPredictionPanel:'duel',bloodPanel609:'duel',pastMatchJump:'duel',
+  work605:'result note more',raceArchive621:'result',raceAfter617:'result',recordsHeading616:'result',resultEntryPanel:'result',game515:'result',verification59:'result',
+  userNotes604:'note',mobileSettings700:'more',dataManagement:'more',backupPanel610:'more',devAppendix606:'more',analysis605:'calendar'
+ };
+ for(const [id,v] of Object.entries(map))markViews616($(id),v);
+ markViews616(center.querySelector('.grid'),'predict duel');
+ markViews616($('predictionPanel'),'predict duel');
+ for(const sel of ['.prediction-titlebar','.overview59'])markViews616($('predictionPanel').querySelector(sel),'predict');
+ markViews616($('predictionPanel').querySelector('.jump515'),'duel');
+ const bar=document.createElement('nav');bar.id='tabBar616';bar.setAttribute('aria-label','画面の切り替え');
+ for(const [id,label,path] of views616){
+  const b=document.createElement('button');b.type='button';b.dataset.view616=id;
+  b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg><span>'+label+'</span>';
+  b.addEventListener('click',()=>selectView616(id,true));bar.append(b);
+ }
+ main.append(bar);
+ const selector=$('device605');
+ if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(measureRight617);observer.observe(right);}
+ window.addEventListener('load',measureRight617);
+ try{const v=localStorage.getItem('grasim_layout605');if(['auto','pc','android','iphone'].includes(v))mode616=v}catch{}
+ try{const prefs=JSON.parse(localStorage.getItem(mobileKey700)||'{}');showFlow700=prefs?.flow!==false;showNotes700=prefs?.note!==false}catch{}
+ $('showFlow700').onchange=$('showNotes700').onchange=saveMobilePrefs700;
+ selector.value=mode616;
+ selector.onchange=()=>{mode616=selector.value;try{localStorage.setItem('grasim_layout605',mode616)}catch{}rearrange616();step608()};
+ let raf=0;window.addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(rearrange616)});
+ // Native fragment links (including the guide) also switch to the appropriate view.
+ document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||(e.button!=null&&e.button!==0))return;
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const id=a.dataset.jump605||a.getAttribute('href').slice(1),target=$(id);
+  if(!target||(!main.contains(target)&&id!=='pageTop511'))return;
+  e.preventDefault();jump59(id);
+ });
+ rearrange616();
+}
