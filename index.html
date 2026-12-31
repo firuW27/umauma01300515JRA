@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10251f">
-<title>GRaSim｜競馬予想シミュレーター Ver.6.10</title>
+<title>GRaSim｜競馬予想シミュレーター Ver.6.15</title>
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json">
 
 
 
 
-<link rel="stylesheet" href="css/style-6.10.css">
+<link rel="stylesheet" href="css/style-6.13.css">
 </head>
 <body>
 <header id="pageTop511" class="grasim-header">
@@ -18,7 +18,7 @@
   <button type="button" id="darkModeToggle" class="theme-toggle-btn" aria-pressed="false" aria-label="ダークモード切替">🌙 ダークモード切替</button>
   <label id="deviceControl605">表示<select id="device605" aria-label="端末表示モード"><option value="auto">自動</option><option value="pc">パソコン</option><option value="android">Android</option><option value="iphone">iPhone</option></select><span id="layoutState605"></span></label><label id="textControl608">文字サイズ<select id="textSize608" aria-label="文字サイズ"><option value="normal">標準</option><option value="large">大きめ</option></select></label>
  </div>
- <div class="brand-lockup"><h1>GRaSim</h1><span class="brand-horse" aria-hidden="true">🏇</span></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.6.10</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p><a id="noteTop604" href="#userNotes604">📒 利用者ノート</a>
+ <div class="brand-lockup"><h1>GRaSim</h1><span class="brand-horse" aria-hidden="true">🏇</span></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.6.15</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p><a id="noteTop604" href="#userNotes604">📒 利用者ノート</a>
 </header>
 <div id="startupNotice" role="status" style="max-width:1200px;margin:12px auto;padding:10px 16px;text-align:center;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px">内蔵のレースデータと保存内容を読み込んでいます…</div>
 <main inert aria-busy="true">
@@ -54,7 +54,7 @@
  </div>
 </details>
 <details id="highlights608" open><summary>🏇 GRaSimの注目馬</summary><div id="highlights608Body"></div><section class="ticketPreview610"><h4>単勝・馬連・三連単の予想</h4><div id="ticketPreview610"></div><p>AIの確率上位の予想です。予想対決の買い目とは別です。</p></section></details>
-<details id="bloodPanel609"><summary>血統分析</summary><div id="bloodBody609"></div><p>出馬表で確認した血統の記録を表示します。</p></details><details id="jockeyPanel610"><summary>騎手分析</summary><div id="jockeyBody610"></div></details>
+<details id="bloodPanel609"><summary>血統分析</summary><div id="bloodBody609"></div><div id="bloodExplanation613" class="reference612"></div><div id="pedHints612" class="reference612"></div><p>出馬表の血統と内蔵データを照合します。未取得は空欄相当の「未取得」で表示します。</p><p class="hint">内蔵血統の出典：<a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata（CC0）</a>。血統を用いる補正は2027年の対象競走に反映します。騎手との追加統合は検証中です。</p></details><details id="jockeyPanel610"><summary>騎手分析</summary><div id="jockeyBody610"></div><div id="jockeyHints612" class="reference612"></div></details>
 
 <section id="flowStatus608" aria-label="次の操作">
  <div class="flowHeading610"><h3>次にすること</h3><span id="stepCounter610">1 / 5</span></div>
@@ -89,6 +89,7 @@
    <div class="prediction-titlebar">
     <div class="prediction-titletext"><h2 id="predictionTitle" aria-label="GRaSim AI予想">🤖 GRaSim AI予想 🏇</h2></div>
    </div>
+   <p id="bloodApplied613" class="bloodApplied613" role="status" hidden></p>
    <div class="overview59">   <div class="race-info-integrated">
     <div id="raceCard" aria-label="レース情報">
     <div class="when"><span id="cardDate"></span><span id="cardNumber"></span></div>
@@ -334,7 +335,7 @@
 <p>2015〜2022年は専門家B・Dの補正をルール評価で検証できます。2023年からは学習済みの専門家と候補の印を比較します。展開予想・専門家の候補印・競走能力指数の先着一致率も同じ期間が対象です。2024年以降は冒頭の6方式にスタッキングを含めます。対象を絞った勝ち切り3方式の単勝回収率や動的統合も別に検証できます。3方式は共通の対象レースで比較するため、2023年を含む標準モデル全体の集計とは母数が異なります。出馬表の一般競走は含まないため、実際の予想とは異なる場合があります。年間対決には加算されません。</p><div class="actions"><select id="btYear" aria-label="検証期間"></select><button type="button" id="btStart">検証を実行</button></div><div role="status" id="btOutput"></div></details>
 </details>
 
-<details class="panel full model-copy" id="modelPolicyPanel"><summary>📊 GRaSimの予想方針</summary><h3>血統・騎手・着順学習</h3><p>出馬表にある父・母・母父を取り込み、発走前の固定予想から血統を蓄積します。過去成績が不足する血統は未評価とします。騎手は内蔵競走から騎乗馬の成績を考慮した条件別評価を学習し、上位着順学習の候補を開発APPENDIXで比較します。採用基準を満たすまで既存のAI予想と印を維持します。</p>
+<details class="panel full model-copy" id="modelPolicyPanel"><summary>📊 GRaSimの予想方針</summary><h3>血統・騎手・着順学習</h3><p>出馬表の父・母・母父と内蔵の血統系統から、同じ血統の他馬の過去成績、距離・芝ダート・馬場の相性を分析します。2027年の対象競走では、評価材料がそろったときに勝率と複勝圏内率を補正します。競走能力の点数と専門家ごとの印は独立した評価を維持します。血統が未取得・不一致の場合も推測で埋めません。</p>
 <h3>画面表示と展開予測</h3><p>表示は自動で端末の画面幅・向きに合わせます。表示モードを選ぶと任意のレイアウトに切り替えられます。狭い画面では読みやすさを優先してカラム数を減らします。レース情報、ランキング、予想対決は常に表示し、その他は見たいときに開きます。出馬表登録後は取込欄を閉じます。結果やノートの編集画面は確認できるよう開いたままにします。</p><p>展開予測は2012〜2026年の内蔵ラップと過去の位置取りを用いた機械学習モデルです。レース前に利用できる記録でスロー・平均・ハイの確率を推定します。展開補正候補は本予想と分けて保存・検証し、既存の勝率・複勝圏内率や専門家の印、架空馬券に影響しません。</p><h3>開催日と更新について</h3><p>カレンダーは2026・2027年の平地重賞、2026年と2027年5月30日までのL・OPを収録しています。日程は毎月自動で切り替わり、年末に翌年分の更新が必要になると案内が出ます。予定表は学習データには使いません。</p><h3>L・OPの予想方法</h3><p>平地のリステッド（L）とその他のオープン特別（OP）を区別します。障害・条件戦は対象外です。出馬表だけで区分が確定できない場合は登録前に公式表記を確認して選択してください。</p><p>2023年以降の5頭以上のレースでは、前年末まで（最長2026年）の重賞・L・OPで学習した条件付きロジットを使います。各馬の年齢・性別・斤量・枠、開催日前の内蔵成績から最大8走の着順、相手のクラス、距離・コースとの相性などを比べます。履歴の少ない馬は判断材料が限られます。人気・オッズは使いません。近走連携モデルは出馬表の前走から4走前（条件戦を含む）を追加し、着順、相手のクラス、着差、休養、距離・コース、斤量変化、取得できた上がりと通過順位を数値化します。内蔵記録と同じ走は二重評価せず、空欄は欠損として扱います。共通特徴モデルでは、学習とPDFの双方で共通して取得しやすい近走項目を使い、近走が不足する場合も再現して学習します。内蔵成績モデルと共通特徴モデルを、近走情報の充実度、芝・ダート、距離、競走区分、年齢構成、モデル間の予想差に基づいて統合し、勝率を校正します。近走が取得できなければ内蔵成績のみで計算します。上がり・通過順位を使う近走連携モデルは比較用に残します。モデルの学習・検証には収集済みの公式一般競走成績を含む過去走を使用しており、実際のPDFを使った全レースの検証ではありません。2027年の発走前に固定保存した実際の出馬表による予想を、未知レース検証で比較します。</p><p>3着内率は勝率を基に、着順ごとに選ばれた馬を除いて計算します。競走能力・専門家4人の印は、出馬表の近走や開催日前の内蔵成績を使うルール評価です。結果は手入力し、収支は総合・区分別で確認できます。</p><h3>重賞の予想方法と検証候補</h3><p>開催日前の平地重賞を馬名・生年・性別で照合します。標準モデルでは、近走の着順だけでなく、着差、上がり、対戦相手の強さ、距離・コースの相性、斤量、騎手の成績、直近1年の好走歴や同距離帯の最高評価を含む70項目を同じレースの出走馬同士で比べます。人気・単勝オッズ・払戻金・あなたの印は予想に使いません。</p>
 <p>重賞の予想では、出馬表の直近4走のうち、重賞記録と重なる成績は二重に数えず、一般競走などは補足に使います。脚質は直近最大4走の最初の通過順位で判定し、前と後ろの両方で走る傾向があれば「自在」とします。不明な項目は推測で補いません。</p>
 <h3>対戦地力の検証候補</h3><p>重賞・L・OPを横断し、各レースの前に持っていた対戦評価と実際の先着順との差から地力を更新します。同じ日に開催されたレースや未来の結果は予想に使用しません。馬名・生年・性別で照合し、芝とダートを分け、過去の対戦相手の水準・距離の近さ・近況も学習に取り込みます。予想勝率の補正は確率精度を目的に学習し、極端な補正を抑えています。人気・オッズ・払戻金は学習に使いません。</p><p>時系列バックテストで回収率の改善が安定していないため、現在の本予想と専門家の印を維持します。補正候補は2027年の発走前固定予想と結果で比較してから採用を判断します。</p><h3>3つの順位はどう違うの？</h3><p><b>勝ち切り</b>は1着の確率です。<b>複勝圏内</b>は3着以内の確率です。勝ち馬を選ぶモデルと、上位3頭の順番から学んだモデルを使い分けます。1着馬を除いた残りから2着、さらに残りから3着を選ぶ全通りの確率を計算します。各馬の勝率の合計は100%、3頭以上で3着以内の確率の合計は300%です。馬連は1・2着が逆になった場合も合算します。</p>
@@ -510,8 +511,8 @@
 <details id="devAppendix606">
  <summary>開発APPENDIX</summary>
  <div class="devGrid606">
-  <details class="devGroup606" id="devCurrent606"><summary>予想モデル・評価根拠</summary><details id="rankPanel609" class="fold57"><summary>騎手・条件・着順学習の比較候補</summary><p>騎乗馬の過去成績から算出した期待着順相当と実績の差を縮小集計し、騎手・競馬場・距離・コンビの特徴を学習。3着までの順位を条件付き確率で学習します。本予想・専門家の印は変更しません。血統の欠損は推測しません。</p><div id="rankCurrent609"></div></details><details id="current608" class="fold57"><summary>能力変化・展開の学習候補</summary><p>本予想とは別の検証用候補です。対象日より前の内蔵成績を用い、対戦相手を考慮した近走の能力変化を算出。条件付きロジットの残差を学習し、極端な補正を抑えます。比較走が不足する場合は変化を推定しません。</p><p id="currentStatus608"></p><div id="currentBody608"></div><details><summary>学習した係数（統合候補）</summary><div id="coeff608"></div></details></details></details>
-  <details class="devGroup606" id="devMetrics606"><summary>予想精度・学習モデルの検証</summary><details id="rankBack609" class="fold57"><summary>騎手・条件・着順学習の時系列検証</summary><p>2023〜2026年の1,062競走で学習。2024〜2026年の各年は前年末以前に学習したモデルで評価します。内蔵成績から再現した予想（実PDFとは条件が異なる）です。上位3着の順位を学習する候補と勝馬学習候補を比較。勝率Brierは1戦内の二乗誤差和、3着内Brierは馬別平均、いずれも小さいほど良好。</p><div class="filters608"><label>年度<select id="rankYear609"><option value="all">2024〜2026</option><option>2024</option><option>2025</option><option>2026</option></select></label><label>区分<select id="rankScope609"><option>全体</option><option>重賞</option><option>L</option><option>OP</option><option>芝</option><option>ダート</option></select></label></div><div id="rankBackBody609"></div><p id="rankCI609"></p></details>
+  <details class="devGroup606" id="devCurrent606"><summary>予想モデル・評価根拠</summary><details id="current615" class="fold57"><summary>勝率・3着内率の確率校正候補</summary><div id="currentBody615"></div></details><details id="nextCurrent614" class="fold57"><summary>血統・騎手の統合候補と専門家別候補</summary><p>母母・母母父の血統を追加。1,320頭の母母、1,299頭の母母父を照合（両者には重複あり）。出典：Wikidata CC0構造化データ（2026年12月31日取得）。現行AI予想と専門家の印は変更しません。</p><div id="nextCurrentBody614"></div></details><details id="bloodCurrent613" class="fold57"><summary>本予想の血統補正・評価根拠</summary><p>2027年の対象競走について、補正前の確率と採用後の確率を確認できます。</p><div id="bloodCurrentBody613"></div></details><details id="integrateCurrent612" class="fold57"><summary>血統・騎手統合モデルの比較候補</summary><p>本予想とは別に、血統単独・騎手単独・両者の追加候補を比較します。専門家の試験候補印は正式な年間馬券対決に反映しません。</p><div id="integrateBody612"></div></details><details id="pedCatalog611" class="fold57"><summary>血統データの収録状況・検索</summary><div id="pedStats611"></div><label>馬名で検索 <input id="pedSearch611" type="search" placeholder="馬名の一部を入力" autocomplete="off"></label><div id="pedSearchResult611" aria-live="polite"></div><p class="hint">公開データはWikidataの構造化データ（<a href="https://www.wikidata.org/wiki/Wikidata:Copyright" target="_blank" rel="noopener">CC0</a>）です。馬名・生年・性別で照合しました。各馬のQIDは出典ページへのリンクです。外部の血統記載は公式の確認を受けたものではありません。利用者のPDF記録は公開ファイルに含めません。</p></details><details id="rankPanel609" class="fold57"><summary>騎手・条件・着順学習の比較候補</summary><p>騎乗馬の過去成績から算出した期待着順相当と実績の差を縮小集計し、騎手・競馬場・距離・コンビの特徴を学習。3着までの順位を条件付き確率で学習します。本予想・専門家の印は変更しません。血統の欠損は推測しません。</p><div id="rankCurrent609"></div></details><details id="current608" class="fold57"><summary>能力変化・展開の学習候補</summary><p>本予想とは別の検証用候補です。対象日より前の内蔵成績を用い、対戦相手を考慮した近走の能力変化を算出。条件付きロジットの残差を学習し、極端な補正を抑えます。比較走が不足する場合は変化を推定しません。</p><p id="currentStatus608"></p><div id="currentBody608"></div><details><summary>学習した係数（統合候補）</summary><div id="coeff608"></div></details></details></details>
+  <details class="devGroup606" id="devMetrics606"><summary>予想精度・学習モデルの検証</summary><details id="back615" class="fold57"><summary>確率校正・順位補正：時系列検証</summary><p>予想確率が実績と合うかを検証する低自由度モデルです。過去の払い戻しに合わせて学習することはありません。</p><label>評価年 <select id="year615"><option value="all">2025〜2026年</option><option>2025</option><option>2026</option></select></label> <label>区分 <select id="scope615"><option value="all">全競走</option><option value="G">重賞</option><option value="L">L</option><option value="OP">OP特別</option><option>芝</option><option>ダート</option><option value="eligible">統合材料あり</option><option value="fallback">統合材料不足</option></select></label><div id="backBody615"></div></details><details id="future615" class="fold57"><summary>確率校正・順位補正：2027年の実戦評価</summary><p>発走前の初回公式固定予想を確定結果と比較します。対決の印や収支とは別のモデル検証です。</p><label>区分 <select id="forwardScope615"><option value="all">全競走</option><option value="G">重賞</option><option value="L">L</option><option value="OP">OP特別</option></select></label><div id="futureBody615"></div></details><details id="nextBack614" class="fold57"><summary>母系・騎手・専門家・着順の候補検証</summary><p>2024〜2026年の759戦で前年末までの学習結果を比較。後から取得した血統を含む遡及検証です。2027年実戦の成績を待って採用を判断します。</p><label>検証年 <select id="nextYear614"><option value="all">全期間</option><option>2024</option><option>2025</option><option>2026</option></select></label><div id="nextBackBody614"></div></details><details id="nextFuture614" class="fold57"><summary>2027年の未知レース：候補の並行検証</summary><p>発走前の初回公式固定保存を使い、後日の確定結果と照合します。次の候補は年間予想対決・実馬券記録に反映しません。</p><label>対象 <select id="nextScope614"><option value="all">全競走</option><option value="G">重賞</option><option value="L">リステッド</option><option value="OP">OP特別</option></select></label><div id="nextFutureBody614"></div></details><details id="bloodBack613" class="fold57"><summary>本予想の血統補正：時系列検証</summary><p>前年までのデータで学習し2024〜2026年の759戦を比較。材料不足のレースも含め、補正を行わない場合は元の予想をそのまま集計しています。直接血統18項目と、父父・父母・母父父・母父母の12項目を加えた系統拡張を比較。事前に定めた確率誤差・的中率・回収率の基準を満たした系統拡張候補を60%混合で限定採用しました。血統データは後日収録のため、当時の未知レース予想を再現したものではありません。</p><label>年度 <select id="bloodYear613"><option value="all">2024〜2026年</option><option value="2024">2024年</option><option value="2025">2025年</option><option value="2026">2026年</option></select></label> <label>区分 <select id="bloodScope613"><option value="全体">全体</option><option value="重賞">重賞</option><option value="L">L</option><option value="OP">OP</option><option value="芝">芝</option><option value="ダート">ダート</option><option value="血統適用レース">血統適用レース</option><option value="非適用レース">非適用レース</option></select></label><p id="bloodBackStatus613"></p><div id="bloodBackBody613"></div><p id="bloodBackCI613"></p></details><details id="bloodFuture613" class="fold57"><summary>本予想の血統補正：2027年実戦検証</summary><p>発走前の最初の公式固定保存で、補正前と採用後の確率を同時に保存します。確定結果を登録すると、血統が使えないレースも含め公平に比較できます。後からの再計算は反映しません。</p><label>区分 <select id="bloodForwardScope613"><option value="all">総合</option><option value="G">重賞</option><option value="GⅠ">GⅠ</option><option value="GⅡ">GⅡ</option><option value="GⅢ">GⅢ</option><option value="L">L</option><option value="OP">OP</option></select></label><p id="bloodFutureStatus613"></p><div id="bloodFutureBody613"></div></details><details id="integrateBack612" class="fold57"><summary>血統・騎手統合の時系列検証</summary><p>2024〜2026年の各年を、それ以前の成績で学習した候補と比較。既存データから出走順・正解・過去特徴を再照合し、49戦を除外しました。比較可能な同じレースだけを集計します。血統カタログは2026年末収録のため、過去の検証には後日判明した収録範囲の偏りがあり、未知レースの実績とは区別します。</p><label>年度 <select id="integrateYear612"><option value="all">2024〜2026年</option><option value="2024">2024年</option><option value="2025">2025年</option><option value="2026">2026年</option></select></label> <label>区分 <select id="integrateScope612"><option value="全体">全体</option><option value="重賞">重賞</option><option value="L">L</option><option value="OP">OP</option><option value="芝">芝</option><option value="ダート">ダート</option></select></label><p id="integrateCoverage612"></p><div id="integrateBackBody612"></div><p id="integrateCI612"></p></details><details id="integrateFuture612" class="fold57"><summary>2027年の実戦検証：血統・騎手・専門家候補</summary><p>発走前の初回公式固定保存を基準に、同じ出走馬の確定結果を登録して比較します。候補を計算できなかったレースは別集計し、後から予想を置換しません。試験の印は正式な年間対決には参加しません。</p><label>区分 <select id="integrateForwardScope612"><option value="all">総合</option><option value="G">重賞</option><option value="GⅠ">GⅠ</option><option value="GⅡ">GⅡ</option><option value="GⅢ">GⅢ</option><option value="L">L</option><option value="OP">OP</option></select></label><p id="integrateFutureCount612"></p><div id="integrateFutureBody612"></div></details><details id="rankBack609" class="fold57"><summary>騎手・条件・着順学習の時系列検証</summary><p>2023〜2026年の1,062競走で学習。2024〜2026年の各年は前年末以前に学習したモデルで評価します。内蔵成績から再現した予想（実PDFとは条件が異なる）です。上位3着の順位を学習する候補と勝馬学習候補を比較。勝率Brierは1戦内の二乗誤差和、3着内Brierは馬別平均、いずれも小さいほど良好。</p><div class="filters608"><label>年度<select id="rankYear609"><option value="all">2024〜2026</option><option>2024</option><option>2025</option><option>2026</option></select></label><label>区分<select id="rankScope609"><option>全体</option><option>重賞</option><option>L</option><option>OP</option><option>芝</option><option>ダート</option></select></label></div><div id="rankBackBody609"></div><p id="rankCI609"></p></details>
 <details id="rankFuture609" class="fold57"><summary>2027年 騎手・順位学習の実戦検証</summary><p>発走前固定保存の初回候補だけを記録・比較します。確定結果に基づく参考成績で、架空馬券対決には加算しません。</p><p id="rankFutureCount609"></p><div id="rankFutureBody609"></div></details>
 <details id="back608" class="fold57"><summary>能力変化候補の時系列バックテスト</summary><p>2024〜2026年の各年について前年末までのデータから学習し、同じレースで各方式を比較。2026年は採用判定用の確認期間です（過去の開発でも参照した年なので完全な未知データではありません）。過去の内蔵成績から再現した評価で、実際のPDF取り込み予想とは入力条件が異なります。単勝100円の仮想集計です。Brier*は1レース内の全頭の確率誤差の二乗和の平均、対数損失も小さいほど良好です。</p><div class="filters608"><label>区分<select id="backScope608"><option value="全区分">全区分</option><option value="重賞">重賞</option><option value="L">L</option><option value="OP">OP</option><option value="芝">芝</option><option value="ダート">ダート</option><option value="1400m以下">1400m以下</option><option value="1401〜1800m">1401〜1800m</option><option value="1801〜2200m">1801〜2200m</option><option value="2201m以上">2201m以上</option></select></label><label>検証年<select id="backYear608"><option value="">全期間</option><option>2024</option><option>2025</option><option>2026</option></select></label></div><div id="backSummary608"></div><details><summary>年度別</summary><div id="backYears608"></div></details><div id="backCI608"></div><div id="decision608"></div></details>
 <details id="future608" class="fold57"><summary>2027年の未見レース検証・新候補比較</summary><p>発走前に固定保存された各レースの初回予想だけを使う実戦比較です。結果を見て保存済み確率を書き換えません。対象外・未登録を区別し、十分な件数に達するまで採用を保留します。</p><label>競走区分<select id="forwardScope608"><option value="all">総合</option><option value="G">重賞</option><option>GⅠ</option><option>GⅡ</option><option>GⅢ</option><option>L</option><option>OP</option></select></label><p id="futureCount608"></p><p id="futureReview608"></p><div id="futureBody608"></div><p id="futureDelta608"></p><details><summary>区分・芝ダート別</summary><div id="futureGroups608"></div></details></details>
@@ -521,7 +522,7 @@
   <details class="devGroup606" id="devData606"><summary>収録データ・学習用出力</summary><details id="archiveAudit608" class="fold57"><summary>内蔵データの品質・収録監査</summary><div id="auditBody608"></div><p><a href="https://www.jra.go.jp/" target="_blank" rel="noopener noreferrer">JRA公式HPで開催日程と結果を確認</a></p></details><div id="devExports606"></div><details class="fold57" id="devExportsHelp606"><summary>学習用データ出力の使い方</summary></details></details>
  </div>
 </details>
-<div class="footer foot510"><span>🏇 GRaSim Ver.6.10 · Grade Race Simulator</span><a id="top510" href="#pageTop511">TOPへ戻る</a></div>
+<div class="footer foot510"><span>🏇 GRaSim Ver.6.15 · Grade Race Simulator</span><a id="top510" href="#pageTop511">TOPへ戻る</a></div>
 </main>
 <script type="application/octet-stream" id="embeddedOpen601"></script>
 
@@ -530,10 +531,22 @@
 <script src="data/models/models-6.0.9.js"></script>
 <script src="data/calendar-6.0.9.js"></script>
 <script src="data/models/rank-6.0.9.js"></script>
-<script src="data/pedigree/catalog-6.0.9.js"></script>
+<script src="data/pedigree/catalog-6.13.js"></script>
+<script src="data/pedigree/maternal-6.14.js"></script>
+<script src="data/models/integration-6.12.js"></script>
+<script src="data/models/blood-6.13.js"></script>
+<script src="data/models/next-6.14.js"></script>
+<script src="data/models/calibration-6.15.js"></script>
 <script src="js/v609/jockey-features.js"></script>
-<script src="js/v609/analysis-6.0.10.js"></script>
-<script src="js/v609/app-6.10.js"></script>
+<script src="js/v609/features-6.12.js"></script>
+<script src="js/v609/features-6.13.js"></script>
+<script src="js/v609/features-6.14.js"></script>
+<script src="js/v609/analysis-6.13.js"></script>
+<script src="js/v609/integration-6.14.js"></script>
+<script src="js/v609/blood-6.13.js"></script>
+<script src="js/v609/next-6.14.js"></script>
+<script src="js/v609/calibration-6.15.js"></script>
+<script src="js/v609/app-6.15.js"></script>
 
 <script src="js/v609/theme.js"></script>
 </body>
