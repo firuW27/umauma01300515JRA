@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10251f">
-<title>GRaSim｜競馬予想シミュレーター Ver.7.1.3</title>
+<title>GRaSim｜競馬予想シミュレーター Ver.7.2.0</title>
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json">
 
 
@@ -18,7 +18,7 @@
   <button type="button" id="darkModeToggle" class="theme-toggle-btn" aria-pressed="false" aria-label="ダークモード切替">🌙 ダークモード切替</button>
   <label id="deviceControl605">表示<select id="device605" aria-label="端末表示モード"><option value="auto">自動</option><option value="pc">パソコン</option><option value="android">Android</option><option value="iphone">iPhone</option></select><span id="layoutState605"></span></label><label id="textControl608">文字サイズ<select id="textSize608" aria-label="文字サイズ"><option value="normal">標準</option><option value="large">大きめ</option></select></label>
  </div><a id="noteTop604" href="#userNotes604">📒 利用者ノート</a></div>
- <div id="brandBlock617"><div class="brand-lockup"><h1>GRaSim</h1><span class="brand-horse" aria-hidden="true">🏇</span></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.7.1.3</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p></div>
+ <div id="brandBlock617"><div class="brand-lockup"><h1>GRaSim</h1><span class="brand-horse" aria-hidden="true">🏇</span></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.7.2.0</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p></div>
 </header>
 <div id="startupNotice" role="status" style="max-width:1200px;margin:12px auto;padding:10px 16px;text-align:center;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px">内蔵のレースデータと保存内容を読み込んでいます…</div>
 <main inert aria-busy="true">
@@ -549,7 +549,24 @@
  <summary>🛠️ 開発APPENDIX</summary>
  <div class="devGrid606">
   <details class="devGroup606" id="devCurrent606"><summary>予想モデル・評価根拠</summary><details id="current701" class="fold57"><summary>独立評価補正・AI確率検証</summary><div id="currentBody701"></div></details><details id="current615" class="fold57"><summary>勝率・3着内率の確率校正候補</summary><div id="currentBody615"></div></details><details id="nextCurrent614" class="fold57"><summary>血統・騎手の統合候補と専門家別候補</summary><p>母母・母母父の血統を追加。1,320頭の母母、1,299頭の母母父を照合（両者には重複あり）。出典：Wikidata CC0構造化データ（2026年12月31日取得）。現行AI予想と専門家の印は変更しません。</p><div id="nextCurrentBody614"></div></details><details id="bloodCurrent613" class="fold57"><summary>本予想の血統補正・評価根拠</summary><p>2027年の対象競走について、補正前の確率と採用後の確率を確認できます。</p><div id="bloodCurrentBody613"></div></details><details id="integrateCurrent612" class="fold57"><summary>血統・騎手統合モデルの比較候補</summary><p>本予想とは別に、血統単独・騎手単独・両者の追加候補を比較します。専門家の試験候補印は正式な年間馬券対決に反映しません。</p><div id="integrateBody612"></div></details><details id="pedCatalog611" class="fold57"><summary>血統データの収録状況・検索</summary><div id="pedStats611"></div><label>馬名で検索 <input id="pedSearch611" type="search" placeholder="馬名の一部を入力" autocomplete="off"></label><div id="pedSearchResult611" aria-live="polite"></div><p class="hint">公開データはWikidataの構造化データ（<a href="https://www.wikidata.org/wiki/Wikidata:Copyright" target="_blank" rel="noopener">CC0</a>）です。馬名・生年・性別で照合しました。各馬のQIDは出典ページへのリンクです。外部の血統記載は公式の確認を受けたものではありません。利用者のPDF記録は公開ファイルに含めません。</p></details><details id="rankPanel609" class="fold57"><summary>騎手・条件・着順学習の比較候補</summary><p>騎乗馬の過去成績から算出した期待着順相当と実績の差を縮小集計し、騎手・競馬場・距離・コンビの特徴を学習。3着までの順位を条件付き確率で学習します。本予想・専門家の印は変更しません。血統の欠損は推測しません。</p><div id="rankCurrent609"></div></details><details id="current608" class="fold57"><summary>能力変化・展開の学習候補</summary><p>本予想とは別の検証用候補です。対象日より前の内蔵成績を用い、対戦相手を考慮した近走の能力変化を算出。条件付きロジットの残差を学習し、極端な補正を抑えます。比較走が不足する場合は変化を推定しません。</p><p id="currentStatus608"></p><div id="currentBody608"></div><details><summary>学習した係数（統合候補）</summary><div id="coeff608"></div></details></details></details>
-  <details class="devGroup606" id="devMetrics606"><summary>予想精度・学習モデルの検証</summary><details id="featureAudit713" class="fold57">
+  <details class="devGroup606" id="devMetrics606"><summary>予想精度・学習モデルの検証</summary><details id="contextAudit720" class="fold57">
+<summary>🧭 レース特性別の条件適応モデル検証</summary>
+<p>芝・ダート、距離、競走区分、年齢構成、馬場状態に応じて、共通の予想モデルに小さな条件補正を加える研究用モデルを検証します。材料の少ない条件は共通候補に近づけます。</p>
+<p id="contextStatus720" role="status" aria-live="polite">開くと検証結果を読み込みます。</p>
+<div id="contextBody720" hidden>
+<label class="select60">評価期間<select id="contextYear720"><option value="all">2025〜2026年 合計</option><option value="2025">2025年</option><option value="2026">2026年</option></select></label>
+<h4>同じレースでの3方式比較</h4><div id="contextMetrics720"></div>
+<p class="hint">勝率1位を1レース100円と仮定した単勝回収率です。対数損失・Brierは小さいほど良好。差の95%区間は開催日単位の対応再標本化2,000回です。</p>
+<h4>条件別の比較</h4>
+<label class="select60">集計軸<select id="contextAxis720"></select></label>
+<label class="select60">評価指標<select id="contextMetric720"></select></label>
+<div id="contextGroups720"></div>
+<p class="hint">材料あり＝前年までの学習対象が30戦以上ある条件に該当した評価レース数。補正値が実際に非ゼロとは限りません。30戦未満の集計は少数、30〜99戦は参考。条件別の比較は探索的で、多重比較の補正は行っていません。条件別の自動採用はしません。</p>
+<details class="fold57"><summary>学習件数・収縮の仕組み</summary><div id="contextSupport720"></div><div id="contextTerms720"></div><p class="hint">条件別の学習件数nが30未満または不明の場合、その軸は補正しません。30戦以上でもn/(n+80)で抑制します。条件補正は対数確率・対数オッズで最大±0.15。条件共通候補の補正込みで最大±0.50です。距離は連続値として扱い過度な区切りを避けます。</p></details>
+<h4>正式採用の検証条件</h4><div id="contextGate720"></div>
+<p class="hint">両年の結果、全体回収率、高配当3戦共通除外の感度、対応損失差の区間に加え、条件共通候補との比較も必要です。2025〜2026年はすでに調べた遡及データであり、通過しても2027年以降の事前固定・未見レース検証が必要です。本予想・専門家の印は現行維持です。</p>
+<details class="fold57"><summary>検証対象・注意事項</summary><div id="contextMethod720"></div></details>
+</div></details><details id="featureAudit713" class="fold57">
 <summary>🧪 特徴量の貢献度・新モデル採用判定</summary>
 <p>現行AIの確率に限定的な補正を加える研究用候補を学習し、前年末までの情報で各年のレースを再現します。現在の本予想・専門家の印は変更しません。</p>
 <p id="featureStatus713" role="status" aria-live="polite">開くと検証結果を読み込みます。</p>
@@ -587,7 +604,7 @@
   <details class="devGroup606" id="devData606"><summary>収録データ・学習用出力</summary><details id="archiveAudit608" class="fold57"><summary>内蔵データの品質・収録監査</summary><div id="auditBody608"></div><p><a href="https://www.jra.go.jp/" target="_blank" rel="noopener noreferrer">JRA公式HPで開催日程と結果を確認</a></p></details><div id="devExports606"></div><details class="fold57" id="devExportsHelp606"><summary>学習用データ出力の使い方</summary></details></details>
  </div>
 </details>
-<div class="footer foot510"><span>🏇 GRaSim Ver.7.1.3 · Grade Race Simulator</span><a id="top510" href="#pageTop511">トップに戻る</a></div>
+<div class="footer foot510"><span>🏇 GRaSim Ver.7.2.0 · Grade Race Simulator</span><a id="top510" href="#pageTop511">トップに戻る</a></div>
 </main>
 <script type="application/octet-stream" id="embeddedOpen601"></script>
 
@@ -617,8 +634,9 @@
 <script src="js/v609/race-archive-7.1.2.js"></script>
 <script src="js/v609/diagnostics-7.1.0.js"></script>
 <script src="js/v609/feature-audit-7.1.3.js"></script>
+<script src="js/v609/context-audit-7.2.0.js"></script>
 <script src="data/models/note-jockey-7.1.1.js"></script>
-<script src="js/v609/app-7.1.3.js"></script>
+<script src="js/v609/app-7.2.0.js"></script>
 
 <script src="js/v609/theme.js"></script>
 </body>
