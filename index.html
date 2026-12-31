@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10251f">
-<title>GRaSim｜競馬予想シミュレーター Ver.6.16</title>
+<title>GRaSim｜競馬予想シミュレーター Ver.6.17</title>
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json">
 
 
 
 
-<link rel="stylesheet" href="css/style-6.16.css">
+<link rel="stylesheet" href="css/style-6.17.css">
 </head>
 <body>
 <header id="pageTop511" class="grasim-header">
- <div class="header-top-actions">
+ <div id="headerControls617"><div class="header-top-actions">
   <button type="button" id="darkModeToggle" class="theme-toggle-btn" aria-pressed="false" aria-label="ダークモード切替">🌙 ダークモード切替</button>
   <label id="deviceControl605">表示<select id="device605" aria-label="端末表示モード"><option value="auto">自動</option><option value="pc">パソコン</option><option value="android">Android</option><option value="iphone">iPhone</option></select><span id="layoutState605"></span></label><label id="textControl608">文字サイズ<select id="textSize608" aria-label="文字サイズ"><option value="normal">標準</option><option value="large">大きめ</option></select></label>
- </div>
- <div class="brand-lockup"><h1>GRaSim</h1><span class="brand-horse" aria-hidden="true">🏇</span></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.6.16</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p><a id="noteTop604" href="#userNotes604">📒 利用者ノート</a>
+ </div><a id="noteTop604" href="#userNotes604">📒 利用者ノート</a></div>
+ <div id="brandBlock617"><div class="brand-lockup"><h1>GRaSim</h1><span class="brand-horse" aria-hidden="true">🏇</span></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.6.17</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p></div>
 </header>
 <div id="startupNotice" role="status" style="max-width:1200px;margin:12px auto;padding:10px 16px;text-align:center;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px">内蔵のレースデータと保存内容を読み込んでいます…</div>
 <main inert aria-busy="true">
@@ -57,12 +57,14 @@
 <details id="bloodPanel609"><summary>出走馬の血統</summary><div id="bloodBody609"></div></details>
 
 <section id="flowStatus608" aria-label="次の操作">
- <div class="flowHeading610"><h3>次にすること</h3><span id="stepCounter610">1 / 5</span></div>
+ <div class="flowHeading610"><h3>次にすること</h3><span id="stepCounter610">1 / 5</span><button id="flowToggle617" type="button" aria-controls="flowBody617" aria-expanded="false" aria-label="次にすることを開く">開く ＋</button></div>
+ <div id="flowBody617">
  <div id="stepPills608" aria-label="進行状況"></div>
  <div class="flowMessage610" role="status" aria-live="polite" aria-atomic="true"><p id="stepText608">出馬表PDFを取り込みましょう</p><p id="stepHelp610">JRA公式HPの印刷用出馬表をPDFで保存し、取り込みます。</p><p id="stepFinish610" hidden>一連のレース操作が完了しました。<strong>次のレース予想も頑張ってください！</strong></p></div>
  <button id="stepButton608" type="button">出馬表取り込みへ</button>
  <button id="stepBackup616" type="button" hidden>JSONバックアップへ</button>
  <button id="stepNext610" type="button" hidden>次の出馬表を取り込む</button>
+ </div>
 </section>
 <details class="panel guide59" id="guide59" open>
 <summary>GRaSimの使い方</summary>
@@ -135,7 +137,7 @@
  </div>
  <div class="markActions607"><div class="user-mark-actions"><button type="button" class="secondary" id="resetMarksBtn" disabled>利用者予想をリセット</button><span class="status" role="status" id="markResetStatus"></span></div></div>
 </section>
-<section class="expert-panel" id="expertPredictionPanel"><h3>🏇 予想対決</h3><p class="duel59">4人の専門家とあなたの印を馬ごとに比較できます。専門家はそれぞれ独立して全頭を評価します。</p><div class="expert-guide514"><div class="expert-legend"><span><b>専門家A</b> 実績と地力</span><span><b>専門家B</b> 距離・コース適性</span><span><b>専門家C</b> 展開と安定性</span><span><b>専門家D</b> 一発を狙う穴党</span></div></div><div id="expertPredictionTable" class="table-wrap" tabindex="0" aria-label="予想対決（全頭表示・横スクロール）"></div><p class="hint">◎ 本命　○ 対抗　▲ 単穴　△ 連下</p></section>
+<section class="expert-panel" id="expertPredictionPanel"><h3>🏇 予想対決</h3><p class="duel59">4人の専門家とあなたの印を馬ごとに比較できます。専門家はそれぞれ独立して全頭を評価します。</p><div class="expert-guide514"><div class="expert-legend"><span><b>専門家A</b> 実績と地力</span><span><b>専門家B</b> 距離・コース適性</span><span><b>専門家C</b> 展開と安定性</span><span><b>専門家D</b> 一発を狙う穴党</span></div></div><div id="expertPredictionTable" class="table-wrap" tabindex="0" aria-label="予想対決（全頭表示）"></div><p class="hint">◎ 本命　○ 対抗　▲ 単穴　△ 連下</p></section>
 <details class="fold57" id="read153" hidden><summary>混戦度と馬連・三連単の予想</summary><div id="indicators153"></div><p class="hint">予想確率の上位5通りです。馬連は順不同、三連単は着順どおりです。対決の買い目は各自の印で決まります。</p><div id="forecasts153"></div></details>
     <details id="why57" class="fold57"><summary>馬ごとの評価根拠</summary><div class="reasons510"><select id="horse57" aria-label="評価根拠を見る馬"></select><div id="facts57"></div></div><div id="factors155"></div></details>
     <details class="fold57" id="power603Panel" hidden><summary>対戦地力・勝率補正候補</summary>
@@ -523,7 +525,7 @@
   <details class="devGroup606" id="devData606"><summary>収録データ・学習用出力</summary><details id="archiveAudit608" class="fold57"><summary>内蔵データの品質・収録監査</summary><div id="auditBody608"></div><p><a href="https://www.jra.go.jp/" target="_blank" rel="noopener noreferrer">JRA公式HPで開催日程と結果を確認</a></p></details><div id="devExports606"></div><details class="fold57" id="devExportsHelp606"><summary>学習用データ出力の使い方</summary></details></details>
  </div>
 </details>
-<div class="footer foot510"><span>🏇 GRaSim Ver.6.16 · Grade Race Simulator</span><a id="top510" href="#pageTop511">TOPへ戻る</a></div>
+<div class="footer foot510"><span>🏇 GRaSim Ver.6.17 · Grade Race Simulator</span><a id="top510" href="#pageTop511">TOPへ戻る</a></div>
 </main>
 <script type="application/octet-stream" id="embeddedOpen601"></script>
 
@@ -547,8 +549,8 @@
 <script src="js/v609/blood-6.16.js"></script>
 <script src="js/v609/next-6.14.js"></script>
 <script src="js/v609/calibration-6.15.js"></script>
-<script src="js/v609/layout-6.16.js"></script>
-<script src="js/v609/app-6.16.js"></script>
+<script src="js/v609/layout-6.17.js"></script>
+<script src="js/v609/app-6.17.js"></script>
 
 <script src="js/v609/theme.js"></script>
 </body>
