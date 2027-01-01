@@ -1,0 +1,22 @@
+/* GRaSim 7.9 — meaningful progress and a clear pedigree hierarchy. */
+#startupNotice{max-width:min(720px,calc(100% - 24px));box-sizing:border-box;margin:12px auto;padding:12px 16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px}
+#startupNotice[hidden]{display:none!important}
+.startupRow790{display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.35}
+#startupPercent790{font-variant-numeric:tabular-nums;color:var(--ink);font-size:1.25rem;white-space:nowrap}
+#startupProgress790{display:block;width:100%;height:13px;accent-color:#a8893e;margin:8px 0 4px;overflow:hidden;border:0;border-radius:8px}
+#startupElapsed790{color:var(--muted)}
+#startupNotice[role=alert]{border-color:#ba7854}
+#bloodPanel609{border:2px solid #b49a55!important;border-radius:12px;overflow:clip}
+#bloodPanel609>summary{font-size:1.20rem!important;font-weight:800;color:var(--ink);background:#f3eedf;border-bottom:1px solid transparent;padding-block:10px!important}
+#bloodPanel609[open]>summary{border-bottom-color:#b49a55}
+body.dark-mode #bloodPanel609>summary{background:#292b24;color:#f1e7c9}
+#bloodPanel609 .bloodTable740 .bloodHorse790{font-weight:800!important;color:var(--ink);font-size:1.04em!important;line-height:1.3}
+#bloodPanel609 .bloodTable740 .bloodDamName790{font-weight:400!important;color:var(--muted);font-size:.91em!important;line-height:1.4}
+#bloodPanel609 .bloodTable740 .bloodSireName790{font-weight:650!important;color:var(--ink)}
+#bloodPanel609 .bloodTable740 .bloodDam770{vertical-align:middle}
+#bloodPanel609 .bloodGuide740{max-width:100%;line-height:1.45;overflow-wrap:anywhere}
+body[data-text608="large"] #bloodPanel609>summary{font-size:1.34rem!important}
+body[data-text608="small"] #bloodPanel609>summary{font-size:1.10rem!important}
+body[data-layout605="phone"] #bloodPanel609>summary{font-size:1.13rem!important}
+body[data-layout605="phone"][data-text608="large"] #bloodPanel609>summary{font-size:1.25rem!important}
+body[data-layout605="phone"][data-text608="small"] #bloodPanel609>summary{font-size:1.03rem!important}
