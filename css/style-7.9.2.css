@@ -1,0 +1,4 @@
+/* A neutral header in both themes; keep opaque sticky table cells and gold outline. */
+#bloodPanel609>summary,body.dark-mode #bloodPanel609>summary{background:transparent!important;color:var(--ink)}
+.stallionTag760.tag760-sustained{--tagBg760:#eee3f5;--tagInk760:#674282;--tagEdge760:#a58ab9}
+body.dark-mode .stallionTag760.tag760-sustained{--tagBg760:#42324f;--tagInk760:#eddbfc;--tagEdge760:#b59ac9}

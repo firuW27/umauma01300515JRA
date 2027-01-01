@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10251f">
-<title>GRaSim｜競馬予想シミュレーター Ver.7.9.1</title>
+<title>GRaSim｜競馬予想シミュレーター Ver.7.9.2</title>
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json">
 
 
 
 
-<link rel="stylesheet" href="css/style-7.7.0.css"><link rel="stylesheet" href="css/style-7.9.0.css"><link rel="stylesheet" href="css/style-7.9.1.css">
+<link rel="stylesheet" href="css/style-7.7.0.css"><link rel="stylesheet" href="css/style-7.9.0.css"><link rel="stylesheet" href="css/style-7.9.1.css"><link rel="stylesheet" href="css/style-7.9.2.css">
 </head>
 <body>
 <header id="pageTop511" class="grasim-header">
@@ -18,7 +18,7 @@
   <button type="button" id="darkModeToggle" class="theme-toggle-btn" aria-pressed="false" aria-label="ダークモード切替">🌙 ダークモード切替</button>
   <label id="deviceControl605">表示<select id="device605" aria-label="端末表示モード"><option value="auto">自動</option><option value="pc">パソコン</option><option value="android">Android</option><option value="iphone">iPhone</option></select><span id="layoutState605"></span></label><label id="textControl608">文字サイズ<select id="textSize608" aria-label="文字サイズ"><option value="small">小さめ</option><option value="normal">標準</option><option value="large">大きめ</option></select></label>
  </div><a id="noteTop604" href="#userNotes604">📒 利用者ノート</a></div>
- <div id="brandBlock617"><div class="brand-lockup"><h1><a id="brandHome760" href="#pageTop511" aria-label="GRaSim：トップに戻る">GRaSim</a></h1><span class="brand-horse" aria-hidden="true">🏇</span><small id="compactVersion760">Ver.7.9.1</small></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.7.9.1</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p></div>
+ <div id="brandBlock617"><div class="brand-lockup"><h1><a id="brandHome760" href="#pageTop511" aria-label="GRaSim：トップに戻る">GRaSim</a></h1><span class="brand-horse" aria-hidden="true">🏇</span><small id="compactVersion760">Ver.7.9.2</small></div><span class="brand-en">Grade Race Simulator</span><span class="brand-ja">競馬予想シミュレーター <small class="ver5151">Ver.7.9.2</small></span><p>競走能力から独自に予想。レース結果で検証・改善へ。</p></div>
  <button type="button" id="headerToggle760" aria-controls="headerControls617" aria-expanded="true" aria-label="トップバナーを折りたたむ">−</button>
 </header>
 <div id="startupNotice" role="status" data-script-count="52"><div class="startupRow790"><span id="startupText790">内蔵データを読み込んでいます…</span><strong id="startupPercent790">0%</strong></div><progress id="startupProgress790" max="100" value="0" aria-label="読み込み進捗"></progress><small id="startupElapsed790">準備中</small></div>
@@ -232,7 +232,7 @@
 <label class="mobileToggle700"><span><strong>次にすること</strong><small>操作の案内を表示する</small></span><input type="checkbox" id="showFlow700" checked aria-label="次にすることを表示する"></label>
 <label class="mobileToggle700"><span><strong>GRaSimの使い方</strong><small>操作手順の説明を表示する</small></span><input type="checkbox" id="showGuide722" checked aria-label="GRaSimの使い方を表示する"></label>
 <label class="mobileToggle700"><span><strong>利用者ノート</strong><small>ノートと下部タブを表示する</small></span><input type="checkbox" id="showNotes700" checked aria-label="利用者ノートを表示する"></label>
-<div id="swapColumnsRow791" hidden><button id="swapColumnsBtn791" type="button" aria-pressed="false">↔ カラム位置交換</button><small id="swapColumnsState791" aria-live="polite"></small></div><p class="mobileSettingsHint700">再び表示するときは、ここでチェックを入れてください。Android横画面では「次にすること」と「GRaSimの使い方」を両方外すと2カラムになります。</p>
+<div id="swapColumnsRow791" hidden><button id="swapColumnsBtn791" type="button" aria-pressed="false">↔ カラム位置交換</button><small id="swapColumnsState791" aria-live="polite"></small></div><p class="mobileSettingsHint700">再び表示するときは、ここでチェックを入れてください。Android横画面では「次にすること」と「GRaSimの使い方」を両方外すと2カラムになり、カラム位置交換が使えます。</p>
 </div></details>
 <details class="panel full" id="userNotes604">
  <summary>📒 利用者ノート <span class="noteBadge604" id="noteCount604">0日</span></summary>
@@ -606,7 +606,7 @@
   <details class="devGroup606" id="devData606"><summary>収録データ・学習用出力</summary><details id="archiveAudit608" class="fold57"><summary>内蔵データの品質・収録監査</summary><div id="auditBody608"></div><p><a href="https://www.jra.go.jp/" target="_blank" rel="noopener noreferrer">JRA公式HPで開催日程と結果を確認</a></p></details><details id="pedSupplement750" class="fold57"><summary>祖父母・過去PDFの血統補足</summary><div id="pedSupplementBody750"></div></details><details id="stallionDB760" class="fold57"><summary>種牡馬データベース・血統研究</summary><div id="stallionDBBody760"></div></details><div id="devExports606"></div><details class="fold57" id="devExportsHelp606"><summary>学習用データ出力の使い方</summary></details></details>
  </div>
 </details>
-<div class="footer foot510"><span>🏇 GRaSim Ver.7.9.1 · Grade Race Simulator</span><a id="top510" href="#pageTop511">トップに戻る</a></div>
+<div class="footer foot510"><span>🏇 GRaSim Ver.7.9.2 · Grade Race Simulator</span><a id="top510" href="#pageTop511">トップに戻る</a></div>
 </main>
 <script type="application/octet-stream" id="embeddedOpen601"></script>
 
@@ -632,7 +632,7 @@
 <script src="js/v609/performance-7.0.1.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 <script src="js/v609/next-7.3.0.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 <script src="js/v609/calibration-6.15.js" data-startup790 onload="startup790.scriptLoaded()"></script>
-<script src="js/v609/layout-7.9.1.js" data-startup790 onload="startup790.scriptLoaded()"></script>
+<script src="js/v609/layout-7.9.2.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 <script src="js/v609/race-archive-7.1.2.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 <script src="js/v609/diagnostics-7.1.0.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 <script src="js/v609/feature-audit-7.3.0.js" data-startup790 onload="startup790.scriptLoaded()"></script>
@@ -649,8 +649,8 @@
 <script src="data/models/stallion-model-7.6.0.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 <script src="js/v609/stallion-7.6.0.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 <script src="js/v609/forward-7.6.0.js" data-startup790 onload="startup790.scriptLoaded()"></script>
-<script src="js/v609/factor-dictionary-7.9.1.js" data-startup790 onload="startup790.scriptLoaded()"></script>
-<script src="js/v609/stallion-ui-7.9.1.js" data-startup790 onload="startup790.scriptLoaded()"></script>
+<script src="js/v609/factor-dictionary-7.9.2.js" data-startup790 onload="startup790.scriptLoaded()"></script>
+<script src="js/v609/stallion-ui-7.9.2.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 <script src="data/models/stallion-controls-7.7.0.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 <script src="js/v609/research-7.7.0.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 <script src="js/v609/conditions-7.8.0.js" data-startup790 onload="startup790.scriptLoaded()"></script>
@@ -662,7 +662,7 @@
 <script src="data/models/conditions-model-7.9.0.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 <script src="js/v609/research-7.9.0.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 <script src="js/v609/blend-7.9.1.js" data-startup790 onload="startup790.scriptLoaded()"></script>
-<script src="js/v609/app-7.9.1.js" data-startup790 onload="startup790.scriptLoaded()"></script>
+<script src="js/v609/app-7.9.2.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 
 <script src="js/v609/theme.js" data-startup790 onload="startup790.scriptLoaded()"></script>
 </body>
