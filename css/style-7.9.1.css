@@ -1,0 +1,45 @@
+/* Compact newspaper badges; clarity in the dictionary takes precedence over compactness. */
+#bloodPanel609 .bloodTable740 .stallionTags760{gap:2px 3px;margin:2px 0 1px}
+#bloodPanel609 .bloodTable740 .stallionTag760{font-size:clamp(10px,calc(var(--bfont740) - 2px),13px)!important;line-height:1.16;padding:1px 3px;border-radius:3px;font-weight:700}
+#bloodPanel609 .bloodTable740 .stallionTag760 sup{margin-left:1px;font-size:.72em}
+.stallionTag760.tag760-observed{background:transparent;border:1px dotted var(--tagEdge760);color:var(--tagInk760);font-weight:650}
+.stallionTag760.tag760-young{--tagBg760:#e5edda;--tagInk760:#3d5f32;--tagEdge760:#849d6a}
+.stallionTag760.tag760-mature{--tagBg760:#e3e7ef;--tagInk760:#435778;--tagEdge760:#899bb9}
+body.dark-mode .stallionTag760.tag760-young{--tagBg760:#2e4224;--tagInk760:#d6e9ba;--tagEdge760:#92ab71}
+body.dark-mode .stallionTag760.tag760-mature{--tagBg760:#2d394d;--tagInk760:#d4e2fb;--tagEdge760:#91a7c9}
+#factorGuide791{border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:6px 0 9px;min-width:0;overflow:hidden}
+#factorGuide791>summary{color:var(--ink);font-weight:750;padding:8px 10px}
+#factorGuideBody791{padding:0 10px 10px;color:var(--ink);min-width:0;line-height:1.55}
+#factorGuideBody791 h4{margin:0 0 6px;font-size:1.02em;font-weight:800;color:var(--ink)}
+#factorGuideBody791 p{margin:3px 0 7px;font-size:inherit;line-height:1.45}
+#factorGuideBody791 .stallionTag760{font-size:.93em!important;padding:2px 5px;flex:none}
+#factorGuideBody791 .factorCompare791{margin:4px 0 10px;padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+#factorGuideBody791 .factorCompareGrid791{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#factorGuideBody791 .factorCompareGrid791>div{background:var(--panel);border:1px solid var(--line);padding:8px;border-radius:6px;min-width:0}
+#factorGuideBody791 .factorCompareGrid791 strong{display:block;margin:4px 0 0;font-size:.95em}
+#factorGuideBody791 .factorGroups791{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:8px}
+#factorGuideBody791 .factorGroup791{border:1px solid var(--line);padding:8px;border-radius:7px;min-width:0}
+#factorGuideBody791 .factorGroup791 ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#factorGuideBody791 .factorGroup791 li{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:start;gap:6px;overflow-wrap:anywhere;font-size:.95em}
+#factorGuideBody791 .factorGroup791 li>.stallionTag760{justify-self:start;align-self:start;margin-top:1px}
+#factorGuideBody791 .factorCenters791{grid-column:1/-1}
+#factorGuideBody791 .factorCenters791 ul{grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr))}
+#factorGuideBody791 .factorLegend791{margin-top:8px;padding-top:6px;border-top:1px solid var(--line);color:var(--muted)}
+body[data-text608="small"] #factorGuideBody791{font-size:12px}
+body[data-text608="normal"] #factorGuideBody791{font-size:13px}
+body[data-text608="large"] #factorGuideBody791{font-size:15px}
+body[data-layout605="phone"] #factorGuideBody791 .factorGroups791{grid-template-columns:1fr}
+@media(max-width:350px){#factorGuideBody791 .factorCompareGrid791{grid-template-columns:1fr}}
+
+/* Android landscape, only when both guidance panels are hidden.
+   Information stays a narrow track; the main content keeps the wide track. */
+body[data-layout605="wide"][data-android712="yes"][data-columns730="2"][data-swap-columns791="on"] main{
+ grid-template-columns:clamp(170px,22%,400px) minmax(0,1fr)!important;
+}
+body[data-layout605="wide"][data-android712="yes"][data-columns730="2"][data-swap-columns791="on"] main>#analysis605{grid-area:1/1/2/2!important}
+body[data-layout605="wide"][data-android712="yes"][data-columns730="2"][data-swap-columns791="on"] main>#central59{grid-area:1/2/2/3!important}
+#swapColumnsRow791[hidden]{display:none!important}
+#swapColumnsRow791{border-top:1px solid var(--line);padding:8px 0 2px;display:grid;gap:5px}
+#swapColumnsBtn791{min-height:34px;padding:5px 7px;width:100%;font-size:13px;white-space:normal;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+#swapColumnsBtn791[aria-pressed="true"]{border-color:var(--gold);font-weight:750}
+#swapColumnsState791{font-size:11px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
