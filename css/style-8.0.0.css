@@ -1,0 +1,33 @@
+/* Only the closed pedigree panel is compact; preserve the title, gold rule and touch target. */
+#bloodPanel609:not([open]){padding:3px 12px!important;margin-block:8px!important}
+#bloodPanel609:not([open])>summary{padding-block:4px!important;min-height:36px;box-sizing:border-box;line-height:1.3}
+body[data-layout605="phone"] #bloodPanel609:not([open]){padding-inline:9px!important}
+/* Distinguishable color families, with stronger toned fills and accents.
+   Distance: warm yellow/orange, violet and blue. Surface: green, earth, cyan.
+   Race traits: pink, indigo and red. Age: lime, slate and wine. */
+.stallionTag760.tag760-short{--tagBg760:#ffe681;--tagInk760:#4c3500;--tagEdge760:#a77900}
+body.dark-mode .stallionTag760.tag760-short{--tagBg760:#584100;--tagInk760:#ffe78d;--tagEdge760:#dbad31}
+.stallionTag760.tag760-mile{--tagBg760:#ffc58a;--tagInk760:#642800;--tagEdge760:#b7560a}
+body.dark-mode .stallionTag760.tag760-mile{--tagBg760:#66320d;--tagInk760:#ffd0a0;--tagEdge760:#ee8c38}
+.stallionTag760.tag760-middle{--tagBg760:#d9bdf6;--tagInk760:#4e1d77;--tagEdge760:#9160be}
+body.dark-mode .stallionTag760.tag760-middle{--tagBg760:#48235e;--tagInk760:#e8c9ff;--tagEdge760:#b980e9}
+.stallionTag760.tag760-long{--tagBg760:#b9dcff;--tagInk760:#064178;--tagEdge760:#317dbb}
+body.dark-mode .stallionTag760.tag760-long{--tagBg760:#173f72;--tagInk760:#c5e4ff;--tagEdge760:#6eaef0}
+.stallionTag760.tag760-turf{--tagBg760:#b3e4bc;--tagInk760:#14542a;--tagEdge760:#3f9656}
+body.dark-mode .stallionTag760.tag760-turf{--tagBg760:#1f4c2d;--tagInk760:#b8f0c5;--tagEdge760:#65bc7c}
+.stallionTag760.tag760-dirt{--tagBg760:#d6ba9c;--tagInk760:#54351b;--tagEdge760:#94704d}
+body.dark-mode .stallionTag760.tag760-dirt{--tagBg760:#50351e;--tagInk760:#ecd2ba;--tagEdge760:#c4976c}
+.stallionTag760.tag760-wet{--tagBg760:#a6e8e7;--tagInk760:#075456;--tagEdge760:#229c9d}
+body.dark-mode .stallionTag760.tag760-wet{--tagBg760:#155459;--tagInk760:#b5f5f2;--tagEdge760:#54cdd0}
+.stallionTag760.tag760-burst{--tagBg760:#f8badd;--tagInk760:#781b4d;--tagEdge760:#c65792}
+body.dark-mode .stallionTag760.tag760-burst{--tagBg760:#632449;--tagInk760:#ffd0e9;--tagEdge760:#e77fb7}
+.stallionTag760.tag760-gain{--tagBg760:#bdc7ff;--tagInk760:#292e79;--tagEdge760:#596dcd}
+body.dark-mode .stallionTag760.tag760-gain{--tagBg760:#2c356c;--tagInk760:#d7ddff;--tagEdge760:#929ff7}
+.stallionTag760.tag760-hold{--tagBg760:#ffb3b1;--tagInk760:#811c1b;--tagEdge760:#cc4a49}
+body.dark-mode .stallionTag760.tag760-hold{--tagBg760:#6b292a;--tagInk760:#ffd0cb;--tagEdge760:#f47e78}
+.stallionTag760.tag760-young{--tagBg760:#d5e9a1;--tagInk760:#415a0a;--tagEdge760:#83a536}
+body.dark-mode .stallionTag760.tag760-young{--tagBg760:#3b4e13;--tagInk760:#e3f5b4;--tagEdge760:#b5d95d}
+.stallionTag760.tag760-mature{--tagBg760:#ced6df;--tagInk760:#34465a;--tagEdge760:#7b8fa4}
+body.dark-mode .stallionTag760.tag760-mature{--tagBg760:#354453;--tagInk760:#e3ebf5;--tagEdge760:#9eb0c4}
+.stallionTag760.tag760-sustained{--tagBg760:#8b3d76;--tagInk760:#ffffff;--tagEdge760:#6c265b}
+body.dark-mode .stallionTag760.tag760-sustained{--tagBg760:#72365f;--tagInk760:#ffe0f6;--tagEdge760:#e3a2d1}
